@@ -1,0 +1,12 @@
+philo-graph
+Copyright 2026 The philo-graph authors
+
+The code of this project is licensed under the Apache License, Version 2.0 (see LICENSE).
+The content under content/ is licensed under CC BY-SA 4.0 (see content/LICENSE.md).
+
+This product includes software developed by others:
+
+- third_party/okf/validate.py
+  The reference validator of the Open Knowledge Format, unchanged.
+  Copyright 2026 Google LLC. Apache License, Version 2.0 (third_party/okf/LICENSE.md).
+  https://github.com/open-knowledge-format/open-knowledge-format
