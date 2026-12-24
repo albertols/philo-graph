@@ -1,0 +1,22 @@
+{
+  "name": "@philo-graph/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The API of philo-graph: a Hono application over the store. Mounted in the web server, or run on its own.",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "start": "node src/server.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@hono/node-server": "2.1.13",
+    "@hono/zod-openapi": "1.6.5",
+    "@philo-graph/schema": "workspace:*",
+    "hono": "5.0.5",
+    "zod": "4.6.7"
+  }
+}
