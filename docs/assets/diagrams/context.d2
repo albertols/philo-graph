@@ -1,0 +1,23 @@
+# Claim: philo-graph runs on the reader's own machine; open data enters only at build time, through the content files.
+# Code: docs/adr/0011-run-mode.md
+...@_style
+direction: down
+
+reviewer: "Reviewer\napproves a text" {class: actor}
+reader: "Student or lecturer\nexplores and reads" {class: actor}
+open: "Wikidata, Wikipedia,\nWikimedia Commons" {class: external}
+
+system: "One laptop" {
+  class: group
+  label.near: top-left
+  content: "Content bundles\nMarkdown in git" {class: content}
+  app: "Explorer and pages\nin the browser" {class: web}
+  content -> app: "is built into" {class: flow}
+}
+
+reading: "Encyclopedias, primary\ntexts, lectures" {class: external}
+
+reviewer -> system.content: "edits, reviews" {class: flow}
+open -> system.content: "facts and images,\nat build time" {class: wait}
+reader -> system.app: "browses" {class: flow}
+system.app -> reading: "links to" {class: wait}

@@ -1,0 +1,31 @@
+# Claim: one Node process serves the pages, the API and the graph on one port; the database is a directory beside it.
+# Code: apps/web/src/server/api.ts
+...@_style
+direction: down
+
+browser: "Browser" {
+  class: group
+  label.near: top-left
+  pages: "Pages, reading pane\nReact" {class: web}
+  explorer: "Graph explorer\nWebGL canvas" {class: web}
+}
+
+server: "One Node process, one port" {
+  class: group
+  label.near: bottom-right
+  web: "Web server\nTanStack Start" {class: web}
+  api: "API under /api\nHono, OpenAPI" {class: api}
+  graph: "Graph in memory\ngraphology,\nloaded at start" {class: api}
+  web -> api: "calls,\nin process" {class: flow}
+  api -> graph: "neighbours,\npaths (M1)" {class: wait}
+}
+
+db: "Database\nPGlite, a directory" {class: db}
+pipeline: "Pipeline\nvalidate, seed" {class: pipeline}
+content: "Content bundles\nMarkdown in git" {class: content}
+
+browser.pages -> server.web: "HTML,\ntyped URL state" {class: flow}
+browser.explorer -> server.api: "JSON" {class: flow}
+server.api -> db: "SQL: texts,\nsearch" {class: flow}
+content -> pipeline: "every commit" {class: flow}
+pipeline -> db: "seeds" {class: flow}
