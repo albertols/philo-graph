@@ -1,0 +1,34 @@
+# Runs the same gates as `pnpm gates` on a developer's machine. Decision: docs/adr/0012-harness.md
+# Three systems, because the stack must start with Node only on each of them (docs/adr/0011-run-mode.md).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: gates (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: astral-sh/setup-uv@v10
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm gates
