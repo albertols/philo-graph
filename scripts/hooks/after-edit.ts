@@ -14,6 +14,23 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const BIN = "node_modules/.bin";
 const MAX_LINES = 14;
+const WINDOWS = process.platform === "win32";
+
+/** Quotes an argument for a shell command line when it needs it. */
+const quote = (argument: string) =>
+  /[\s"&|<>^()]/.test(argument) ? `"${argument.replaceAll('"', '\\"')}"` : argument;
+
+/**
+ * Starts one check. On Windows an entry of node_modules/.bin is a .cmd file, and Node starts a
+ * .cmd file only through a shell.
+ */
+function start(program: string, rest: readonly string[]) {
+  if (WINDOWS && program.startsWith(BIN)) {
+    const line = [`${program.split("/").join("\\")}.cmd`, ...rest].map(quote).join(" ");
+    return spawnSync(line, { cwd: ROOT, encoding: "utf8", shell: true });
+  }
+  return spawnSync(program, [...rest], { cwd: ROOT, encoding: "utf8" });
+}
 
 interface Check {
   readonly name: string;
@@ -57,8 +74,12 @@ export function runChecks(path: string): string | undefined {
   for (const check of checksFor(path)) {
     const [program, ...rest] = check.command as [string, ...string[]];
     if (program.startsWith(BIN) && !existsSync(resolve(ROOT, program))) continue; // before `pnpm install`
-    const run = spawnSync(program, rest, { cwd: ROOT, encoding: "utf8" });
+    const run = start(program, rest);
     if (run.status === 0) continue;
+    if (run.error !== undefined) {
+      failures.push(`${check.name} could not run after the edit of ${path}: ${run.error.message}`);
+      continue;
+    }
     const lines = `${run.stdout ?? ""}${run.stderr ?? ""}`
       .split("\n")
       .filter((line) => line.trim() !== "" && (check.keep?.(line) ?? true));
