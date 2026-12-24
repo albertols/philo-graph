@@ -1,0 +1,7 @@
+---
+import { DEFAULT_LANG } from '@spike/shared'
+import { exploreHref } from '../lib/explore-url.ts'
+
+export const prerender = false
+return Astro.redirect(exploreHref(DEFAULT_LANG), 307)
+---

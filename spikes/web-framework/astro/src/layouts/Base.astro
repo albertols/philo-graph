@@ -1,0 +1,29 @@
+---
+import { ClientRouter } from 'astro:transitions'
+import type { Lang } from '@spike/shared'
+import { KEEP_CANVAS_ALIVE } from '../lib/config.ts'
+
+interface Props {
+  lang: Lang
+  title: string
+}
+const { lang, title } = Astro.props
+// `lang` comes from our own `[lang]` route param. data-astro-locale shows what Astro's i18n routing
+// derived from the URL by itself, to check that the two agree.
+---
+
+<!doctype html>
+<html lang={lang} data-astro-locale={Astro.currentLocale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <!-- An empty icon: no /favicon.ico request, so the measurements see no unrelated 404. -->
+    <link rel="icon" href="data:," />
+    <slot name="head" />
+    {KEEP_CANVAS_ALIVE && <ClientRouter />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

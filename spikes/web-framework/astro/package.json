@@ -1,0 +1,28 @@
+{
+  "name": "@spike/astro",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4320 --host 127.0.0.1",
+    "build": "astro build",
+    "start": "node dist/server/entry.mjs",
+    "typecheck": "astro sync && tsc --noEmit --runExternalCode -p tsconfig.json",
+    "typecheck:typos": "tsc --noEmit --runExternalCode -p typo-checks/tsconfig.json"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.0",
+    "@astrojs/react": "^7.1.0",
+    "@spike/shared": "link:../shared",
+    "astro": "~7.5.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/ts-content-mapper": "^0.2.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~7.1.2"
+  }
+}

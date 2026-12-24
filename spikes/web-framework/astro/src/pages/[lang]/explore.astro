@@ -1,0 +1,25 @@
+---
+import { UI, fetchEntityList, isLang } from '@spike/shared'
+import ExplorerHost from '../../components/ExplorerHost.astro'
+import ExplorerIsland from '../../components/ExplorerIsland.tsx'
+import Base from '../../layouts/Base.astro'
+import { API_BASE, KEEP_CANVAS_ALIVE } from '../../lib/config.ts'
+
+// Rendered on demand by the Node server: the server sees the query string, so the HTML it sends
+// already shows the state of the link (no flash of the default state before hydration).
+export const prerender = false
+
+const { lang } = Astro.params
+if (!isLang(lang)) return new Response(null, { status: 404 })
+const entities = await fetchEntityList(API_BASE, lang)
+---
+
+<Base lang={lang} title={`${UI[lang].explorer} · philo-graph spike (Astro)`}>
+  {
+    KEEP_CANVAS_ALIVE ? (
+      <ExplorerHost lang={lang} entities={entities} serverSearch={Astro.url.search} hidden={false} />
+    ) : (
+      <ExplorerIsland client:load lang={lang} entities={entities} serverSearch={Astro.url.search} />
+    )
+  }
+</Base>
