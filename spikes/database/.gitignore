@@ -1,0 +1,13 @@
+node_modules/
+data/
+db/
+.cache/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.lbug
+*.wal
+*.log
+.pnpm-store/
+out/

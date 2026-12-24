@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-min/
+.vite/
+.cache/
+*.log
+.DS_Store
+.chrome-profile/

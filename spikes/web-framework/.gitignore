@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.output/
+.astro/
+.tanstack/
+.nitro/
+.vite/
+*.tsbuildinfo
+*.log
+measure/out/

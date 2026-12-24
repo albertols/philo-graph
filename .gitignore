@@ -1,0 +1,29 @@
+# Private working notes
+initial_prompt.md
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Dependencies and build output
+node_modules/
+dist/
+.output/
+.vinxi/
+.tanstack/
+.astro/
+*.tsbuildinfo
+
+# Local database and caches: rebuilt from content/ on start
+.philo/
+.cache/
+
+# Test output
+coverage/
+test-results/
+playwright-report/
+
+# Local Claude Code state (shared settings and skills are committed)
+.claude/settings.local.json
+.claude/worktrees/

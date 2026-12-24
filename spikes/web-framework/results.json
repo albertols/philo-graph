@@ -1,0 +1,1867 @@
+{
+  "generatedAt": "2026-12-24T19:14:59.695Z",
+  "machine": {
+    "os": "Darwin 27.2.0 arm64",
+    "cpu": "Apple M6",
+    "cores": 12,
+    "memoryGb": 32,
+    "node": "v22.23.5",
+    "pnpm": "12.23.0"
+  },
+  "notes": [
+    "All browser measurements: installed Google Chrome, headless, driven by playwright-core; production builds, not dev servers.",
+    "Mount counts come from a sessionStorage counter that <GraphCanvas> increments in its mount effect; every flow starts in a fresh browser context.",
+    "Client JS: every JavaScript response of a cold page load until network idle, body gzipped with zlib level 9. Neither Node server compresses by itself.",
+    "Timings are wall-clock on a developer laptop that was running other work at the same time; see the individual runs.",
+    "The fixture has 3 entities in 3 languages (9 entity pages). `buildAtScale` repeats the build once with 1,509 generated pages."
+  ],
+  "sharedComponentsIdentical": true,
+  "candidates": {
+    "tanstack-start": {
+      "versions": {
+        "@tanstack/react-start": "1.170.3",
+        "@tanstack/react-router": "1.172.1",
+        "nitro": "3.0.26122300",
+        "vite": "8.4.5",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "typescript": "7.1.2",
+        "zod": "4.6.7"
+      },
+      "typecheck": {
+        "command": "pnpm typecheck",
+        "exitCode": 0,
+        "passes": true,
+        "lastLines": [
+          "$ tsc --noEmit -p tsconfig.json"
+        ]
+      },
+      "urlStateTypeSafety": {
+        "command": "pnpm typecheck:typos",
+        "file": "tanstack-start/typo-checks/url-state-typos.tsx",
+        "exitCode": 2,
+        "casesThatFailTypecheck": 8,
+        "casesThatCompile": [
+          "5. Typo when updating.",
+          "10. The same, written as a plain <a>. Compiles: nothing checks a plain href (same in any framework)."
+        ],
+        "cases": [
+          {
+            "case": 1,
+            "mistake": "Typo in a parameter name, in a link from anywhere in the app.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 2,
+            "mistake": "Wrong value for a parameter.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 3,
+            "mistake": "Wrong value type: `path` is a pair of ids, not one id.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 4,
+            "mistake": "Typo when reading.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 5,
+            "mistake": "Typo when updating.",
+            "failsTypecheck": false
+          },
+          {
+            "case": 6,
+            "mistake": "Wrong value when updating.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 7,
+            "mistake": "A language that does not exist (path parameter, not URL state).",
+            "failsTypecheck": true
+          },
+          {
+            "case": 8,
+            "mistake": "A route that does not exist.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 9,
+            "mistake": "The typo of case 1 written into the path string of a router link.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 10,
+            "mistake": "The same, written as a plain <a>. Compiles: nothing checks a plain href (same in any framework).",
+            "failsTypecheck": false
+          }
+        ],
+        "compilerOutput": [
+          "typo-checks/url-state-typos.tsx(8,87): error TS2353: Object literal may only specify known properties, and 'depht' does not exist in type 'ParamsReducerFn<RouterCore<Route<Register, any, \"/\", \"/\", string, \"__root__\", undefined, {}, {}, AnyContext, AnyContext, …",
+          "typo-checks/url-state-typos.tsx(11,87): error TS2322: Type '\"profound\"' is not assignable to type '\"deep\" | \"intro\" | \"medium\" | undefined'.",
+          "typo-checks/url-state-typos.tsx(14,86): error TS2322: Type 'string' is not assignable to type '[string, string]'.",
+          "typo-checks/url-state-typos.tsx(18,11): error TS2339: Property 'viw' does not exist on type '{ sel?: string | undefined; depth: \"deep\" | \"intro\" | \"medium\"; types: (\"concept\" | \"school\" | \"thinker\" | \"work\")[]; path?: [string, string] | undefined; view: \"netwo…",
+          "typo-checks/url-state-typos.tsx(23,19): error TS2322: Type '(prev: { sel?: string | undefined; depth: \"deep\" | \"intro\" | \"medium\"; types: (\"concept\" | \"school\" | \"thinker\" | \"work\")[]; path?: [string, string] | undefined; view: \"network\" | \"timeline\"; }) => ..…",
+          "typo-checks/url-state-typos.tsx(28,62): error TS2322: Type '\"de\"' is not assignable to type '\"en\" | \"es\" | \"fr\"'.",
+          "typo-checks/url-state-typos.tsx(31,33): error TS2820: Type '\"/$lang/explorer\"' is not assignable to type '\".\" | \"..\" | \"/\" | \"/$lang\" | \"/$lang/explore\" | \"/$lang/thinkers/$slug\"'. Did you mean '\"/$lang/explore\"'?",
+          "typo-checks/url-state-typos.tsx(31,64): error TS2353: Object literal may only specify known properties, and 'lang' does not exist in type 'ParamsReducerFn<RouterCore<Route<Register, any, \"/\", \"/\", string, \"__root__\", undefined, {}, {}, AnyContext, AnyContext, …",
+          "typo-checks/url-state-typos.tsx(34,39): error TS2322: Type '\"/en/explore?depht=deep\"' is not assignable to type '\".\" | \"..\" | \"/\" | \"/$lang\" | \"/$lang/explore\" | \"/$lang/thinkers/$slug\"'."
+        ]
+      },
+      "build": {
+        "command": "node_modules/.bin/vite build",
+        "exitCode": 0,
+        "lastLines": [
+          "✓ built in 51ms",
+          "[nitro] ℹ Generated .output/nitro.json",
+          "",
+          "[nitro] ✔ You can preview this build using npx vite preview"
+        ]
+      },
+      "mounts": {
+        "label": "tanstack-start",
+        "baseUrl": "http://127.0.0.1:4311",
+        "browser": "Google Chrome 159.0.8154.113 (headless, driven by playwright-core)",
+        "backForwardCache": "off (Playwright default)",
+        "fiveUrlStateChanges": {
+          "mountsBefore": 1,
+          "mountsAfter": 1,
+          "unmountsAfter": 0,
+          "sameInstance": true,
+          "sameCanvasDomNode": true,
+          "fullPageLoadsCausedByChanges": 0,
+          "apiRequestsFromBrowserCausedByChanges": 0,
+          "htmlFetchesFromServerCausedByChanges": 0,
+          "medianMsUntilUrlChanged": 29,
+          "steps": [
+            {
+              "click": "depth-deep",
+              "url": "/en/explore?depth=deep",
+              "msUntilUrlChanged": 16
+            },
+            {
+              "click": "view-timeline",
+              "url": "/en/explore?depth=deep&view=timeline",
+              "msUntilUrlChanged": 29
+            },
+            {
+              "click": "type-work",
+              "url": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school",
+              "msUntilUrlChanged": 27
+            },
+            {
+              "click": "sel-kant",
+              "url": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school&sel=kant",
+              "msUntilUrlChanged": 31
+            },
+            {
+              "click": "path-set",
+              "url": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school&sel=kant&path=plato,kant",
+              "msUntilUrlChanged": 30
+            }
+          ],
+          "finalUrl": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school&sel=kant&path=plato,kant"
+        },
+        "tenChangesAndOneBrowserBack": {
+          "mounts": 1,
+          "unmounts": 0
+        },
+        "defaultsStrippedUrl": "/en/explore",
+        "browserBackRestoresState": true,
+        "sharedLinkOpenedColdRestoresState": true,
+        "invalidValues": {
+          "requested": "/en/explore?depth=bogus&view=timeline&types=thinker,nope&sel=Not%20An%20Id&path=onlyone",
+          "state": {
+            "view": "timeline",
+            "depth": "intro",
+            "types": [
+              "thinker",
+              "concept",
+              "school",
+              "work"
+            ]
+          },
+          "urlAfterLoad": "/en/explore?view=timeline"
+        },
+        "explorerToEntityAndBack": {
+          "mountsBeforeLeaving": 1,
+          "entityPageWasFullPageLoad": false,
+          "backViaPageLink": {
+            "mounts": 2,
+            "sameInstance": false,
+            "sameCanvasDomNode": false,
+            "url": "/en/explore?sel=kant"
+          },
+          "thenAgainAndBackViaBrowserBack": {
+            "mounts": 3,
+            "sameInstanceAsFirst": false,
+            "sameCanvasDomNode": false,
+            "url": "/en/explore?sel=kant"
+          },
+          "fullPageLoadsInFlow": 1,
+          "apiRequestsFromBrowser": 4
+        },
+        "languageSwitchInExplorer": {
+          "mountsBefore": 1,
+          "mountsAfter": 1,
+          "sameInstance": true,
+          "sameCanvasDomNode": true,
+          "wasFullPageLoad": false,
+          "url": "/es/explore?depth=deep"
+        },
+        "coldEntityPageThenExplorer": {
+          "heading": "Platon",
+          "consoleErrors": 0,
+          "explorerReachedBy": "client-side navigation",
+          "explorerUrl": "/fr/explore?sel=plato",
+          "mounts": 1
+        },
+        "consoleErrors": [],
+        "failedResponses": [],
+        "failures": []
+      },
+      "entityHtml": {
+        "baseUrl": "http://127.0.0.1:4311",
+        "pagesChecked": 9,
+        "pagesOk": 9,
+        "pages": [
+          {
+            "path": "/en/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 4753,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 4713,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 4794,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 4782,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 4827,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 4850,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 4922,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 4874,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 4996,
+            "ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "clientJs": {
+        "baseUrl": "http://127.0.0.1:4311",
+        "method": "Playwright response list, bodies gzipped with zlib level 9",
+        "routes": {
+          "/en/explore": {
+            "status": 200,
+            "htmlBytes": 5206,
+            "jsFiles": 5,
+            "jsRawBytes": 438452,
+            "jsGzipBytes": 138267,
+            "files": [
+              {
+                "file": "/assets/index-brP_Byxk.js",
+                "rawBytes": 433912,
+                "gzipBytes": 136112
+              },
+              {
+                "file": "/assets/ExplorerScreen-Dnm502ut.js",
+                "rawBytes": 3457,
+                "gzipBytes": 1427
+              },
+              {
+                "file": "/assets/route-Gsjz6uMe.js",
+                "rawBytes": 468,
+                "gzipBytes": 335
+              },
+              {
+                "file": "/assets/ui-strings-d3ii9IMh.js",
+                "rawBytes": 463,
+                "gzipBytes": 244
+              },
+              {
+                "file": "/assets/explore-7vNRVhu_.js",
+                "rawBytes": 152,
+                "gzipBytes": 149
+              }
+            ]
+          },
+          "/en/thinkers/kant": {
+            "status": 200,
+            "htmlBytes": 4801,
+            "jsFiles": 5,
+            "jsRawBytes": 438892,
+            "jsGzipBytes": 138469,
+            "files": [
+              {
+                "file": "/assets/index-brP_Byxk.js",
+                "rawBytes": 433912,
+                "gzipBytes": 136112
+              },
+              {
+                "file": "/assets/ExplorerScreen-Dnm502ut.js",
+                "rawBytes": 3457,
+                "gzipBytes": 1427
+              },
+              {
+                "file": "/assets/_slug-CDGbegZ-.js",
+                "rawBytes": 592,
+                "gzipBytes": 351
+              },
+              {
+                "file": "/assets/route-Gsjz6uMe.js",
+                "rawBytes": 468,
+                "gzipBytes": 335
+              },
+              {
+                "file": "/assets/ui-strings-d3ii9IMh.js",
+                "rawBytes": 463,
+                "gzipBytes": 244
+              }
+            ]
+          }
+        }
+      },
+      "prerender": {
+        "baseUrl": "http://127.0.0.1:4311",
+        "urlPath": "/fr/thinkers/plato",
+        "prerenderedFile": "../tanstack-start/.output/public/fr/thinkers/plato/index.html",
+        "prerenderedFileBytes": 5001,
+        "nodeServerServesThePrerenderedFile": true,
+        "responseHeaders": {
+          "etag": "\"4s9~pv1PEwcmNuaIM6m69DNKFHiOEFEeeWm3oZTkSzdepV0\"",
+          "last-modified": "Thu, 24 Dec 2026 19:15:00 GMT",
+          "content-length": "5001",
+          "transfer-encoding": null
+        }
+      },
+      "explorerPageServerAnswer": {
+        "url": "http://127.0.0.1:4311/en/explore?depth=deep&view=timeline",
+        "ms": [
+          3.8,
+          3,
+          1.8,
+          1.4,
+          1.5
+        ],
+        "medianMs": 1.8
+      },
+      "entityHtmlFromStaticFiles": {
+        "baseUrl": "http://127.0.0.1:4330",
+        "pagesChecked": 9,
+        "pagesOk": 9,
+        "pages": [
+          {
+            "path": "/en/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 4753,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 4713,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 4794,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 4782,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 4827,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 4850,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 4922,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 4874,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 4996,
+            "ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "keepAliveVariant": {
+        "buildEnv": {
+          "VITE_KEEP_CANVAS_ALIVE": "1"
+        },
+        "mounts": {
+          "label": "tanstack-start (keep-alive)",
+          "baseUrl": "http://127.0.0.1:4311",
+          "browser": "Google Chrome 159.0.8154.113 (headless, driven by playwright-core)",
+          "backForwardCache": "off (Playwright default)",
+          "fiveUrlStateChanges": {
+            "mountsBefore": 1,
+            "mountsAfter": 1,
+            "unmountsAfter": 0,
+            "sameInstance": true,
+            "sameCanvasDomNode": true,
+            "fullPageLoadsCausedByChanges": 0,
+            "apiRequestsFromBrowserCausedByChanges": 0,
+            "htmlFetchesFromServerCausedByChanges": 0,
+            "medianMsUntilUrlChanged": 29,
+            "steps": [
+              {
+                "click": "depth-deep",
+                "url": "/en/explore?depth=deep",
+                "msUntilUrlChanged": 43
+              },
+              {
+                "click": "view-timeline",
+                "url": "/en/explore?depth=deep&view=timeline",
+                "msUntilUrlChanged": 28
+              },
+              {
+                "click": "type-work",
+                "url": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school",
+                "msUntilUrlChanged": 28
+              },
+              {
+                "click": "sel-kant",
+                "url": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school&sel=kant",
+                "msUntilUrlChanged": 31
+              },
+              {
+                "click": "path-set",
+                "url": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school&sel=kant&path=plato,kant",
+                "msUntilUrlChanged": 29
+              }
+            ],
+            "finalUrl": "/en/explore?depth=deep&view=timeline&types=thinker,concept,school&sel=kant&path=plato,kant"
+          },
+          "tenChangesAndOneBrowserBack": {
+            "mounts": 1,
+            "unmounts": 0
+          },
+          "defaultsStrippedUrl": "/en/explore",
+          "browserBackRestoresState": true,
+          "sharedLinkOpenedColdRestoresState": true,
+          "invalidValues": {
+            "requested": "/en/explore?depth=bogus&view=timeline&types=thinker,nope&sel=Not%20An%20Id&path=onlyone",
+            "state": {
+              "view": "timeline",
+              "depth": "intro",
+              "types": [
+                "thinker",
+                "concept",
+                "school",
+                "work"
+              ]
+            },
+            "urlAfterLoad": "/en/explore?view=timeline"
+          },
+          "explorerToEntityAndBack": {
+            "mountsBeforeLeaving": 1,
+            "entityPageWasFullPageLoad": false,
+            "backViaPageLink": {
+              "mounts": 1,
+              "sameInstance": true,
+              "sameCanvasDomNode": true,
+              "url": "/en/explore?sel=kant"
+            },
+            "thenAgainAndBackViaBrowserBack": {
+              "mounts": 1,
+              "sameInstanceAsFirst": true,
+              "sameCanvasDomNode": true,
+              "url": "/en/explore?sel=kant"
+            },
+            "fullPageLoadsInFlow": 1,
+            "apiRequestsFromBrowser": 4
+          },
+          "languageSwitchInExplorer": {
+            "mountsBefore": 1,
+            "mountsAfter": 1,
+            "sameInstance": true,
+            "sameCanvasDomNode": true,
+            "wasFullPageLoad": false,
+            "url": "/es/explore?depth=deep"
+          },
+          "coldEntityPageThenExplorer": {
+            "heading": "Platon",
+            "consoleErrors": 0,
+            "explorerReachedBy": "client-side navigation",
+            "explorerUrl": "/fr/explore?sel=plato",
+            "mounts": 1
+          },
+          "consoleErrors": [],
+          "failedResponses": [],
+          "failures": []
+        },
+        "clientJs": {
+          "baseUrl": "http://127.0.0.1:4311",
+          "method": "Playwright response list, bodies gzipped with zlib level 9",
+          "routes": {
+            "/en/explore": {
+              "status": 200,
+              "htmlBytes": 5206,
+              "jsFiles": 5,
+              "jsRawBytes": 438452,
+              "jsGzipBytes": 138259,
+              "files": [
+                {
+                  "file": "/assets/index-B6FFewKv.js",
+                  "rawBytes": 433912,
+                  "gzipBytes": 136117
+                },
+                {
+                  "file": "/assets/ExplorerScreen-BKQlixNR.js",
+                  "rawBytes": 3457,
+                  "gzipBytes": 1428
+                },
+                {
+                  "file": "/assets/route-DkqaYVzP.js",
+                  "rawBytes": 501,
+                  "gzipBytes": 344
+                },
+                {
+                  "file": "/assets/ui-strings-d3ii9IMh.js",
+                  "rawBytes": 463,
+                  "gzipBytes": 244
+                },
+                {
+                  "file": "/assets/explore-BOV66oTK.js",
+                  "rawBytes": 119,
+                  "gzipBytes": 126
+                }
+              ]
+            },
+            "/en/thinkers/kant": {
+              "status": 200,
+              "htmlBytes": 4801,
+              "jsFiles": 5,
+              "jsRawBytes": 438925,
+              "jsGzipBytes": 138485,
+              "files": [
+                {
+                  "file": "/assets/index-B6FFewKv.js",
+                  "rawBytes": 433912,
+                  "gzipBytes": 136117
+                },
+                {
+                  "file": "/assets/ExplorerScreen-BKQlixNR.js",
+                  "rawBytes": 3457,
+                  "gzipBytes": 1428
+                },
+                {
+                  "file": "/assets/_slug-Cah8eSPd.js",
+                  "rawBytes": 592,
+                  "gzipBytes": 352
+                },
+                {
+                  "file": "/assets/route-DkqaYVzP.js",
+                  "rawBytes": 501,
+                  "gzipBytes": 344
+                },
+                {
+                  "file": "/assets/ui-strings-d3ii9IMh.js",
+                  "rawBytes": 463,
+                  "gzipBytes": 244
+                }
+              ]
+            }
+          }
+        },
+        "entityHtml": {
+          "baseUrl": "http://127.0.0.1:4311",
+          "pagesChecked": 9,
+          "pagesOk": 9,
+          "pages": [
+            {
+              "path": "/en/thinkers/plato",
+              "status": 200,
+              "htmlBytes": 4753,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/en/thinkers/aristotle",
+              "status": 200,
+              "htmlBytes": 4713,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/en/thinkers/kant",
+              "status": 200,
+              "htmlBytes": 4794,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/es/thinkers/plato",
+              "status": 200,
+              "htmlBytes": 4782,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/es/thinkers/aristotle",
+              "status": 200,
+              "htmlBytes": 4827,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/es/thinkers/kant",
+              "status": 200,
+              "htmlBytes": 4850,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/fr/thinkers/plato",
+              "status": 200,
+              "htmlBytes": 4922,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/fr/thinkers/aristotle",
+              "status": 200,
+              "htmlBytes": 4874,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/fr/thinkers/kant",
+              "status": 200,
+              "htmlBytes": 4996,
+              "ok": true,
+              "problems": []
+            }
+          ]
+        },
+        "explorerPageServerAnswer": {
+          "url": "http://127.0.0.1:4311/en/explore?depth=deep&view=timeline",
+          "ms": [
+            2.6,
+            2.7,
+            1.4,
+            1.3,
+            1
+          ],
+          "medianMs": 1.4
+        }
+      },
+      "prerenderWithStartOption": {
+        "buildEnv": {
+          "PRERENDER_WITH": "start"
+        },
+        "baseUrl": "http://127.0.0.1:4311",
+        "urlPath": "/fr/thinkers/plato",
+        "prerenderedFile": "../tanstack-start/.output/public/fr/thinkers/plato/index.html",
+        "prerenderedFileBytes": 5001,
+        "nodeServerServesThePrerenderedFile": false,
+        "responseHeaders": {
+          "etag": null,
+          "last-modified": null,
+          "content-length": null,
+          "transfer-encoding": "chunked"
+        }
+      },
+      "devColdStart": {
+        "candidate": "tanstack-start",
+        "measure": "cold dev-server start to first HTTP 200 for /en/explore",
+        "command": "node_modules/.bin/vite dev --port 4312 --strictPort --host 127.0.0.1",
+        "runs": 5,
+        "ms": [
+          752,
+          783,
+          771,
+          734,
+          734
+        ],
+        "medianMs": 752,
+        "minMs": 734,
+        "maxMs": 783
+      },
+      "buildTime": {
+        "candidate": "tanstack-start",
+        "measure": "production build, cold",
+        "command": "node_modules/.bin/vite build",
+        "runs": 5,
+        "ms": [
+          776,
+          779,
+          781,
+          803,
+          718
+        ],
+        "medianMs": 779,
+        "minMs": 718,
+        "maxMs": 803
+      }
+    },
+    "astro": {
+      "versions": {
+        "astro": "7.5.3",
+        "@astrojs/react": "7.1.11",
+        "@astrojs/node": "11.2.2",
+        "@astrojs/ts-content-mapper": "0.2.1",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "typescript": "7.1.2",
+        "zod": "4.6.7"
+      },
+      "typecheck": {
+        "command": "pnpm typecheck",
+        "exitCode": 0,
+        "passes": true,
+        "lastLines": [
+          "20:15:25 [@astrojs/node] Enabling sessions with filesystem storage",
+          "20:15:25 [types] Generated 24ms",
+          "$ astro sync && tsc --noEmit --runExternalCode -p tsconfig.json"
+        ]
+      },
+      "urlStateTypeSafety": {
+        "command": "pnpm typecheck:typos",
+        "file": "astro/typo-checks/url-state-typos.tsx",
+        "exitCode": 2,
+        "casesThatFailTypecheck": 7,
+        "casesThatCompile": [
+          "8. A route that does not exist, through Astro's own i18n link helper. Compiles: the path is a string.",
+          "9. A language that is not configured, through Astro's own i18n link helper. Compiles: the locale is a string.",
+          "10. The same typo as case 1, written as a plain link. Compiles: nothing checks a query string."
+        ],
+        "cases": [
+          {
+            "case": 1,
+            "mistake": "Typo in a parameter name, in a link built with the app's own helper.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 2,
+            "mistake": "Wrong value for a parameter.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 3,
+            "mistake": "Wrong value type: `path` is a pair of ids, not one id.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 4,
+            "mistake": "Typo when reading.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 5,
+            "mistake": "Typo when updating.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 6,
+            "mistake": "Wrong value when updating.",
+            "failsTypecheck": true
+          },
+          {
+            "case": 7,
+            "mistake": "A language that does not exist (path parameter, not URL state).",
+            "failsTypecheck": true
+          },
+          {
+            "case": 8,
+            "mistake": "A route that does not exist, through Astro's own i18n link helper. Compiles: the path is a string.",
+            "failsTypecheck": false
+          },
+          {
+            "case": 9,
+            "mistake": "A language that is not configured, through Astro's own i18n link helper. Compiles: the locale is a string.",
+            "failsTypecheck": false
+          },
+          {
+            "case": 10,
+            "mistake": "The same typo as case 1, written as a plain link. Compiles: nothing checks a query string.",
+            "failsTypecheck": false
+          }
+        ],
+        "compilerOutput": [
+          "typo-checks/url-state-typos.astro(6,34): error TS2561: Object literal may only specify known properties, but 'depht' does not exist in type '{ sel?: string | undefined; depth?: \"deep\" | \"intro\" | \"medium\" | undefined; types?: \"concept\" | \"school\" | \"thinker\" |…",
+          "typo-checks/url-state-typos.astro(10,30): error TS2322: Type '\"map\"' is not assignable to type '\"network\" | \"timeline\" | undefined'.",
+          "typo-checks/url-state-typos.tsx(8,56): error TS2561: Object literal may only specify known properties, but 'depht' does not exist in type '{ sel?: string | undefined; depth?: \"deep\" | \"intro\" | \"medium\" | undefined; types?: \"concept\" | \"school\" | \"thinker\" | \"…",
+          "typo-checks/url-state-typos.tsx(11,56): error TS2322: Type '\"profound\"' is not assignable to type '\"deep\" | \"intro\" | \"medium\" | undefined'.",
+          "typo-checks/url-state-typos.tsx(14,55): error TS2322: Type 'string' is not assignable to type '[string, string]'.",
+          "typo-checks/url-state-typos.tsx(19,11): error TS2339: Property 'viw' does not exist on type '{ sel?: string | undefined; depth: \"deep\" | \"intro\" | \"medium\"; types: (\"concept\" | \"school\" | \"thinker\" | \"work\")[]; path?: [string, string] | undefined; view: \"netwo…",
+          "typo-checks/url-state-typos.tsx(21,12): error TS2353: Object literal may only specify known properties, and 'veiw' does not exist in type 'Partial<{ sel?: string | undefined; depth: \"deep\" | \"intro\" | \"medium\"; types: (\"concept\" | \"school\" | \"thinker\" | \"work\"…",
+          "typo-checks/url-state-typos.tsx(23,12): error TS2322: Type '\"map\"' is not assignable to type '\"network\" | \"timeline\" | undefined'.",
+          "typo-checks/url-state-typos.tsx(28,47): error TS2345: Argument of type '\"de\"' is not assignable to parameter of type '\"en\" | \"es\" | \"fr\"'."
+        ]
+      },
+      "build": {
+        "command": "node_modules/.bin/astro build",
+        "exitCode": 0,
+        "lastLines": [
+          "20:15:25 [build] Rearranging server assets...",
+          "20:15:25 [build] ✓ Completed in 194ms.",
+          "20:15:25 [build] Server built in 222ms",
+          "20:15:25 [build] Complete!"
+        ]
+      },
+      "mounts": {
+        "label": "astro",
+        "baseUrl": "http://127.0.0.1:4321",
+        "browser": "Google Chrome 159.0.8154.113 (headless, driven by playwright-core)",
+        "backForwardCache": "off (Playwright default)",
+        "fiveUrlStateChanges": {
+          "mountsBefore": 1,
+          "mountsAfter": 1,
+          "unmountsAfter": 0,
+          "sameInstance": true,
+          "sameCanvasDomNode": true,
+          "fullPageLoadsCausedByChanges": 0,
+          "apiRequestsFromBrowserCausedByChanges": 0,
+          "htmlFetchesFromServerCausedByChanges": 0,
+          "medianMsUntilUrlChanged": 30,
+          "steps": [
+            {
+              "click": "depth-deep",
+              "url": "/en/explore?depth=deep",
+              "msUntilUrlChanged": 19
+            },
+            {
+              "click": "view-timeline",
+              "url": "/en/explore?depth=deep&view=timeline",
+              "msUntilUrlChanged": 30
+            },
+            {
+              "click": "type-work",
+              "url": "/en/explore?depth=deep&types=thinker,concept,school&view=timeline",
+              "msUntilUrlChanged": 27
+            },
+            {
+              "click": "sel-kant",
+              "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&view=timeline",
+              "msUntilUrlChanged": 31
+            },
+            {
+              "click": "path-set",
+              "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline",
+              "msUntilUrlChanged": 30
+            }
+          ],
+          "finalUrl": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline"
+        },
+        "tenChangesAndOneBrowserBack": {
+          "mounts": 1,
+          "unmounts": 0
+        },
+        "defaultsStrippedUrl": "/en/explore",
+        "browserBackRestoresState": true,
+        "sharedLinkOpenedColdRestoresState": true,
+        "invalidValues": {
+          "requested": "/en/explore?depth=bogus&view=timeline&types=thinker,nope&sel=Not%20An%20Id&path=onlyone",
+          "state": {
+            "depth": "intro",
+            "types": [
+              "thinker",
+              "concept",
+              "school",
+              "work"
+            ],
+            "view": "timeline"
+          },
+          "urlAfterLoad": "/en/explore?view=timeline"
+        },
+        "explorerToEntityAndBack": {
+          "mountsBeforeLeaving": 1,
+          "entityPageWasFullPageLoad": true,
+          "backViaPageLink": {
+            "mounts": 2,
+            "sameInstance": false,
+            "sameCanvasDomNode": false,
+            "url": "/en/explore?sel=kant"
+          },
+          "thenAgainAndBackViaBrowserBack": {
+            "mounts": 3,
+            "sameInstanceAsFirst": false,
+            "sameCanvasDomNode": false,
+            "url": "/en/explore?sel=kant"
+          },
+          "fullPageLoadsInFlow": 5,
+          "apiRequestsFromBrowser": 0
+        },
+        "languageSwitchInExplorer": {
+          "mountsBefore": 1,
+          "mountsAfter": 2,
+          "sameInstance": false,
+          "sameCanvasDomNode": false,
+          "wasFullPageLoad": true,
+          "url": "/es/explore?depth=deep"
+        },
+        "coldEntityPageThenExplorer": {
+          "heading": "Platon",
+          "consoleErrors": 0,
+          "explorerReachedBy": "full page load",
+          "explorerUrl": "/fr/explore?sel=plato",
+          "mounts": 1
+        },
+        "consoleErrors": [],
+        "failedResponses": [],
+        "failures": []
+      },
+      "entityHtml": {
+        "baseUrl": "http://127.0.0.1:4321",
+        "pagesChecked": 9,
+        "pagesOk": 9,
+        "pages": [
+          {
+            "path": "/en/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 2025,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 2017,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 2047,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 2039,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 2074,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 2074,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 2110,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 2097,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 2148,
+            "ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "clientJs": {
+        "baseUrl": "http://127.0.0.1:4321",
+        "method": "Playwright response list, bodies gzipped with zlib level 9",
+        "routes": {
+          "/en/explore": {
+            "status": 200,
+            "htmlBytes": 9137,
+            "jsFiles": 3,
+            "jsRawBytes": 311287,
+            "jsGzipBytes": 94509,
+            "files": [
+              {
+                "file": "/_astro/client.ZuulSbmN.js",
+                "rawBytes": 212069,
+                "gzipBytes": 65369
+              },
+              {
+                "file": "/_astro/ExplorerIsland.nxdG8lPZ.js",
+                "rawBytes": 91328,
+                "gzipBytes": 26130
+              },
+              {
+                "file": "/_astro/react.rjRWtcm9.js",
+                "rawBytes": 7890,
+                "gzipBytes": 3010
+              }
+            ]
+          },
+          "/en/thinkers/kant": {
+            "status": 200,
+            "htmlBytes": 2051,
+            "jsFiles": 0,
+            "jsRawBytes": 0,
+            "jsGzipBytes": 0,
+            "files": []
+          }
+        }
+      },
+      "prerender": {
+        "baseUrl": "http://127.0.0.1:4321",
+        "urlPath": "/fr/thinkers/plato",
+        "prerenderedFile": "../astro/dist/client/fr/thinkers/plato.html",
+        "prerenderedFileBytes": 2158,
+        "nodeServerServesThePrerenderedFile": true,
+        "responseHeaders": {
+          "etag": "W/\"86e-1a2a97ae3e1\"",
+          "last-modified": "Thu, 24 Dec 2026 19:15:32 GMT",
+          "content-length": "2158",
+          "transfer-encoding": null
+        }
+      },
+      "explorerPageServerAnswer": {
+        "url": "http://127.0.0.1:4321/en/explore?depth=deep&view=timeline",
+        "ms": [
+          3.6,
+          2.9,
+          2.5,
+          2.3,
+          2
+        ],
+        "medianMs": 2.5
+      },
+      "mountsWithBackForwardCache": {
+        "label": "astro (bfcache on)",
+        "baseUrl": "http://127.0.0.1:4321",
+        "browser": "Google Chrome 159.0.8154.113 (headless, driven by playwright-core)",
+        "backForwardCache": "on",
+        "fiveUrlStateChanges": {
+          "mountsBefore": 1,
+          "mountsAfter": 1,
+          "unmountsAfter": 0,
+          "sameInstance": true,
+          "sameCanvasDomNode": true,
+          "fullPageLoadsCausedByChanges": 0,
+          "apiRequestsFromBrowserCausedByChanges": 0,
+          "htmlFetchesFromServerCausedByChanges": 0,
+          "medianMsUntilUrlChanged": 29,
+          "steps": [
+            {
+              "click": "depth-deep",
+              "url": "/en/explore?depth=deep",
+              "msUntilUrlChanged": 10
+            },
+            {
+              "click": "view-timeline",
+              "url": "/en/explore?depth=deep&view=timeline",
+              "msUntilUrlChanged": 29
+            },
+            {
+              "click": "type-work",
+              "url": "/en/explore?depth=deep&types=thinker,concept,school&view=timeline",
+              "msUntilUrlChanged": 28
+            },
+            {
+              "click": "sel-kant",
+              "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&view=timeline",
+              "msUntilUrlChanged": 29
+            },
+            {
+              "click": "path-set",
+              "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline",
+              "msUntilUrlChanged": 30
+            }
+          ],
+          "finalUrl": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline"
+        },
+        "tenChangesAndOneBrowserBack": {
+          "mounts": 1,
+          "unmounts": 0
+        },
+        "defaultsStrippedUrl": "/en/explore",
+        "browserBackRestoresState": true,
+        "sharedLinkOpenedColdRestoresState": true,
+        "invalidValues": {
+          "requested": "/en/explore?depth=bogus&view=timeline&types=thinker,nope&sel=Not%20An%20Id&path=onlyone",
+          "state": {
+            "depth": "intro",
+            "types": [
+              "thinker",
+              "concept",
+              "school",
+              "work"
+            ],
+            "view": "timeline"
+          },
+          "urlAfterLoad": "/en/explore?view=timeline"
+        },
+        "explorerToEntityAndBack": {
+          "mountsBeforeLeaving": 1,
+          "entityPageWasFullPageLoad": true,
+          "backViaPageLink": {
+            "mounts": 2,
+            "sameInstance": false,
+            "sameCanvasDomNode": false,
+            "url": "/en/explore?sel=kant"
+          },
+          "thenAgainAndBackViaBrowserBack": {
+            "mounts": 2,
+            "sameInstanceAsFirst": false,
+            "sameCanvasDomNode": false,
+            "url": "/en/explore?sel=kant"
+          },
+          "fullPageLoadsInFlow": 4,
+          "apiRequestsFromBrowser": 0
+        },
+        "languageSwitchInExplorer": {
+          "mountsBefore": 1,
+          "mountsAfter": 2,
+          "sameInstance": false,
+          "sameCanvasDomNode": false,
+          "wasFullPageLoad": true,
+          "url": "/es/explore?depth=deep"
+        },
+        "coldEntityPageThenExplorer": {
+          "heading": "Platon",
+          "consoleErrors": 0,
+          "explorerReachedBy": "full page load",
+          "explorerUrl": "/fr/explore?sel=plato",
+          "mounts": 1
+        },
+        "consoleErrors": [],
+        "failedResponses": [],
+        "failures": []
+      },
+      "entityHtmlFromStaticFiles": {
+        "baseUrl": "http://127.0.0.1:4330",
+        "pagesChecked": 9,
+        "pagesOk": 9,
+        "pages": [
+          {
+            "path": "/en/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 2025,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 2017,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/en/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 2047,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 2039,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 2074,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/es/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 2074,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/plato",
+            "status": 200,
+            "htmlBytes": 2110,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/aristotle",
+            "status": 200,
+            "htmlBytes": 2097,
+            "ok": true,
+            "problems": []
+          },
+          {
+            "path": "/fr/thinkers/kant",
+            "status": 200,
+            "htmlBytes": 2148,
+            "ok": true,
+            "problems": []
+          }
+        ]
+      },
+      "keepAliveVariant": {
+        "buildEnv": {
+          "PUBLIC_KEEP_CANVAS_ALIVE": "1"
+        },
+        "mounts": {
+          "label": "astro (keep-alive)",
+          "baseUrl": "http://127.0.0.1:4321",
+          "browser": "Google Chrome 159.0.8154.113 (headless, driven by playwright-core)",
+          "backForwardCache": "off (Playwright default)",
+          "fiveUrlStateChanges": {
+            "mountsBefore": 1,
+            "mountsAfter": 1,
+            "unmountsAfter": 0,
+            "sameInstance": true,
+            "sameCanvasDomNode": true,
+            "fullPageLoadsCausedByChanges": 0,
+            "apiRequestsFromBrowserCausedByChanges": 0,
+            "htmlFetchesFromServerCausedByChanges": 5,
+            "medianMsUntilUrlChanged": 314,
+            "steps": [
+              {
+                "click": "depth-deep",
+                "url": "/en/explore?depth=deep",
+                "msUntilUrlChanged": 71
+              },
+              {
+                "click": "view-timeline",
+                "url": "/en/explore?depth=deep&view=timeline",
+                "msUntilUrlChanged": 314
+              },
+              {
+                "click": "type-work",
+                "url": "/en/explore?depth=deep&types=thinker,concept,school&view=timeline",
+                "msUntilUrlChanged": 413
+              },
+              {
+                "click": "sel-kant",
+                "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&view=timeline",
+                "msUntilUrlChanged": 412
+              },
+              {
+                "click": "path-set",
+                "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline",
+                "msUntilUrlChanged": 296
+              }
+            ],
+            "finalUrl": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline"
+          },
+          "tenChangesAndOneBrowserBack": {
+            "mounts": 1,
+            "unmounts": 0
+          },
+          "defaultsStrippedUrl": "/en/explore",
+          "browserBackRestoresState": true,
+          "sharedLinkOpenedColdRestoresState": true,
+          "invalidValues": {
+            "requested": "/en/explore?depth=bogus&view=timeline&types=thinker,nope&sel=Not%20An%20Id&path=onlyone",
+            "state": {
+              "depth": "intro",
+              "types": [
+                "thinker",
+                "concept",
+                "school",
+                "work"
+              ],
+              "view": "timeline"
+            },
+            "urlAfterLoad": "/en/explore?view=timeline"
+          },
+          "explorerToEntityAndBack": {
+            "mountsBeforeLeaving": 1,
+            "entityPageWasFullPageLoad": false,
+            "backViaPageLink": {
+              "mounts": 1,
+              "sameInstance": true,
+              "sameCanvasDomNode": true,
+              "url": "/en/explore?sel=kant"
+            },
+            "thenAgainAndBackViaBrowserBack": {
+              "mounts": 1,
+              "sameInstanceAsFirst": true,
+              "sameCanvasDomNode": true,
+              "url": "/en/explore?sel=kant"
+            },
+            "fullPageLoadsInFlow": 1,
+            "apiRequestsFromBrowser": 0
+          },
+          "languageSwitchInExplorer": {
+            "mountsBefore": 1,
+            "mountsAfter": 1,
+            "sameInstance": true,
+            "sameCanvasDomNode": true,
+            "wasFullPageLoad": false,
+            "url": "/es/explore?depth=deep"
+          },
+          "coldEntityPageThenExplorer": {
+            "heading": "Platon",
+            "consoleErrors": 0,
+            "explorerReachedBy": "client-side navigation",
+            "explorerUrl": "/fr/explore?sel=plato",
+            "mounts": 1
+          },
+          "consoleErrors": [],
+          "failedResponses": [],
+          "failures": []
+        },
+        "clientJs": {
+          "baseUrl": "http://127.0.0.1:4321",
+          "method": "Playwright response list, bodies gzipped with zlib level 9",
+          "routes": {
+            "/en/explore": {
+              "status": 200,
+              "htmlBytes": 9535,
+              "jsFiles": 6,
+              "jsRawBytes": 331407,
+              "jsGzipBytes": 102148,
+              "files": [
+                {
+                  "file": "/_astro/client.D6PV77Qi.js",
+                  "rawBytes": 212113,
+                  "gzipBytes": 65395
+                },
+                {
+                  "file": "/_astro/ExplorerIsland.BFZagmgV.js",
+                  "rawBytes": 93672,
+                  "gzipBytes": 27112
+                },
+                {
+                  "file": "/_astro/client.BO7wLDYa.js",
+                  "rawBytes": 13411,
+                  "gzipBytes": 4658
+                },
+                {
+                  "file": "/_astro/react.DQwbazD8.js",
+                  "rawBytes": 7857,
+                  "gzipBytes": 3011
+                },
+                {
+                  "file": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BMAWzhqI.js",
+                  "rawBytes": 4055,
+                  "gzipBytes": 1738
+                },
+                {
+                  "file": "/_astro/rolldown-runtime.DRW34idl.js",
+                  "rawBytes": 299,
+                  "gzipBytes": 234
+                }
+              ]
+            },
+            "/en/thinkers/kant": {
+              "status": 200,
+              "htmlBytes": 11486,
+              "jsFiles": 3,
+              "jsRawBytes": 17765,
+              "jsGzipBytes": 6630,
+              "files": [
+                {
+                  "file": "/_astro/client.BO7wLDYa.js",
+                  "rawBytes": 13411,
+                  "gzipBytes": 4658
+                },
+                {
+                  "file": "/_astro/ClientRouter.astro_astro_type_script_index_0_lang.BMAWzhqI.js",
+                  "rawBytes": 4055,
+                  "gzipBytes": 1738
+                },
+                {
+                  "file": "/_astro/rolldown-runtime.DRW34idl.js",
+                  "rawBytes": 299,
+                  "gzipBytes": 234
+                }
+              ]
+            }
+          }
+        },
+        "entityHtml": {
+          "baseUrl": "http://127.0.0.1:4321",
+          "pagesChecked": 9,
+          "pagesOk": 9,
+          "pages": [
+            {
+              "path": "/en/thinkers/plato",
+              "status": 200,
+              "htmlBytes": 10965,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/en/thinkers/aristotle",
+              "status": 200,
+              "htmlBytes": 10957,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/en/thinkers/kant",
+              "status": 200,
+              "htmlBytes": 10987,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/es/thinkers/plato",
+              "status": 200,
+              "htmlBytes": 11001,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/es/thinkers/aristotle",
+              "status": 200,
+              "htmlBytes": 11036,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/es/thinkers/kant",
+              "status": 200,
+              "htmlBytes": 11036,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/fr/thinkers/plato",
+              "status": 200,
+              "htmlBytes": 11061,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/fr/thinkers/aristotle",
+              "status": 200,
+              "htmlBytes": 11048,
+              "ok": true,
+              "problems": []
+            },
+            {
+              "path": "/fr/thinkers/kant",
+              "status": 200,
+              "htmlBytes": 11099,
+              "ok": true,
+              "problems": []
+            }
+          ]
+        },
+        "explorerPageServerAnswer": {
+          "url": "http://127.0.0.1:4321/en/explore?depth=deep&view=timeline",
+          "ms": [
+            2.4,
+            1.7,
+            1.5,
+            1.7,
+            1.3
+          ],
+          "medianMs": 1.7
+        },
+        "fiveUrlStateChangesWithReducedMotion": {
+          "mountsBefore": 1,
+          "mountsAfter": 1,
+          "unmountsAfter": 0,
+          "sameInstance": true,
+          "sameCanvasDomNode": true,
+          "fullPageLoadsCausedByChanges": 0,
+          "apiRequestsFromBrowserCausedByChanges": 0,
+          "htmlFetchesFromServerCausedByChanges": 5,
+          "medianMsUntilUrlChanged": 315,
+          "steps": [
+            {
+              "click": "depth-deep",
+              "url": "/en/explore?depth=deep",
+              "msUntilUrlChanged": 71
+            },
+            {
+              "click": "view-timeline",
+              "url": "/en/explore?depth=deep&view=timeline",
+              "msUntilUrlChanged": 315
+            },
+            {
+              "click": "type-work",
+              "url": "/en/explore?depth=deep&types=thinker,concept,school&view=timeline",
+              "msUntilUrlChanged": 297
+            },
+            {
+              "click": "sel-kant",
+              "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&view=timeline",
+              "msUntilUrlChanged": 412
+            },
+            {
+              "click": "path-set",
+              "url": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline",
+              "msUntilUrlChanged": 413
+            }
+          ],
+          "finalUrl": "/en/explore?sel=kant&depth=deep&types=thinker,concept,school&path=plato,kant&view=timeline"
+        }
+      },
+      "devColdStart": {
+        "candidate": "astro",
+        "measure": "cold dev-server start to first HTTP 200 for /en/explore",
+        "command": "node_modules/.bin/astro dev --port 4320 --host 127.0.0.1 --ignore-lock",
+        "runs": 5,
+        "ms": [
+          862,
+          783,
+          845,
+          784,
+          791
+        ],
+        "medianMs": 791,
+        "minMs": 783,
+        "maxMs": 862
+      },
+      "buildTime": {
+        "candidate": "astro",
+        "measure": "production build, cold",
+        "command": "node_modules/.bin/astro build",
+        "runs": 5,
+        "ms": [
+          523,
+          529,
+          532,
+          562,
+          544
+        ],
+        "medianMs": 532,
+        "minMs": 523,
+        "maxMs": 562
+      }
+    }
+  },
+  "buildAtScale": {
+    "note": "Extra, three runs per candidate: 503 entities (3 real, 500 generated copies) in 3 languages. Tiny identical pages, so this exercises the prerender machinery, not real content.",
+    "entities": 503,
+    "languages": 3,
+    "entityPages": 1509,
+    "runsPerCandidate": 3,
+    "builds": [
+      {
+        "candidate": "tanstack-start",
+        "buildMs": [
+          2248,
+          2032,
+          2141
+        ],
+        "medianBuildMs": 2141,
+        "htmlFilesWritten": 1509
+      },
+      {
+        "candidate": "astro",
+        "buildMs": [
+          1154,
+          1170,
+          1468
+        ],
+        "medianBuildMs": 1170,
+        "htmlFilesWritten": 1509
+      }
+    ]
+  },
+  "urlStateLinesOfCode": {
+    "shared": {
+      "urlStateLines": 22,
+      "keepAliveOnlyLines": 0,
+      "regions": [
+        {
+          "file": "shared/src/explore-state.ts",
+          "part": "schema, shared by both candidates",
+          "lines": 22
+        }
+      ]
+    },
+    "tanstack-start": {
+      "urlStateLines": 22,
+      "keepAliveOnlyLines": 6,
+      "regions": [
+        {
+          "file": "tanstack-start/src/router.tsx",
+          "part": "readable lists in the URL (optional: the default is JSON)",
+          "lines": 15
+        },
+        {
+          "file": "tanstack-start/src/routes/$lang/explore.tsx",
+          "part": "validation, defaults",
+          "lines": 2
+        },
+        {
+          "file": "tanstack-start/src/components/ExplorerScreen.tsx",
+          "part": "read, update",
+          "lines": 5
+        },
+        {
+          "file": "tanstack-start/src/components/ExplorerScreen.tsx",
+          "part": "remember the last state while another page is shown",
+          "lines": 6,
+          "keepAliveOnly": true
+        }
+      ]
+    },
+    "astro": {
+      "urlStateLines": 48,
+      "keepAliveOnlyLines": 52,
+      "regions": [
+        {
+          "file": "astro/src/lib/explore-url.ts",
+          "part": "parse, serialize, typed href",
+          "lines": 21
+        },
+        {
+          "file": "astro/src/lib/explore-url.ts",
+          "part": "read, update (React hook)",
+          "lines": 27
+        },
+        {
+          "file": "astro/src/lib/explore-url-keepalive.ts",
+          "part": "URL-state hook on top of Astro's ClientRouter",
+          "lines": 27,
+          "keepAliveOnly": true
+        },
+        {
+          "file": "astro/src/components/ExplorerHost.astro",
+          "part": "the island on every page, hidden outside the explorer",
+          "lines": 25,
+          "keepAliveOnly": true
+        }
+      ]
+    }
+  },
+  "maturity": {
+    "asOf": "2026-12-24",
+    "countedSince": "2026-09-24",
+    "packages": {
+      "@tanstack/react-start": {
+        "latest": "1.170.3",
+        "latestPublished": "2026-12-23",
+        "majorLineStarted": "1.111.10 on 2025-02-25",
+        "stableReleasesLast3Months": 15,
+        "stableReleasesLast3MonthsInLatestMajor": 15
+      },
+      "@tanstack/react-router": {
+        "latest": "1.172.1",
+        "latestPublished": "2026-12-23",
+        "majorLineStarted": "1.0.0 on 2023-12-23",
+        "stableReleasesLast3Months": 10,
+        "stableReleasesLast3MonthsInLatestMajor": 10
+      },
+      "nitro": {
+        "latest": "3.0.26122300",
+        "latestPublished": "2026-12-23",
+        "majorLineStarted": "3.0.0 on 2025-10-10",
+        "stableReleasesLast3Months": 1,
+        "stableReleasesLast3MonthsInLatestMajor": 1
+      },
+      "astro": {
+        "latest": "7.5.3",
+        "latestPublished": "2026-12-21",
+        "majorLineStarted": "7.0.0 on 2026-06-22",
+        "stableReleasesLast3Months": 22,
+        "stableReleasesLast3MonthsInLatestMajor": 22
+      },
+      "@astrojs/react": {
+        "latest": "7.1.11",
+        "latestPublished": "2026-12-21",
+        "majorLineStarted": "7.0.0 on 2026-09-22",
+        "stableReleasesLast3Months": 13,
+        "stableReleasesLast3MonthsInLatestMajor": 13
+      },
+      "@astrojs/node": {
+        "latest": "11.2.2",
+        "latestPublished": "2026-12-21",
+        "majorLineStarted": "11.0.0 on 2026-06-22",
+        "stableReleasesLast3Months": 12,
+        "stableReleasesLast3MonthsInLatestMajor": 12
+      },
+      "@astrojs/ts-content-mapper": {
+        "latest": "0.2.1",
+        "latestPublished": "2026-12-10",
+        "majorLineStarted": "0.0.0 on 2026-09-17",
+        "stableReleasesLast3Months": 1,
+        "stableReleasesLast3MonthsInLatestMajor": 1
+      },
+      "next": {
+        "latest": "16.5.3",
+        "latestPublished": "2026-12-17",
+        "majorLineStarted": "16.0.0 on 2025-10-22",
+        "stableReleasesLast3Months": 17,
+        "stableReleasesLast3MonthsInLatestMajor": 13
+      },
+      "@sveltejs/kit": {
+        "latest": "3.7.0",
+        "latestPublished": "2026-12-22",
+        "majorLineStarted": "3.0.0 on 2026-10-01",
+        "stableReleasesLast3Months": 17,
+        "stableReleasesLast3MonthsInLatestMajor": 16
+      },
+      "svelte": {
+        "latest": "5.63.0",
+        "latestPublished": "2026-12-20",
+        "majorLineStarted": "5.0.0 on 2024-10-19",
+        "stableReleasesLast3Months": 14,
+        "stableReleasesLast3MonthsInLatestMajor": 14
+      }
+    }
+  },
+  "about": "Written by hand, not measured. run-all.mjs copies this file into results.json unchanged. 'By the docs' means: read in the official documentation on 2026-12-24, not tried.",
+  "i18n": {
+    "tanstack-start": {
+      "frameworkOffers": "No i18n module. A `$lang` path parameter with `params.parse` gives a typed 'en' | 'es' | 'fr' param in every route and link, and a 404 for /de/explore. The docs describe optional `{-$locale}` segments and a URL `rewrite` hook for use with Paraglide; neither was tried.",
+      "handRolled": "`<html lang>` (root route reads the param), canonical and hreflang links (route `head()`), the UI string table, the language switcher (a `<Link to=\".\" params={{ lang }} search>` that keeps the URL state)."
+    },
+    "astro": {
+      "frameworkOffers": "`i18n` config (locales, defaultLocale, `prefixDefaultLocale`), `Astro.currentLocale` (checked by hand: 'es' and 'fr' on /es/... and /fr/... pages under a `[lang]` folder), link helpers such as `getRelativeLocaleUrl(locale, path)` whose arguments are plain strings (typo cases 8 and 9 compile).",
+      "handRolled": "The `[lang]` folder with `getStaticPaths`, the 404 for an unknown language on the server-rendered explorer page, `<html lang>`, canonical and hreflang links, the UI string table. The language switcher had to move inside the React island, because its links carry the URL state and HTML rendered by Astro does not change when that state changes."
+    }
+  },
+  "friction": {
+    "tanstack-start": [
+      "Prerendered pages were not served by the Node server when configured with TanStack Start's own `prerender` option: the files are written, but Nitro's list of static files is fixed before that step runs, so each request is rendered again (measured: prerenderWithStartOption). Configuring the same routes in Nitro's `prerender.routes` works. About an hour, including a wrong first test.",
+      "Arrays in the query string are JSON by default (`types=%5B%22thinker%22%2C...`). Readable `types=thinker,work` needs a custom `parseSearch`/`stringifySearch` on the router: 15 of the 22 URL-state lines.",
+      "A typo in a key inside a spread updater, `search: (prev) => ({ ...prev, veiw: 'timeline' })`, compiles (typo case 5). The object form `search={{ veiw: ... }}` does not.",
+      "The canvas remounts when the explorer route is left and entered again. Keeping it alive means rendering the explorer in the `$lang` layout and hiding it on other routes (6 extra lines); the explorer's code and its data then load on entity pages too.",
+      "nitro 3.0.26122300 was published the day before this spike and is the first 3.x release that is not a pre-release or a deprecated placeholder; its README still points to Nitro v2 as the stable release."
+    ],
+    "astro": [
+      "`astro check` refuses TypeScript 7 ('install TypeScript 6 instead'). Type-checking .astro files with tsc needs the experimental @astrojs/ts-content-mapper (0.2.1) and `tsc --runExternalCode`.",
+      "No client router and no typed query strings: parsing, serialising, the typed href helper and the React hook are hand-written (48 lines), and type safety covers only links built through that helper.",
+      "Keeping the canvas alive across pages needs `<ClientRouter />` plus `transition:persist`, a hidden copy of the island on every other page, and a second URL-state hook, because the router owns the history (52 extra lines). Every URL-state change then fetches the explorer page from the server again (5 HTML requests for 5 changes).",
+      "In that variant a cold entity page followed by a client-side navigation to the explorer raised React error 418: the never-hydrated placeholder replaced the server-rendered island and hydrated with the new page's props. Fixed with a 3-line inline script that removes the persist attribute from a placeholder that never hydrated.",
+      "`astro dev` detects an AI agent's terminal and moves itself to the background (the started process exits, another one keeps the port). `astro dev stop` ends it; `--ignore-lock` keeps it in the foreground.",
+      "Anything outside the island that depends on the URL state (here: the language links) has to move into the island."
+    ]
+  },
+  "notMeasured": [
+    "Behaviour with a real WebGL context. <GraphCanvas> is a stand-in; a remount of the real renderer also costs a context, GPU buffers and a layout run. Whether Chrome keeps a page with a live WebGL context in the back/forward cache was not tested.",
+    "Browsers other than Chrome 159, headless.",
+    "Build time with real content. The 1,509-page runs used tiny identical pages.",
+    "Hosting the explorer route as static files only. Both candidates render it on the Node server.",
+    "Compression. Sizes are gzip level 9 computed by the measuring script; neither Node server compresses.",
+    "Next.js and SvelteKit: nothing was built or run."
+  ],
+  "notBuilt": {
+    "next": {
+      "status": "not built",
+      "version": "16.5.3 (App Router), docs at git tag v16.5.3",
+      "typedUrlState": "By the docs: `typedRoutes: true` (stable) type-checks literal `href`s of `next/link` and of `router.push/replace/prefetch`; non-literal strings need `as Route`. That covers the path, not the query. `PageProps<'/[lang]/explore'>` types `params`; `searchParams` is `Promise<{ [key: string]: string | string[] | undefined }>` and `useSearchParams()` returns a read-only URLSearchParams. No schema validation of search params in the framework: zod parsing by hand, or a third-party library such as nuqs (not evaluated).",
+      "layoutPersistence": "By the docs: 'On navigation, layouts preserve state, remain interactive, and do not rerender', so a canvas placed in a shared layout would stay mounted. `window.history.pushState/replaceState` are integrated with the router, so `useSearchParams` updates without a reload. A page that reads the `searchParams` prop is rendered at request time, and navigations ask the server for a Server Component payload. With `cacheComponents`, a route that is navigated away from is kept in a hidden React `<Activity>`: state survives, but 'Effects are cleaned up when a route is hidden, and recreated when it becomes visible again', which for a WebGL canvas created in an effect means a new context unless it lives in a layout.",
+      "prerenderPlusNodeServer": "By the docs: yes. `generateStaticParams` prerenders dynamic segments at build time, `next start` is a Node server that 'supports all Next.js features', `output: 'standalone'` produces a minimal server folder. `output: 'export'` gives static files only and drops everything that needs a server.",
+      "i18nRouting": "By the docs: the App Router has no i18n routing option. The guide's recipe is hand-written: an `app/[lang]` folder, locale detection and redirect in `proxy.js`, `generateStaticParams` for the locales, `<html lang={(await params).lang}>` in the root layout, dictionaries loaded by a function; or one of ten listed libraries (next-intl and others). hreflang links: `alternates.languages` in the Metadata API.",
+      "whereItLoses": "URL state is not typed by the framework, so it needs the same hand-written layer as Astro or a third-party library. The explorer is a client-side screen, yet the route model is server-first (Server Components, request-time APIs, caching modes): a second model to learn that this product's main screen does not use. Not built, so no numbers."
+    },
+    "sveltekit": {
+      "status": "not built",
+      "version": "3.7.0 (Svelte 5.63.0), docs from the main branch of sveltejs/kit on 2026-12-24",
+      "typedUrlState": "By the docs: path params are typed (generated `./$types`, `$app/types`); a matcher in `src/params.ts` (`defineParams`) may be a Standard Schema, so a zod enum could validate and type `[lang=lang]`; `resolve('/blog/[id=number]', { id: 1 })` builds type-checked paths. Search params are `url.searchParams` / `page.url.searchParams` (a read-only URLSearchParams of strings): no typing or validation in the docs read, so the same hand-written zod layer as Astro, or a third-party library such as sveltekit-search-params (not evaluated).",
+      "layoutPersistence": "By the docs: navigating within a route 'won't cause the layout, page and any other components within to be destroyed and recreated'; a `load` re-run 'does not cause the component to be recreated'; a `load` re-runs only when a search param it reads changes; `goto('?key=value')` changes the query. The pages read do not say in so many words that a `+layout.svelte` shared by two different routes stays mounted when the route changes; that is the expected behaviour, and it is not measured.",
+      "prerenderPlusNodeServer": "By the docs: yes. `export const prerender = true` per route (or 'auto'), an `entries()` function (may be async) lists the values of dynamic params, and adapter-node builds a Node server (`node build`) where 'client assets and prerendered output are served from a list of files recorded during the build', with .br and .gz variants written by default.",
+      "i18nRouting": "By the docs: no i18n routing module. Building blocks: `[[lang]]` optional params, matchers, the `reroute` hook for translated pathnames, `<html lang=\"%lang%\">` filled in the `handle` hook. Paraglide is offered as an official add-on (`sv add paraglide`). hreflang links are not covered in the pages read; they would be written by hand in `<svelte:head>`.",
+      "costOfLeavingReact": "The renderer itself is not the cost: sigma, cytoscape, cosmos.gl and 3d-force-graph (all in the renderer spike) have imperative APIs and are mounted from an `onMount` or an attachment in the same way as from a React effect. The costs are around it: (1) React-only options drop out, for example reagraph from the renderer spike, the @react-sigma/core wrapper and react-three-fiber for the 3D view (Threlte is the Svelte counterpart); (2) React UI component libraries and the React code written so far are not reusable; (3) contributors and AI-drafted code meet a second component model (Svelte 5 runes); (4) typed URL state is as hand-written as in Astro. SvelteKit 3.0.0 was released on 2026-10-01, under three months before this spike.",
+      "whereItLoses": "No typed search params, a smaller ecosystem for the libraries listed above, and a major version that is under three months old. Not built, so no numbers."
+    }
+  },
+  "earlierPipelineRuns": {
+    "note": "Medians (ms, 5 runs each) of two earlier complete runs of run-all.mjs on the same day, copied by hand from their output. The run that `candidates.*` records is the third. They show how much the timings move on this laptop.",
+    "tanstack-start": {
+      "devColdStartMedianMs": [
+        707,
+        802
+      ],
+      "buildMedianMs": [
+        918,
+        849
+      ]
+    },
+    "astro": {
+      "devColdStartMedianMs": [
+        738,
+        986
+      ],
+      "buildMedianMs": [
+        500,
+        640
+      ]
+    }
+  }
+}

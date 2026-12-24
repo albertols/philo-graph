@@ -1,0 +1,46 @@
+# Shared style of every figure. Decision: docs/adr/0013-documentation.md
+# Colour names the layer, never a status.
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-id: 0
+  }
+}
+
+classes: {
+  content: {
+    style: {fill: "#E6F4EA"; stroke: "#1E8E3E"; font-color: "#12261A"; border-radius: 8; font-size: 18}
+  }
+  pipeline: {
+    style: {fill: "#ECEFF1"; stroke: "#455A64"; font-color: "#1C2529"; border-radius: 8; font-size: 18}
+  }
+  db: {
+    shape: cylinder
+    style: {fill: "#E3F2FD"; stroke: "#1565C0"; font-color: "#0D2B4E"; font-size: 18}
+  }
+  api: {
+    style: {fill: "#FFF3E0"; stroke: "#E65100"; font-color: "#3E1C00"; border-radius: 8; font-size: 18}
+  }
+  web: {
+    style: {fill: "#F3E5F5"; stroke: "#6A1B9A"; font-color: "#2A0B3D"; border-radius: 8; font-size: 18}
+  }
+  external: {
+    style: {fill: "#FFFFFF"; stroke: "#757575"; font-color: "#212121"; border-radius: 8; stroke-dash: 4; font-size: 18}
+  }
+  data: {
+    style: {fill: "#FFFFFF"; stroke: "#424242"; font-color: "#212121"; font-size: 18}
+  }
+  actor: {
+    shape: person
+    style: {fill: "#FAFAFA"; stroke: "#424242"; font-color: "#212121"; font-size: 18}
+  }
+  group: {
+    style: {fill: "#FAFAFA"; stroke: "#BDBDBD"; font-color: "#424242"; border-radius: 12; font-size: 20; bold: true}
+  }
+  flow: {
+    style: {stroke: "#424242"; font-color: "#212121"; font-size: 16}
+  }
+  wait: {
+    style: {stroke: "#757575"; font-color: "#424242"; stroke-dash: 5; font-size: 16}
+  }
+}

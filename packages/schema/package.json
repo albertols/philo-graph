@@ -1,0 +1,14 @@
+{
+  "name": "@philo-graph/schema",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The ontology and the content contract. Every other package imports its types from here.",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  }
+}

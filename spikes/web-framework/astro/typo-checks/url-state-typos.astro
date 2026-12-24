@@ -1,0 +1,11 @@
+---
+// Mistakes on purpose, in an Astro component: this shows that the type check reaches `.astro` files.
+import { exploreHref } from '../src/lib/explore-url.ts'
+
+// 11. Typo in a parameter name inside Astro frontmatter.
+const href = exploreHref('en', { depht: 'deep' })
+---
+
+<!-- 12. Wrong value inside an Astro template expression. -->
+<a href={exploreHref('fr', { view: 'map' })}>x</a>
+<a href={href}>y</a>

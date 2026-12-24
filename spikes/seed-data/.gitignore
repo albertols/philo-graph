@@ -1,0 +1,10 @@
+node_modules/
+.cache/
+
+# Public domain in one country only: held back until a person accepts them (docs/adr/0014).
+thumbs/beauvoir.jpg
+thumbs/camus.jpg
+thumbs/foucault.jpg
+thumbs/ortega-y-gasset.jpg
+thumbs/russell.jpg
+thumbs/whitehead.jpg

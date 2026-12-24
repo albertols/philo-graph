@@ -1,0 +1,82 @@
+{
+  "about": "Written by hand, not measured. run-all.mjs copies this file into results.json unchanged. 'By the docs' means: read in the official documentation on 2026-12-24, not tried.",
+  "i18n": {
+    "tanstack-start": {
+      "frameworkOffers": "No i18n module. A `$lang` path parameter with `params.parse` gives a typed 'en' | 'es' | 'fr' param in every route and link, and a 404 for /de/explore. The docs describe optional `{-$locale}` segments and a URL `rewrite` hook for use with Paraglide; neither was tried.",
+      "handRolled": "`<html lang>` (root route reads the param), canonical and hreflang links (route `head()`), the UI string table, the language switcher (a `<Link to=\".\" params={{ lang }} search>` that keeps the URL state)."
+    },
+    "astro": {
+      "frameworkOffers": "`i18n` config (locales, defaultLocale, `prefixDefaultLocale`), `Astro.currentLocale` (checked by hand: 'es' and 'fr' on /es/... and /fr/... pages under a `[lang]` folder), link helpers such as `getRelativeLocaleUrl(locale, path)` whose arguments are plain strings (typo cases 8 and 9 compile).",
+      "handRolled": "The `[lang]` folder with `getStaticPaths`, the 404 for an unknown language on the server-rendered explorer page, `<html lang>`, canonical and hreflang links, the UI string table. The language switcher had to move inside the React island, because its links carry the URL state and HTML rendered by Astro does not change when that state changes."
+    }
+  },
+  "friction": {
+    "tanstack-start": [
+      "Prerendered pages were not served by the Node server when configured with TanStack Start's own `prerender` option: the files are written, but Nitro's list of static files is fixed before that step runs, so each request is rendered again (measured: prerenderWithStartOption). Configuring the same routes in Nitro's `prerender.routes` works. About an hour, including a wrong first test.",
+      "Arrays in the query string are JSON by default (`types=%5B%22thinker%22%2C...`). Readable `types=thinker,work` needs a custom `parseSearch`/`stringifySearch` on the router: 15 of the 22 URL-state lines.",
+      "A typo in a key inside a spread updater, `search: (prev) => ({ ...prev, veiw: 'timeline' })`, compiles (typo case 5). The object form `search={{ veiw: ... }}` does not.",
+      "The canvas remounts when the explorer route is left and entered again. Keeping it alive means rendering the explorer in the `$lang` layout and hiding it on other routes (6 extra lines); the explorer's code and its data then load on entity pages too.",
+      "nitro 3.0.26122300 was published the day before this spike and is the first 3.x release that is not a pre-release or a deprecated placeholder; its README still points to Nitro v2 as the stable release."
+    ],
+    "astro": [
+      "`astro check` refuses TypeScript 7 ('install TypeScript 6 instead'). Type-checking .astro files with tsc needs the experimental @astrojs/ts-content-mapper (0.2.1) and `tsc --runExternalCode`.",
+      "No client router and no typed query strings: parsing, serialising, the typed href helper and the React hook are hand-written (48 lines), and type safety covers only links built through that helper.",
+      "Keeping the canvas alive across pages needs `<ClientRouter />` plus `transition:persist`, a hidden copy of the island on every other page, and a second URL-state hook, because the router owns the history (52 extra lines). Every URL-state change then fetches the explorer page from the server again (5 HTML requests for 5 changes).",
+      "In that variant a cold entity page followed by a client-side navigation to the explorer raised React error 418: the never-hydrated placeholder replaced the server-rendered island and hydrated with the new page's props. Fixed with a 3-line inline script that removes the persist attribute from a placeholder that never hydrated.",
+      "`astro dev` detects an AI agent's terminal and moves itself to the background (the started process exits, another one keeps the port). `astro dev stop` ends it; `--ignore-lock` keeps it in the foreground.",
+      "Anything outside the island that depends on the URL state (here: the language links) has to move into the island."
+    ]
+  },
+  "notMeasured": [
+    "Behaviour with a real WebGL context. <GraphCanvas> is a stand-in; a remount of the real renderer also costs a context, GPU buffers and a layout run. Whether Chrome keeps a page with a live WebGL context in the back/forward cache was not tested.",
+    "Browsers other than Chrome 159, headless.",
+    "Build time with real content. The 1,509-page runs used tiny identical pages.",
+    "Hosting the explorer route as static files only. Both candidates render it on the Node server.",
+    "Compression. Sizes are gzip level 9 computed by the measuring script; neither Node server compresses.",
+    "Next.js and SvelteKit: nothing was built or run."
+  ],
+  "notBuilt": {
+    "next": {
+      "status": "not built",
+      "version": "16.5.3 (App Router), docs at git tag v16.5.3",
+      "typedUrlState": "By the docs: `typedRoutes: true` (stable) type-checks literal `href`s of `next/link` and of `router.push/replace/prefetch`; non-literal strings need `as Route`. That covers the path, not the query. `PageProps<'/[lang]/explore'>` types `params`; `searchParams` is `Promise<{ [key: string]: string | string[] | undefined }>` and `useSearchParams()` returns a read-only URLSearchParams. No schema validation of search params in the framework: zod parsing by hand, or a third-party library such as nuqs (not evaluated).",
+      "layoutPersistence": "By the docs: 'On navigation, layouts preserve state, remain interactive, and do not rerender', so a canvas placed in a shared layout would stay mounted. `window.history.pushState/replaceState` are integrated with the router, so `useSearchParams` updates without a reload. A page that reads the `searchParams` prop is rendered at request time, and navigations ask the server for a Server Component payload. With `cacheComponents`, a route that is navigated away from is kept in a hidden React `<Activity>`: state survives, but 'Effects are cleaned up when a route is hidden, and recreated when it becomes visible again', which for a WebGL canvas created in an effect means a new context unless it lives in a layout.",
+      "prerenderPlusNodeServer": "By the docs: yes. `generateStaticParams` prerenders dynamic segments at build time, `next start` is a Node server that 'supports all Next.js features', `output: 'standalone'` produces a minimal server folder. `output: 'export'` gives static files only and drops everything that needs a server.",
+      "i18nRouting": "By the docs: the App Router has no i18n routing option. The guide's recipe is hand-written: an `app/[lang]` folder, locale detection and redirect in `proxy.js`, `generateStaticParams` for the locales, `<html lang={(await params).lang}>` in the root layout, dictionaries loaded by a function; or one of ten listed libraries (next-intl and others). hreflang links: `alternates.languages` in the Metadata API.",
+      "whereItLoses": "URL state is not typed by the framework, so it needs the same hand-written layer as Astro or a third-party library. The explorer is a client-side screen, yet the route model is server-first (Server Components, request-time APIs, caching modes): a second model to learn that this product's main screen does not use. Not built, so no numbers."
+    },
+    "sveltekit": {
+      "status": "not built",
+      "version": "3.7.0 (Svelte 5.63.0), docs from the main branch of sveltejs/kit on 2026-12-24",
+      "typedUrlState": "By the docs: path params are typed (generated `./$types`, `$app/types`); a matcher in `src/params.ts` (`defineParams`) may be a Standard Schema, so a zod enum could validate and type `[lang=lang]`; `resolve('/blog/[id=number]', { id: 1 })` builds type-checked paths. Search params are `url.searchParams` / `page.url.searchParams` (a read-only URLSearchParams of strings): no typing or validation in the docs read, so the same hand-written zod layer as Astro, or a third-party library such as sveltekit-search-params (not evaluated).",
+      "layoutPersistence": "By the docs: navigating within a route 'won't cause the layout, page and any other components within to be destroyed and recreated'; a `load` re-run 'does not cause the component to be recreated'; a `load` re-runs only when a search param it reads changes; `goto('?key=value')` changes the query. The pages read do not say in so many words that a `+layout.svelte` shared by two different routes stays mounted when the route changes; that is the expected behaviour, and it is not measured.",
+      "prerenderPlusNodeServer": "By the docs: yes. `export const prerender = true` per route (or 'auto'), an `entries()` function (may be async) lists the values of dynamic params, and adapter-node builds a Node server (`node build`) where 'client assets and prerendered output are served from a list of files recorded during the build', with .br and .gz variants written by default.",
+      "i18nRouting": "By the docs: no i18n routing module. Building blocks: `[[lang]]` optional params, matchers, the `reroute` hook for translated pathnames, `<html lang=\"%lang%\">` filled in the `handle` hook. Paraglide is offered as an official add-on (`sv add paraglide`). hreflang links are not covered in the pages read; they would be written by hand in `<svelte:head>`.",
+      "costOfLeavingReact": "The renderer itself is not the cost: sigma, cytoscape, cosmos.gl and 3d-force-graph (all in the renderer spike) have imperative APIs and are mounted from an `onMount` or an attachment in the same way as from a React effect. The costs are around it: (1) React-only options drop out, for example reagraph from the renderer spike, the @react-sigma/core wrapper and react-three-fiber for the 3D view (Threlte is the Svelte counterpart); (2) React UI component libraries and the React code written so far are not reusable; (3) contributors and AI-drafted code meet a second component model (Svelte 5 runes); (4) typed URL state is as hand-written as in Astro. SvelteKit 3.0.0 was released on 2026-10-01, under three months before this spike.",
+      "whereItLoses": "No typed search params, a smaller ecosystem for the libraries listed above, and a major version that is under three months old. Not built, so no numbers."
+    }
+  },
+  "earlierPipelineRuns": {
+    "note": "Medians (ms, 5 runs each) of two earlier complete runs of run-all.mjs on the same day, copied by hand from their output. The run that `candidates.*` records is the third. They show how much the timings move on this laptop.",
+    "tanstack-start": {
+      "devColdStartMedianMs": [
+        707,
+        802
+      ],
+      "buildMedianMs": [
+        918,
+        849
+      ]
+    },
+    "astro": {
+      "devColdStartMedianMs": [
+        738,
+        986
+      ],
+      "buildMedianMs": [
+        500,
+        640
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "philo-graph",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An e-learning platform for philosophy built around an explorable knowledge graph.",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node scripts/start.ts",
+    "dev": "pnpm --filter @philo-graph/web dev",
+    "build": "pnpm --filter @philo-graph/web build",
+    "gates": "node scripts/gates.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "content:validate": "node packages/pipeline/src/cli.ts validate content"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@types/node": "^22.20.8",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

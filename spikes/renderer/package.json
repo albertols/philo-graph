@@ -1,0 +1,38 @@
+{
+  "name": "philo-graph-renderer-spike",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Measured spike: which 2D graph renderer should philo-graph adopt?",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sizes": "node scripts/sizes.mjs",
+    "bench": "node bench/run.mjs",
+    "collect": "node bench/collect.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "all": "pnpm run build && pnpm run sizes && pnpm run bench"
+  },
+  "dependencies": {
+    "3d-force-graph": "1.81.9",
+    "@cosmos.gl/graph": "3.6.2",
+    "@luma.gl/core": "9.3.6",
+    "@luma.gl/engine": "9.3.6",
+    "@luma.gl/shadertools": "9.3.6",
+    "@luma.gl/webgl": "9.3.6",
+    "cytoscape": "3.35.1",
+    "graphology": "0.26.0",
+    "graphology-types": "0.24.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "reagraph": "4.32.0",
+    "sigma": "4.1.4"
+  },
+  "devDependencies": {
+    "@fontsource/roboto": "5.3.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.5"
+  }
+}

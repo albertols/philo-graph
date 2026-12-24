@@ -1,0 +1,185 @@
+/* C. Clean product: light, crisp and familiar. Three panes: filters, canvas, reading. */
+
+.app[data-theme="product"] {
+  --font-display: "Inter Variable", system-ui, sans-serif;
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --display-weight: 700;
+  --bg: #f6f7fb;
+  --surface: #fff;
+  --sunken: #eef0f6;
+  --top-bg: rgb(255 255 255 / 0.86);
+  --text: #0f172a;
+  --muted: #5b6478;
+  --line: #e3e6ef;
+  --line-strong: #cbd1df;
+  --accent: #4f46e5;
+  --accent-text: #4338ca;
+  --on-accent: #fff;
+  --wiki: #0369a1;
+  --draft: #b45309;
+  --link: #c3cadb;
+  --link-member: #5eb5ac;
+  --link-active: #4f46e5;
+  --node-fill: #fff;
+  --school: #0d9488;
+  --stage: radial-gradient(circle at 1px 1px, #d5dae6 1px, transparent 1.5px) 0 0 / 22px 22px, #f6f7fb;
+}
+
+[data-theme="product"] .hero h1 {
+  font-size: clamp(38px, 4.8vw, 64px);
+  letter-spacing: -0.035em;
+}
+
+[data-theme="product"] .h1-turn {
+  color: var(--accent);
+}
+
+[data-theme="product"] .kicker {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+[data-theme="product"] .btn,
+[data-theme="product"] .search {
+  border-radius: 12px;
+}
+
+[data-theme="product"] .btn.primary {
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.2),
+    0 8px 20px rgb(79 70 229 / 0.28);
+}
+
+[data-theme="product"] .btn.ghost {
+  background: var(--surface);
+}
+
+[data-theme="product"] .search {
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+[data-theme="product"] .hero-figure {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px rgb(15 23 42 / 0.06),
+    0 24px 60px rgb(15 23 42 / 0.12);
+}
+
+[data-theme="product"] .figure-chrome {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+[data-theme="product"] .figure-chrome i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+[data-theme="product"] .figure-chrome span {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+[data-theme="product"] .hero-figure .minigraph {
+  background: var(--stage);
+}
+
+[data-theme="product"] .hero-figure figcaption {
+  margin: 0;
+  padding: 9px 14px;
+  border-top: 1px solid var(--line);
+}
+
+[data-theme="product"] .stats {
+  padding-bottom: 44px;
+}
+
+[data-theme="product"] .stat {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+[data-theme="product"] .stat b {
+  font-size: 34px;
+}
+
+[data-theme="product"] .card {
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+[data-theme="product"] .card:hover {
+  box-shadow: 0 12px 28px rgb(15 23 42 / 0.1);
+  transform: translateY(-2px);
+}
+
+[data-theme="product"] .way-icon {
+  padding: 6px;
+  width: 52px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  fill: #fff;
+}
+
+[data-theme="product"] .person {
+  padding: 16px 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+[data-theme="product"] .portrait {
+  width: 72px;
+  height: 72px;
+}
+
+[data-theme="product"] .trust li {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+[data-theme="product"] .badge {
+  background: color-mix(in srgb, currentcolor 8%, transparent);
+}
+
+[data-theme="product"] .chip {
+  background: var(--surface);
+}
+
+[data-theme="product"] .detail-head .portrait {
+  width: 92px;
+  height: 92px;
+}
+
+@media (max-width: 860px) {
+  [data-theme="product"] .portrait {
+    width: 56px;
+    height: 56px;
+  }
+}

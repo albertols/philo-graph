@@ -1,0 +1,26 @@
+{
+  "name": "philo-graph-spike-database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Measured spike: embedded database candidates for philo-graph",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "generate": "node src/generate.mjs",
+    "bench": "node src/run-all.mjs",
+    "report": "node src/report.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@electric-sql/pglite-age": "0.1.4",
+    "@electric-sql/pglite-pg_textsearch": "0.1.4",
+    "@electric-sql/pglite-pgvector": "0.2.0",
+    "@ladybugdb/core": "0.24.0",
+    "graphology": "0.26.0",
+    "graphology-shortest-path": "2.1.0",
+    "graphology-types": "0.24.8",
+    "lbug": "0.14.3"
+  }
+}

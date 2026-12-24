@@ -1,0 +1,41 @@
+---
+// <keep-alive part="the island on every page, hidden outside the explorer">
+// Only used by the keep-alive variant (`PUBLIC_KEEP_CANVAS_ALIVE=1`).
+// `transition:persist` keeps an island across a <ClientRouter /> navigation only if the page
+// navigated to contains an element with the same persist name. So every page has to contain the
+// explorer island: visible on the explorer page, hidden everywhere else.
+import type { EntitySummary, Lang } from '@spike/shared'
+import ExplorerIsland from './ExplorerIsland.tsx'
+
+interface Props {
+  lang: Lang
+  entities: EntitySummary[]
+  serverSearch: string
+  hidden: boolean
+}
+const { lang, entities, serverSearch, hidden } = Astro.props
+---
+
+<div hidden={hidden} data-testid="explorer-host">
+  {
+    hidden ? (
+      // `client:visible` never fires for a hidden element: a cold load of an entity page downloads
+      // no explorer code. The island arriving from the explorer page replaces this placeholder.
+      <ExplorerIsland client:visible transition:persist="explorer" lang={lang} entities={entities} serverSearch={serverSearch} />
+    ) : (
+      <ExplorerIsland client:load transition:persist="explorer" lang={lang} entities={entities} serverSearch={serverSearch} />
+    )
+  }
+</div>
+{
+  hidden && (
+    // On a cold load of this page the placeholder above never hydrates. It must not persist into the
+    // explorer page: there it would replace the island the server rendered for the new URL and then
+    // hydrate with that page's props over this page's HTML (React error 418). An island that arrived
+    // from the explorer has hydrated, has no `ssr` attribute any more, and is left alone.
+    <script is:inline>
+      document.querySelector('astro-island[ssr][data-astro-transition-persist="explorer"]')?.removeAttribute('data-astro-transition-persist')
+    </script>
+  )
+}
+<!-- </keep-alive> -->

@@ -1,0 +1,27 @@
+# Claim: a page and an API call end in the same Hono application, inside one process; only the store touches the database.
+# Code: apps/web/src/routes/api/$.ts
+...@_style
+shape: sequence_diagram
+
+browser: "Browser" {class: web}
+web: "Web server\nTanStack Start" {class: web}
+api: "API\nHono application" {class: api}
+store: "Store\nPGlite" {class: db}
+
+page: "A page" {
+  browser -> web: "GET /es" {class: flow}
+  web -> api: "health, in process" {class: flow}
+  api -> store: "info()" {class: flow}
+  store -> api: "engine, counts" {class: flow}
+  api -> web: "JSON, checked by zod" {class: flow}
+  web -> browser: "HTML in Spanish" {class: flow}
+}
+
+call: "An API call" {
+  browser -> web: "GET /api/health" {class: flow}
+  web -> api: "the same request" {class: flow}
+  api -> store: "info()" {class: flow}
+  store -> api: "engine, counts" {class: flow}
+  api -> web: "JSON" {class: flow}
+  web -> browser: "the same response" {class: flow}
+}
