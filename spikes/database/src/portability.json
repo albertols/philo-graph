@@ -1,0 +1,30 @@
+{
+  "status": "Assessment from the query text and the vendors' documentation. Not measured: no server database was started in this spike (no local Postgres, no Docker).",
+  "pglite": {
+    "server_target": "PostgreSQL",
+    "what_carries_over": "All SQL in src/candidates/pglite.mjs: tables, generated columns, GIN indexes, tsvector search with custom text search configurations, recursive CTE, the per-level frontier query. Extensions used: pg_trgm, unaccent, fuzzystrmatch (stock contrib modules).",
+    "evidence": "PGlite identifies itself as PostgreSQL 19.0 (probes.pglite_features.version). The upstream documentation describes pg_dump through @electric-sql/pglite-tools for moving to a server; that tool was not exercised here.",
+    "caveats": [
+      "PGlite is one connection in single-user mode; a server adds roles, pooling and concurrent transactions that the local setup never exercises.",
+      "PGlite 0.6.4 embeds PostgreSQL 19.0. A server running an older major version was not tested; the SQL uses no feature that is documented as new in 19.",
+      "AGE, pgvector and pg_textsearch also load in PGlite (probes.pglite_features) but are not available on every managed Postgres; the benchmark does not depend on them."
+    ]
+  },
+  "lbug": {
+    "server_target": "none for LadybugDB itself (embedded only). A server graph database such as Neo4j or Memgraph speaks Cypher but not this dialect.",
+    "what_carries_over": "Plain MATCH patterns (one-hop, two-hop).",
+    "what_does_not": "Schema DDL (CREATE NODE TABLE / CREATE REL TABLE), COPY FROM, the path syntax '-[e* SHORTEST 1..6]-' (Neo4j writes shortestPath((a)-[*..6]-(b))), CALL QUERY_FTS_INDEX / CREATE_FTS_INDEX, the levenshtein() scan.",
+    "evidence": "Cypher grammar shipped in the lbug source tree (src/antlr4/Cypher.g4) and the LadybugDB documentation; no second engine was run."
+  },
+  "sqlite": {
+    "server_target": "none for SQLite itself. The relational queries would move to PostgreSQL with edits.",
+    "what_carries_over": "One-hop, two-hop and the recursive CTE, after changing parameter markers and json_each() to array parameters.",
+    "what_does_not": "Everything FTS5: MATCH syntax, the porter and trigram tokenizers, bm25 rank. Search would be rewritten.",
+    "evidence": "Compare src/candidates/sqlite.mjs with src/candidates/pglite.mjs: the graph SQL is near identical, the search SQL shares nothing."
+  },
+  "graphology": {
+    "server_target": "not applicable (a library, not a store)",
+    "what_carries_over": "The same JavaScript runs in Node and in the browser. The graph has to be loaded from somewhere on every start.",
+    "evidence": "hybrid_design in this file: loading 30,000 nodes and 100,000 edges out of PGlite into graphology."
+  }
+}
