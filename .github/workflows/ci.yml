@@ -29,6 +29,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes no moving major tag after v7: pin the release.
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: pnpm install --frozen-lockfile
       - run: pnpm gates
