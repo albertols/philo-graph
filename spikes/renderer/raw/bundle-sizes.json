@@ -1,0 +1,172 @@
+{
+ "baseline": {
+  "jsMinifiedBytes": 3896,
+  "jsGzipBytes": 2041,
+  "jsBrotliBytes": 1816,
+  "cssGzipBytes": 0,
+  "htmlGzipBytes": 308,
+  "otherAssetBytes": 0,
+  "files": [
+   {
+    "file": "assets/index-DpzhTEmj.js",
+    "type": "js",
+    "bytes": 3896,
+    "gzipBytes": 2041,
+    "brotliBytes": 1816
+   },
+   {
+    "file": "index.html",
+    "type": "html",
+    "bytes": 453,
+    "gzipBytes": 308,
+    "brotliBytes": 188
+   }
+  ],
+  "jsGzipBytesMinusBaseline": 0,
+  "jsMinifiedBytesMinusBaseline": 0
+ },
+ "sigma": {
+  "jsMinifiedBytes": 446106,
+  "jsGzipBytes": 110908,
+  "jsBrotliBytes": 90423,
+  "cssGzipBytes": 0,
+  "htmlGzipBytes": 309,
+  "otherAssetBytes": 0,
+  "files": [
+   {
+    "file": "assets/index-DJQ-ajFK.js",
+    "type": "js",
+    "bytes": 446106,
+    "gzipBytes": 110908,
+    "brotliBytes": 90423
+   },
+   {
+    "file": "index.html",
+    "type": "html",
+    "bytes": 450,
+    "gzipBytes": 309,
+    "brotliBytes": 190
+   }
+  ],
+  "jsGzipBytesMinusBaseline": 108867,
+  "jsMinifiedBytesMinusBaseline": 442210
+ },
+ "cytoscape": {
+  "jsMinifiedBytes": 445151,
+  "jsGzipBytes": 139503,
+  "jsBrotliBytes": 118167,
+  "cssGzipBytes": 0,
+  "htmlGzipBytes": 309,
+  "otherAssetBytes": 0,
+  "files": [
+   {
+    "file": "assets/index-CA560hmd.js",
+    "type": "js",
+    "bytes": 445151,
+    "gzipBytes": 139503,
+    "brotliBytes": 118167
+   },
+   {
+    "file": "index.html",
+    "type": "html",
+    "bytes": 454,
+    "gzipBytes": 309,
+    "brotliBytes": 195
+   }
+  ],
+  "jsGzipBytesMinusBaseline": 137462,
+  "jsMinifiedBytesMinusBaseline": 441255
+ },
+ "reagraph": {
+  "jsMinifiedBytes": 1595320,
+  "jsGzipBytes": 448786,
+  "jsBrotliBytes": 353546,
+  "cssGzipBytes": 0,
+  "htmlGzipBytes": 311,
+  "otherAssetBytes": 21060,
+  "files": [
+   {
+    "file": "assets/index-CYuDZb3L.js",
+    "type": "js",
+    "bytes": 1595320,
+    "gzipBytes": 448786,
+    "brotliBytes": 353546
+   },
+   {
+    "file": "assets/roboto-latin-400-normal-D27F5sTu.woff",
+    "type": "woff",
+    "bytes": 21060,
+    "gzipBytes": 21065,
+    "brotliBytes": 20952
+   },
+   {
+    "file": "index.html",
+    "type": "html",
+    "bytes": 453,
+    "gzipBytes": 311,
+    "brotliBytes": 193
+   }
+  ],
+  "jsGzipBytesMinusBaseline": 446745,
+  "jsMinifiedBytesMinusBaseline": 1591424
+ },
+ "cosmos": {
+  "jsMinifiedBytes": 820954,
+  "jsGzipBytes": 217680,
+  "jsBrotliBytes": 181125,
+  "cssGzipBytes": 0,
+  "htmlGzipBytes": 308,
+  "otherAssetBytes": 0,
+  "files": [
+   {
+    "file": "assets/index-Bco7W6ax.js",
+    "type": "js",
+    "bytes": 729498,
+    "gzipBytes": 191955,
+    "brotliBytes": 158445
+   },
+   {
+    "file": "assets/webgl-device-D8R2NjtZ.js",
+    "type": "js",
+    "bytes": 91456,
+    "gzipBytes": 25725,
+    "brotliBytes": 22680
+   },
+   {
+    "file": "index.html",
+    "type": "html",
+    "bytes": 451,
+    "gzipBytes": 308,
+    "brotliBytes": 193
+   }
+  ],
+  "jsGzipBytesMinusBaseline": 215639,
+  "jsMinifiedBytesMinusBaseline": 817058
+ },
+ "3d-force-graph": {
+  "jsMinifiedBytes": 1675228,
+  "jsGzipBytes": 451406,
+  "jsBrotliBytes": 360012,
+  "cssGzipBytes": 0,
+  "htmlGzipBytes": 315,
+  "otherAssetBytes": 0,
+  "files": [
+   {
+    "file": "assets/index-DJnXTcE3.js",
+    "type": "js",
+    "bytes": 1675228,
+    "gzipBytes": 451406,
+    "brotliBytes": 360012
+   },
+   {
+    "file": "index.html",
+    "type": "html",
+    "bytes": 459,
+    "gzipBytes": 315,
+    "brotliBytes": 191
+   }
+  ],
+  "jsGzipBytesMinusBaseline": 449365,
+  "jsMinifiedBytesMinusBaseline": 1671332
+ }
+}

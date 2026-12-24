@@ -1,0 +1,3 @@
+# This spike installs on its own; it is not a package of the repository workspace.
+packages:
+  - "."
