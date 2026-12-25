@@ -1,0 +1,239 @@
+/* What every screen shares: the page, the top bar, buttons and chips. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-text);
+  text-underline-offset: 0.18em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Top bar */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: var(--top-height);
+  padding: 0 20px;
+  background: var(--top-bg);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand svg {
+  color: var(--accent);
+}
+
+.top-nav {
+  display: flex;
+  gap: 4px;
+  margin-right: auto;
+}
+
+.top-nav a {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.top-nav a[aria-current="page"] {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+.languages {
+  display: flex;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+}
+
+.languages a {
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.languages a[aria-current="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+/* The theme button shows the theme that a click gives. */
+.theme-toggle .sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-toggle .moon {
+  display: none;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.button.quiet {
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--text);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--sunken);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot, var(--node-other));
+  flex: none;
+}
+
+.not-found {
+  padding: 80px 24px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* One colour for each era and each kind of entity. The graph reads the same variables. */
+[data-era="eras/ancient"] {
+  --dot: var(--era-ancient);
+}
+[data-era="eras/medieval"] {
+  --dot: var(--era-medieval);
+}
+[data-era="eras/early-modern"] {
+  --dot: var(--era-early-modern);
+}
+[data-era="eras/nineteenth-century"] {
+  --dot: var(--era-nineteenth-century);
+}
+[data-era="eras/twentieth-century"] {
+  --dot: var(--era-twentieth-century);
+}
+[data-era="eras/contemporary"] {
+  --dot: var(--era-contemporary);
+}
+[data-kind="School"] {
+  --dot: var(--node-school);
+}
+[data-kind="Work"] {
+  --dot: var(--node-work);
+}
+[data-kind="Concept"] {
+  --dot: var(--node-concept);
+}
+[data-kind="Term"] {
+  --dot: var(--node-term);
+}
+
+.top-nav a:hover {
+  color: var(--text);
+  background: var(--sunken);
+}

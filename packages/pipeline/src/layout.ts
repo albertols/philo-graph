@@ -37,7 +37,7 @@ const MAX_STEP = 150;
 const TICKS = 600;
 /** The room that a node keeps free around itself, in the units of the layout. */
 const ROOM_ANCHORED = 46;
-const ROOM_OTHER = 16;
+const ROOM_OTHER = 20;
 /** Nodes without a link do not take part: they stand in rows under the rest. */
 const SHELF_GAP = 120;
 const SHELF_STEP = 44;

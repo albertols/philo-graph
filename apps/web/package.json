@@ -12,12 +12,18 @@
   },
   "dependencies": {
     "@electric-sql/pglite": "0.6.4",
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource-variable/source-serif-4": "5.3.2",
     "@philo-graph/api": "workspace:*",
+    "@philo-graph/graph": "workspace:*",
     "@philo-graph/schema": "workspace:*",
+    "@sigma/node-image": "4.0.3",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-start": "1.170.3",
+    "graphology": "0.26.0",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "sigma": "4.1.4"
   },
   "devDependencies": {
     "@types/react": "19.3.4",

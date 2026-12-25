@@ -1,6 +1,7 @@
 import { CANONICAL_LANGUAGE, LANGUAGES, type Language } from "@philo-graph/schema";
 import { createRootRoute, HeadContent, Outlet, Scripts, useParams } from "@tanstack/react-router";
 import { STRINGS } from "../i18n.ts";
+import { THEME_SCRIPT } from "../lib/theme.ts";
 import styles from "../styles.css?url";
 
 export const isLanguage = (value: unknown): value is Language =>
@@ -26,9 +27,12 @@ function Root() {
   // The root has no `lang` parameter of its own: it reads the one of the matched child.
   const { lang } = useParams({ strict: false });
   return (
-    <html lang={isLanguage(lang) ? lang : CANONICAL_LANGUAGE}>
+    // The script below sets data-theme before React starts, so the attribute may differ.
+    <html lang={isLanguage(lang) ? lang : CANONICAL_LANGUAGE} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: a constant of this repository, see lib/theme.ts */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         <Outlet />

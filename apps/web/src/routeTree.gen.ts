@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteRouteImport } from './routes/$lang/route'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangExploreRouteImport } from './routes/$lang/explore'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
+import { Route as LangDirectorySlugRouteImport } from './routes/$lang/$directory.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -29,36 +31,65 @@ const LangIndexRoute = LangIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LangRouteRoute,
 } as any)
+const LangExploreRoute = LangExploreRouteImport.update({
+  id: '/explore',
+  path: '/explore',
+  getParentRoute: () => LangRouteRoute,
+} as any)
 const ApiSplatRoute = ApiSplatRouteImport.update({
   id: '/api/$',
   path: '/api/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LangDirectorySlugRoute = LangDirectorySlugRouteImport.update({
+  id: '/$directory/$slug',
+  path: '/$directory/$slug',
+  getParentRoute: () => LangRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/explore': typeof LangExploreRoute
   '/api/$': typeof ApiSplatRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/$directory/$slug': typeof LangDirectorySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang/explore': typeof LangExploreRoute
   '/api/$': typeof ApiSplatRoute
   '/$lang': typeof LangIndexRoute
+  '/$lang/$directory/$slug': typeof LangDirectorySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/explore': typeof LangExploreRoute
   '/api/$': typeof ApiSplatRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/$directory/$slug': typeof LangDirectorySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/$lang' | '/api/$' | '/$lang/'
+  fullPaths:
+    | '/'
+    | '/$lang'
+    | '/$lang/explore'
+    | '/api/$'
+    | '/$lang/'
+    | '/$lang/$directory/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/$' | '/$lang'
-  id: '__root__' | '/' | '/$lang' | '/api/$' | '/$lang/'
+  to: '/' | '/$lang/explore' | '/api/$' | '/$lang' | '/$lang/$directory/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/$lang'
+    | '/$lang/explore'
+    | '/api/$'
+    | '/$lang/'
+    | '/$lang/$directory/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -90,6 +121,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangIndexRouteImport
       parentRoute: typeof LangRouteRoute
     }
+    '/$lang/explore': {
+      id: '/$lang/explore'
+      path: '/explore'
+      fullPath: '/$lang/explore'
+      preLoaderRoute: typeof LangExploreRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
     '/api/$': {
       id: '/api/$'
       path: '/api/$'
@@ -97,15 +135,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$lang/$directory/$slug': {
+      id: '/$lang/$directory/$slug'
+      path: '/$directory/$slug'
+      fullPath: '/$lang/$directory/$slug'
+      preLoaderRoute: typeof LangDirectorySlugRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
   }
 }
 
 interface LangRouteRouteChildren {
+  LangExploreRoute: typeof LangExploreRoute
   LangIndexRoute: typeof LangIndexRoute
+  LangDirectorySlugRoute: typeof LangDirectorySlugRoute
 }
 
 const LangRouteRouteChildren: LangRouteRouteChildren = {
+  LangExploreRoute: LangExploreRoute,
   LangIndexRoute: LangIndexRoute,
+  LangDirectorySlugRoute: LangDirectorySlugRoute,
 }
 
 const LangRouteRouteWithChildren = LangRouteRoute._addFileChildren(
