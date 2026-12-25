@@ -1,4 +1,4 @@
-// gifenc ships no types. These are the few calls that shoot.ts uses.
+// gifenc ships no types. These are the few calls that scripts/demo.ts uses.
 declare module "gifenc" {
   type Palette = number[][];
   interface Encoder {

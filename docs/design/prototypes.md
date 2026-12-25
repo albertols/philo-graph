@@ -4,19 +4,10 @@ The same two pages, the landing page and the explorer, in three looks. The data 
 32 thinkers, their schools and links from Wikidata, summaries from Wikipedia, portraits
 from Wikimedia Commons ([credits](../assets/prototypes/CREDITS.md)).
 
-**The decision to make:** choose A, B or C, or name the parts to mix. The chosen
-direction becomes the design system in M1; the prototypes are then deleted.
-
-## Open them
-
-```sh
-pnpm install
-pnpm --filter @philo-graph/prototypes dev     # http://localhost:4310
-```
-
-Try in each: click a node, hover a node, search "sart", switch to ES or FR, untick a
-filter, zoom with the wheel, collapse a pane. On a phone-sized window the reading pane
-moves under the graph.
+**The decision, taken on 2026-12-25:** a mix. The three panes of C, the serif reading
+column of B for the longer texts, and the night sky of A as the dark theme
+([ADR 0016](../adr/0016-design-system.md)). The code of the prototypes left the repository
+with version 0.2; it stays in the history of version 0.1. The pictures below are the record.
 
 ## A. Constellation
 
@@ -70,4 +61,3 @@ One possible mix: the layout of C, the reading pane of B, and A as the dark them
   [ADR 0009](../adr/0009-graph-renderer.md).
 - Timeline, Schools and Tours are named and not built.
 - Medium and Deep texts do not exist yet.
-- Screenshots are made by `pnpm --filter @philo-graph/prototypes shoot`.

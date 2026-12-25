@@ -23,14 +23,13 @@ const CHROME = "Google Chrome";
 const installed = (program: string): boolean => (program === CHROME ? hasChrome() : onPath(program));
 
 /**
- * One tsconfig per runtime: the Node packages at the root, one in each app, one for the tests
- * that run code in a browser, one for the prototypes.
+ * One tsconfig per runtime: the Node packages at the root, one in each app, and one for the
+ * tests that run code in a browser.
  */
 const projects = [
   "tsconfig.json",
   ...apps().map((app) => `apps/${app}/tsconfig.json`),
   "e2e/tsconfig.json",
-  "prototypes/tsconfig.json",
 ].filter((file) => existsSync(file));
 
 const GATES: readonly Gate[] = [
