@@ -62,6 +62,32 @@ this table differ, the table wins.
 | lifeworld (*Lebenswelt*) | mundo de la vida | monde de la vie |
 | language game | juego de lenguaje | jeu de langage |
 | vital reason | razón vital | raison vitale (*razón vital*) |
+| faith (Kant's *Glaube*) | fe | croyance |
+| highest good | sumo bien | souverain bien |
+| reflective judgment | juicio reflexionante | faculté de juger réfléchissante |
+| purposiveness without purpose | finalidad sin fin | finalité sans fin |
+| Hume's fork | tenedor de Hume | fourche de Hume |
+| Copy Principle | principio de copia | principe de la copie |
+| necessary connection | conexión necesaria | connexion nécessaire |
+| sympathy (Hume) | simpatía | sympathie |
+| four causes | cuatro causas | quatre causes |
+| Form of the Good | Forma del Bien | Forme du Bien |
+| parts of the soul | racional, irascible, apetitiva | raison, ardeur, appétit |
+| recollection (*anamnesis*) | reminiscencia | réminiscence |
+| Cartesian doubt | duda metódica | doute méthodique |
+| evil demon | genio maligno | malin génie |
+| thinking thing | cosa pensante | chose pensante |
+| will to live | voluntad de vivir | volonté de vivre |
+| striving (Schopenhauer) | afán | effort |
+| compassion (*Mitleid*) | compasión | compassion |
+| *conatus* | conato (*conatus*) | effort (*conatus*) |
+| affects, bondage, blessedness | afectos, servidumbre, beatitud | affects, servitude, béatitude |
+| ethical life (*Sittlichkeit*) | eticidad | vie éthique (*Sittlichkeit*) |
+| actuality (Hegel) | realidad efectiva | effectivité |
+| master and slave morality | moral de amos y moral de esclavos | morale des maîtres et morale des esclaves |
+| "God is dead" | «Dios ha muerto» | « Dieu est mort » |
+| drives (Nietzsche) | impulsos | pulsions |
+| Apollonian, Dionysian | apolíneo, dionisíaco | apollinien, dionysiaque |
 
 **Names of people** follow the language: Platón and Platon, Aristóteles and Aristote,
 Sócrates and Socrate, Immanuel Kant and Emmanuel Kant.
