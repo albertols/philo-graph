@@ -14,6 +14,7 @@ explores. It runs on a laptop with Node only. The repository is public.
 | Check a part | `pnpm gates --only types,lint,unit` (`--list` names the gates) |
 | Fix format and imports | `pnpm format` |
 | Check the content | `pnpm content:validate` |
+| Refresh names and summaries | `node packages/pipeline/src/cli.ts ingest content` (network) |
 | Render the figures | `node scripts/render-diagrams.ts --fix` |
 
 `pnpm gates` ends in one line: `ALL 9 GATES PASSED`, `FAILED: <names>` or
@@ -25,16 +26,18 @@ done on `INCOMPLETE`.
 | Path | Holds |
 | :-- | :-- |
 | `content/{en,es,fr}/` | The source of truth: OKF v0.3 bundles. English holds facts and edges |
-| `packages/schema/` | The ontology and the zod schemas. One definition of each shape |
-| `packages/pipeline/` | `philo validate`, later ingest, bake and seed |
-| `apps/api/` | The Hono application and the store (PGlite) |
+| `content/wikimedia/` | Names and summaries, written by `philo ingest` only |
+| `packages/schema/` | The ontology and the zod schemas, one per shape |
+| `packages/pipeline/` | `philo validate`, `ingest`, `build`: content to database |
+| `packages/store/` | The database (PGlite): build it, read it |
+| `packages/graph/` | Graph walks, for the API and the browser |
+| `apps/api/` | The Hono application |
 | `apps/web/` | TanStack Start. It mounts the API under `/api` |
-| `e2e/` | Tests that talk to the built server over HTTP |
+| `e2e/` | Tests of the built server, over HTTP and in Chrome |
 | `specs/` | Behaviour, as numbered acceptance criteria |
 | `docs/adr/` | Decisions. Read the index before you propose a change of stack |
 | `scripts/` | Gates, hooks, the figure renderer |
 | `spikes/` | Evidence behind ADRs. Read `RESULTS.md`, not the raw files |
-| `prototypes/` | Three design directions. Throwaway |
 | `third_party/` | Unchanged copies. Never edit |
 
 ## The loop
@@ -48,9 +51,8 @@ done on `INCOMPLETE`.
    page in Chrome. A passing test does not show a broken layout.
 5. **Full `pnpm gates`** before a commit.
 
-Two hooks run on every edit. The guard refuses an edit of a generated file. The
-check after the edit is silent when the edit is sound. When it speaks, fix the
-cause; do not work around it.
+Two hooks run on every edit: a guard for generated files, and a check that is
+silent when the edit is sound. When it speaks, fix the cause.
 
 ## Rules that the code does not show
 
@@ -62,8 +64,8 @@ cause; do not work around it.
   that is public domain in one country only is held back.
 - **English is canonical.** Spanish and French files hold prose only, with the
   hash of the English text that they translate.
-- **The database is rebuilt, never edited.** One process owns `.philo/db`. Seed a
-  new directory; never write into an open one.
+- **The database is rebuilt, never edited.** `pnpm start` builds it when the content
+  changed. One process owns a directory of `.philo/db`: never write into an open one.
 - **Do not edit generated files:** `*.gen.ts`, `docs/assets/diagrams/*.svg`,
   `pnpm-lock.yaml`. Edit their source.
 - **No mermaid.** Figures are D2, in `docs/assets/diagrams/`. A measured number is
@@ -74,7 +76,7 @@ cause; do not work around it.
 ## Versions are newer than your training
 
 TypeScript 7, zod 4, Vitest 5, Biome 2, Hono 5, TanStack Start 1.170, Nitro 3,
-PGlite 0.6, Vite 8, React 19.3. Before you use an API from memory, read the types
+PGlite 0.6, Vite 8, React 19.3, sigma 4. Before you use an API from memory, read the types
 or the README of the installed package in `node_modules/`.
 
 pnpm refuses a package that was published less than a day ago. Pin the version
@@ -107,6 +109,4 @@ extension in imports.
 
 ## Spend few tokens
 
-- Run one gate with `--only` while you fix it. The full run is for the end.
-- Read an ADR or a `RESULTS.md` before a spike's code or raw data.
 - Search with a pattern before you read a whole file.
