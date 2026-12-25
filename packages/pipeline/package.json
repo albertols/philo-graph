@@ -1,6 +1,6 @@
 {
   "name": "@philo-graph/pipeline",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Reads the content bundles, validates them and (from M1) builds the database.",
