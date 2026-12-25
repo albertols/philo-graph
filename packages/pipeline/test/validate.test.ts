@@ -142,6 +142,19 @@ describe("canonical bundle", () => {
     expect(codes(root)).toEqual(["footnote-undefined", "source-unknown"]);
   });
 
+  it("AC-001-21 takes the writer of a source under x-philo-author and refuses a name under author", () => {
+    const withSource = (key: string, value: string) =>
+      concept(
+        `${SOURCED_HUME.replace(" }]", `, ${key}: "${value}" }]`)}`,
+        "# Intro\n\nA claim.[^w]\n\n[^w]: Wikidata.\n",
+      );
+    const hume = (text: string) => content({ ...VALID, "en/thinkers/hume.md": text });
+    expect(codes(hume(withSource("x-philo-author", "William Edward Morris")))).toEqual([]);
+    expect(codes(hume(withSource("author", "drafter/1.0")))).toEqual([]);
+    // The file is refused whole, so the edge of Kant that leads to it finds no target either.
+    expect(codes(hume(withSource("author", "William Edward Morris")))).toContain("frontmatter-invalid");
+  });
+
   it("AC-001-20 reports a link to a concept that does not exist", () => {
     const linked = (target: string) =>
       content({

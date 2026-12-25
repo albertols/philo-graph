@@ -9,227 +9,227 @@ sources:
   - id: sep-hume
     resource: https://plato.stanford.edu/entries/hume/
     title: "David Hume (Stanford Encyclopedia of Philosophy), introduction"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-1
     resource: https://plato.stanford.edu/entries/hume/#LifeWork
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 1: Life and Works"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-2-1
     resource: https://plato.stanford.edu/entries/hume/#PhilMind
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 2.1: Philosophy of Mind"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-2-2
     resource: https://plato.stanford.edu/entries/hume/#Meta
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 2.2: Metaphysics"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-2-3
     resource: https://plato.stanford.edu/entries/hume/#Epis
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 2.3: Epistemology"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-3-3
     resource: https://plato.stanford.edu/entries/hume/#Moti
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 3.3: Motivation"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-4-1
     resource: https://plato.stanford.edu/entries/hume/#HumeDefeSentTrea
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 4.1: Hume's Defense of Sentimentalism in the Treatise"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-4-2
     resource: https://plato.stanford.edu/entries/hume/#JustTrea
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 4.2: Justice in the Treatise"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-4-4
     resource: https://plato.stanford.edu/entries/hume/#VirtEthi
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 4.4: Virtue Ethics"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-5-1
     resource: https://plato.stanford.edu/entries/hume/#Mira
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 5.1: Miracles"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-5-2
     resource: https://plato.stanford.edu/entries/hume/#HumeAnthReliNatuHistReli
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 5.2: Hume's Anthropology of Religion"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-hume-5-3
     resource: https://plato.stanford.edu/entries/hume/#NatuGodHumeDialConcNatuReli
     title: "David Hume (Stanford Encyclopedia of Philosophy), section 5.3: The Nature of God: Hume's Dialogues Concerning Natural Religion"
-    author: Hsueh Qu and Elizabeth S. Radcliffe
+    x-philo-author: Hsueh Qu and Elizabeth S. Radcliffe
     x-philo-kind: encyclopedia
   - id: sep-induction
     resource: https://plato.stanford.edu/entries/induction-problem/
     title: "The Problem of Induction (Stanford Encyclopedia of Philosophy), introduction"
-    author: Leah Henderson
+    x-philo-author: Leah Henderson
     x-philo-kind: encyclopedia
   - id: sep-substance-2-6
     resource: https://plato.stanford.edu/entries/substance/#HumeKantSubs
     title: "Substance (Stanford Encyclopedia of Philosophy), section 2.6: Hume and Kant on substance"
-    author: Howard Robinson and Ralph Weir
+    x-philo-author: Howard Robinson and Ralph Weir
     x-philo-kind: encyclopedia
   - id: iep-hume-2
     resource: https://iep.utm.edu/hume/#H2
     title: "David Hume (Internet Encyclopedia of Philosophy), section 2: Origin and Association of Ideas"
-    author: James Fieser
+    x-philo-author: James Fieser
     x-philo-kind: encyclopedia
   - id: iep-hume-3f
     resource: https://iep.utm.edu/hume/#SH3f
     title: "David Hume (Internet Encyclopedia of Philosophy), section 3f: Free Will"
-    author: James Fieser
+    x-philo-author: James Fieser
     x-philo-kind: encyclopedia
   - id: iep-hume-7
     resource: https://iep.utm.edu/hume/#H7
     title: "David Hume (Internet Encyclopedia of Philosophy), section 7: Moral Theory"
-    author: James Fieser
+    x-philo-author: James Fieser
     x-philo-kind: encyclopedia
   - id: iep-hume-8
     resource: https://iep.utm.edu/hume/#H8
     title: "David Hume (Internet Encyclopedia of Philosophy), section 8: Aesthetic, Political, and Economic Theory"
-    author: James Fieser
+    x-philo-author: James Fieser
     x-philo-kind: encyclopedia
   - id: treatise-intro
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_INTR
     title: "A Treatise of Human Nature, Introduction"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-1-1-1
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0006
     title: "A Treatise of Human Nature, Book 1, Part 1, Section 1: Of the origin of our ideas"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-1-1-6
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0011
     title: "A Treatise of Human Nature, Book 1, Part 1, Section 6: Of modes and substances"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-1-3-14
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0034
     title: "A Treatise of Human Nature, Book 1, Part 3, Section 14: Of the idea of necessary connexion"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-1-4-4
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0041
     title: "A Treatise of Human Nature, Book 1, Part 4, Section 4: Of the modern philosophy"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-1-4-6
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0043
     title: "A Treatise of Human Nature, Book 1, Part 4, Section 6: Of personal identity"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-1-4-7
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0044
     title: "A Treatise of Human Nature, Book 1, Part 4, Section 7: Conclusion of this book"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-2-3-3
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0075
     title: "A Treatise of Human Nature, Book 2, Part 3, Section 3: Of the influencing motives of the will"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-3-1-1
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0085
     title: "A Treatise of Human Nature, Book 3, Part 1, Section 1: Moral distinctions not derived from reason"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-3-2-1
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0088
     title: "A Treatise of Human Nature, Book 3, Part 2, Section 1: Justice, whether a natural or artificial virtue?"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-3-2-2
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0089
     title: "A Treatise of Human Nature, Book 3, Part 2, Section 2: Of the origin of justice and property"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-3-3-1
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_4_0101
     title: "A Treatise of Human Nature, Book 3, Part 3, Section 1: Of the origin of the natural virtues and vices"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: treatise-appendix
     resource: https://www.gutenberg.org/cache/epub/4705/pg4705-images.html#link2H_APPE
     title: "A Treatise of Human Nature, Appendix"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-2
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section2
     title: "An Enquiry Concerning Human Understanding, Section 2: Of the origin of ideas"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-3
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section3
     title: "An Enquiry Concerning Human Understanding, Section 3: Of the association of ideas"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-4
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section4
     title: "An Enquiry Concerning Human Understanding, Section 4: Sceptical doubts concerning the operations of the understanding"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-5
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section5
     title: "An Enquiry Concerning Human Understanding, Section 5: Sceptical solution of these doubts"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-7
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section7
     title: "An Enquiry Concerning Human Understanding, Section 7: Of the idea of necessary connexion"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-8
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section8
     title: "An Enquiry Concerning Human Understanding, Section 8: Of liberty and necessity"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-10
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section10
     title: "An Enquiry Concerning Human Understanding, Section 10: Of miracles"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: ehu-12
     resource: https://www.gutenberg.org/cache/epub/9662/pg9662-images.html#section12
     title: "An Enquiry Concerning Human Understanding, Section 12: Of the academical or sceptical philosophy"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: epm-3
     resource: https://www.gutenberg.org/cache/epub/4320/pg4320-images.html#id_2H_SECT3
     title: "An Enquiry Concerning the Principles of Morals, Section 3: Of justice"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: epm-9
     resource: https://www.gutenberg.org/cache/epub/4320/pg4320-images.html#id_2H_SECT9
     title: "An Enquiry Concerning the Principles of Morals, Section 9: Conclusion"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: dialogues-2
     resource: https://www.gutenberg.org/cache/epub/4583/pg4583-images.html#chap02
     title: "Dialogues Concerning Natural Religion, Part 2"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: dialogues-5
     resource: https://www.gutenberg.org/cache/epub/4583/pg4583-images.html#chap05
     title: "Dialogues Concerning Natural Religion, Part 5"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: dialogues-12
     resource: https://www.gutenberg.org/cache/epub/4583/pg4583-images.html#chap12
     title: "Dialogues Concerning Natural Religion, Part 12"
-    author: David Hume
+    x-philo-author: David Hume
     x-philo-kind: primary
   - id: kant-prolegomena
     resource: https://www.gutenberg.org/cache/epub/52821/pg52821-images.html#__RefHeading___Toc3099
     title: "Prolegomena to Any Future Metaphysics, Introduction (edited in English by Paul Carus)"
-    author: Immanuel Kant
+    x-philo-author: Immanuel Kant
     x-philo-kind: primary
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T01:01:50Z" }
 x-philo-wikidata: Q37160

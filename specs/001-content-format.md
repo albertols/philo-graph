@@ -38,6 +38,7 @@ and holds prose only.
 
 - **AC-001-19** A footnote that a text uses has its note in the body. A source may be one section of a longer text, with its own address, so that a claim can be checked where it stands.
 - **AC-001-20** A link to another concept leads to a file of the bundle.
+- **AC-001-21** A source names its writer under `x-philo-author`. OKF keeps `author` for an actor, such as a tool or a reviewer id, so the name of a person there is an error.
 
 ## Out of scope
 

@@ -36,7 +36,7 @@ sources:
   - id: sep-kant-3
     resource: https://plato.stanford.edu/entries/kant/#TraIde
     title: "Immanuel Kant (Stanford Encyclopedia of Philosophy), section 3: Transcendental idealism"
-    author: Michael Rohlf
+    x-philo-author: Michael Rohlf   # never `author`: OKF keeps that key for a tool or reviewer id
     x-philo-kind: encyclopedia      # or primary, secondary, wikidata, wikipedia, lecture
 ```
 

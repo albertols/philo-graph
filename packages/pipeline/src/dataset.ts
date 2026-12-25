@@ -71,7 +71,7 @@ function sourcesOf(data: CanonicalFrontmatter): SourceDocument[] {
     id: source.id,
     resource: source.resource,
     ...(source.title === undefined ? {} : { title: source.title }),
-    ...(source.author === undefined ? {} : { author: source.author }),
+    ...(source["x-philo-author"] === undefined ? {} : { author: source["x-philo-author"] }),
     ...(source["x-philo-kind"] === undefined ? {} : { kind: source["x-philo-kind"] }),
   }));
 }

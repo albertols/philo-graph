@@ -12,7 +12,7 @@ sources:
   - id: prolegomena
     resource: https://www.gutenberg.org/ebooks/52821
     title: Prolegomena to Any Future Metaphysics
-    author: "human:immanuel-kant"
+    x-philo-author: "human:immanuel-kant"
     x-philo-kind: primary
 generated: { by: "human:fixture-author", at: "2026-12-24T12:00:00Z" }
 verified:
