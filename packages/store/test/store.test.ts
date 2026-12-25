@@ -25,7 +25,8 @@ describe("the store", () => {
     const second = await openStore(directory);
     expect((await second.info()).engine).toBe("PostgreSQL");
     await second.close();
-  });
+    // Starting PostgreSQL on a disk takes seconds on a laptop that saves power.
+  }, 60_000);
 
   it("AC-004-01 builds a database that returns what the dataset holds", async () => {
     const directory = join(parent, "built");
