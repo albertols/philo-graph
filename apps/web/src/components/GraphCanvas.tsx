@@ -194,6 +194,11 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
               labelSize: (_node, own) => (own.isChosen ? 14 : 12),
               labelColor: colour("--graph-label"),
               labelFont: "Inter Variable, system-ui, sans-serif",
+              // A name sits under its node, on a ground of its own: a line or another name that
+              // crosses it stays behind it.
+              labelPosition: "below",
+              labelBackgroundColor: colour("--graph-label-ground"),
+              labelBackgroundPadding: 2,
               depth: (_node, own) => (own.isActive ? "topNodes" : "nodes"),
               visibility: (node, own, stage) =>
                 stage.isFar && node.kind === "Work" && !own.isActive ? "hidden" : "visible",

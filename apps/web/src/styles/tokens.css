@@ -58,6 +58,7 @@
   --edge-clash: #e11d48;
   --edge-active: #4f46e5;
   --graph-label: #1d2330;
+  --graph-label-ground: rgb(245 246 250 / 0.86);
   --graph-dim: #e4e7f0;
 }
 
@@ -108,5 +109,6 @@
   --edge-clash: #fb7185;
   --edge-active: #fde68a;
   --graph-label: #e8edfa;
+  --graph-label-ground: rgb(11 16 38 / 0.82);
   --graph-dim: #1a2140;
 }
