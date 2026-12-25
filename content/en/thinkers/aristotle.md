@@ -8,6 +8,7 @@ sources:
   - { id: iep-aristotle, resource: "https://iep.utm.edu/aristotle/", title: "Aristotle (Internet Encyclopedia of Philosophy), introduction", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
   - { id: iep-aristotle-1, resource: "https://iep.utm.edu/aristotle/#H1", title: "Aristotle (Internet Encyclopedia of Philosophy), section 1: Life and lost works", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
   - { id: iep-aristotle-3aiii, resource: "https://iep.utm.edu/aristotle/#SSH3aiii", title: "Aristotle (Internet Encyclopedia of Philosophy), section 3.a.iii: Psychology", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
+  - { id: iep-aristotle-4, resource: "https://iep.utm.edu/aristotle/#H4", title: "Aristotle (Internet Encyclopedia of Philosophy), section 4: Practical philosophy", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
   - { id: iep-aristotle-4a, resource: "https://iep.utm.edu/aristotle/#SH4a", title: "Aristotle (Internet Encyclopedia of Philosophy), section 4a: Habituation and excellence", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
   - { id: iep-aristotle-4d, resource: "https://iep.utm.edu/aristotle/#SH4d", title: "Aristotle (Internet Encyclopedia of Philosophy), section 4d: The household and the state", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
   - { id: iep-aristotle-5, resource: "https://iep.utm.edu/aristotle/#H5", title: "Aristotle (Internet Encyclopedia of Philosophy), section 5: Aristotle's influence", x-philo-author: "Justin Humphreys", x-philo-kind: encyclopedia }
@@ -79,7 +80,9 @@ sources:
   - { id: nicomachean-ethics-10, resource: "https://classics.mit.edu/Aristotle/nicomachaen.10.x.html", title: "Nicomachean Ethics, Book X, chapters 7 and 8, translated by W. D. Ross (Internet Classics Archive)", x-philo-author: "Aristotle", x-philo-kind: primary }
   - { id: politics-1, resource: "https://classics.mit.edu/Aristotle/politics.1.one.html", title: "Politics, Book I, chapters 2, 4, 5 and 13, translated by Benjamin Jowett (Internet Classics Archive)", x-philo-author: "Aristotle", x-philo-kind: primary }
   - { id: politics-3, resource: "https://classics.mit.edu/Aristotle/politics.3.three.html", title: "Politics, Book III, chapter 7, translated by Benjamin Jowett (Internet Classics Archive)", x-philo-author: "Aristotle", x-philo-kind: primary }
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T06:48:00Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:48:11Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T11:48:18Z" }
 x-philo-wikidata: Q868
 x-philo-born: -384
 x-philo-died: -322
@@ -100,11 +103,11 @@ x-philo-edges:
   - type: founded
     target: /schools/peripatetic-school.md
     sources: [iep-aristotle, sep-aristotle-1]
-    note: Aristotle set up the school in the Lyceum at Athens in 335 BCE; its members came to be called Peripatetics.
+    note: Aristotle returned to Athens in 335 BCE and set up the school in the Lyceum; its members came to be called Peripatetics.
   - type: criticised
     target: /thinkers/plato.md
-    sources: [sep-ethics-3-2, sep-politics-4, nicomachean-ethics-1]
-    note: He rejects Plato's separate forms and form of the good, and the ideal constitution of the Republic.
+    sources: [sep-ethics-3-2, sep-politics-4]
+    note: He rejects Plato's forms and form of the good, and the ideal constitution of the Republic.
   - type: criticised
     target: /concepts/theory-of-forms.md
     sources: [metaphysics-1-9, iep-aristotle, sep-dualism-2-2]
@@ -132,7 +135,7 @@ x-philo-edges:
   - type: develops
     target: /concepts/four-causes.md
     sources: [physics-2, sep-aristotle-7]
-    note: Physics II.3 distinguishes the four senses of cause that tradition calls material, formal, efficient and final.
+    note: Physics II.3 distinguishes four senses of cause, the material, formal, efficient and final cause.
   - type: develops
     target: /concepts/hylomorphism.md
     sources: [sep-aristotle-8, sep-dualism-2-2]
@@ -186,17 +189,17 @@ x-philo-resources:
 
 # Intro
 
-Aristotle (384–322 BCE) was a Greek philosopher who studied for twenty years under [Plato](plato.md) and then founded his own school in Athens, the Lyceum.[^iep-aristotle][^sep-aristotle-1] He wrote on logic, nature, living things, the soul, ethics and politics, and he was the first to build a formal system of reasoning.[^iep-aristotle] Against Plato, he held that the form of a thing, which organises its matter, cannot exist apart from that matter.[^sep-dualism-2-2] To explain anything, he asks four questions, the [four causes](../concepts/four-causes.md): of a bronze statue, what it is made of, what it is, who made it and what it is for.[^sep-aristotle-7] The best human life, he argues, is activity guided by reason and by good character, which we acquire through practice.[^sep-ethics-2][^nicomachean-ethics-2]
+Aristotle (384–322 BCE) was a Greek philosopher who studied for twenty years under [Plato](plato.md) and then founded his own school in Athens, the Lyceum.[^iep-aristotle][^sep-aristotle-1] He wrote on logic, nature, living things, the soul, ethics and politics, and he was the first to build a formal system of reasoning.[^iep-aristotle] Against Plato, he held that the form of a thing, which organises its matter, cannot exist apart from that matter.[^sep-dualism-2-2] To explain a thing, he asks four questions, the [four causes](../concepts/four-causes.md): of a bronze statue, what it is made of, what it is, who made it and what it is for.[^sep-aristotle-7] The best human life, he argues, is activity guided by reason and by good character, which we acquire through practice.[^sep-ethics-2][^nicomachean-ethics-2]
 
 # Medium
 
 ## Life and writings
 
-Aristotle was born in 384 BCE at Stagira; his father was physician to a Macedonian king.[^sep-aristotle-1][^iep-aristotle-1] At about seventeen he joined the Academy of [Plato](plato.md) and stayed until Plato died in 347.[^sep-aristotle-1] He later tutored Alexander of Macedon, and in 335 he opened his own school in the Lyceum at Athens, the start of the [Peripatetic school](../schools/peripatetic-school.md); he died in 322.[^sep-aristotle-1] About thirty-one of perhaps two hundred works survive, and they read like lecture notes.[^sep-aristotle][^sep-aristotle-2]
+Aristotle was born in 384 BCE at Stagira; his father was physician to a Macedonian king.[^sep-aristotle-1][^iep-aristotle-1] At about seventeen he joined the Academy of [Plato](plato.md) and stayed until Plato died in 347.[^sep-aristotle-1] He later tutored Alexander of Macedon; in 335 he returned to Athens and opened his own school in the Lyceum, the start of the [Peripatetic school](../schools/peripatetic-school.md); he died in 322.[^sep-aristotle-1] About thirty-one of perhaps two hundred works survive, and they read like lecture notes.[^sep-aristotle][^sep-aristotle-2]
 
 ## Logic and knowledge
 
-The logical works, later grouped as the [*Organon*](../works/organon.md) ("instrument"), hold the earliest formal study of logic.[^sep-logic-1][^sep-logic-2] Their centre is the [syllogism](../concepts/syllogism.md): an argument in which, certain things being assumed, something else follows of necessity.[^sep-logic-3] If A belongs to every B and B to every C, then A belongs to every C: the structure of the argument, not its content, makes it valid.[^prior-analytics-1][^iep-aristotle] Scientific knowledge ([episteme](../terms/episteme.md)) asks for more: a demonstration from necessary premises that give the cause.[^sep-logic-6-1][^sep-aristotle-4-2] The first premises cannot be demonstrated; the mind grasps them through perception, memory and experience.[^sep-logic-6-3][^sep-logic-6-4] [Dialectic](../concepts/dialectic.md) reasons from reputable opinions.[^sep-aristotle-4-3]
+The logical works, later grouped as the [*Organon*](../works/organon.md) ("instrument"), hold the oldest surviving formal study of logic.[^sep-logic-1][^sep-logic-2] Their centre is the [syllogism](../concepts/syllogism.md): an argument in which, certain things being assumed, something else follows of necessity.[^sep-logic-3] If A belongs to every B and B to every C, then A belongs to every C: the structure of the argument, not its content, makes it valid.[^prior-analytics-1][^iep-aristotle] Scientific knowledge ([episteme](../terms/episteme.md)) asks for more: a demonstration from necessary premises that give the cause.[^sep-logic-6-1][^sep-aristotle-4-2] The first premises cannot be demonstrated; the mind grasps them through perception, memory and experience.[^sep-logic-6-3][^sep-logic-6-4] [Dialectic](../concepts/dialectic.md) reasons from reputable opinions.[^sep-aristotle-4-3]
 
 ## Nature and being
 
@@ -208,13 +211,13 @@ The [*Nicomachean Ethics*](../works/nicomachean-ethics.md) takes the highest goo
 
 ## Critics and legacy
 
-His works fed a long tradition of commentary, were central to philosophy in Arabic, and set the framework for Christian philosophy from the twelfth to the sixteenth century.[^sep-aristotle-14] Then they came under attack: Galileo showed that predictions of the physics were wrong, [Descartes](descartes.md) rejected purposes in nature, [Hume](hume.md) called causal powers mysterious, [Darwin](darwin.md) showed that species are not eternal, and Frege's logic made the syllogism obsolete.[^iep-aristotle-5] [Kant](kant.md) judged that logic since Aristotle seemed complete, but objected that his list of ten categories, the basic kinds of being, followed no principle.[^sep-aristotle-4-1][^sep-aristotle-6] Since the late 1950s his ethics has inspired a revival of [virtue ethics](../concepts/virtue-ethics.md), of which he and Plato are counted the founders.[^iep-aristotle-5][^sep-virtue-ethics-1]
+His works fed a long tradition of commentary, were central to philosophy in Arabic, and set the framework for Christian philosophy from the twelfth to the sixteenth century.[^sep-aristotle-14] Then they came under attack: Galileo showed that predictions of the physics were wrong, [Descartes](descartes.md) rejected purposes in nature, [Hume](hume.md) called causal powers mysterious, [Darwin](darwin.md) showed that species are not eternal, and Frege's logic made the syllogism obsolete.[^iep-aristotle-5] [Kant](kant.md) judged that logic since Aristotle seemed complete, but objected that his list of ten categories, the basic kinds of being, followed no principle.[^sep-aristotle-4-1][^sep-aristotle-6] Since the late 1950s his ethics has inspired a revival of [virtue ethics](../concepts/virtue-ethics.md), of which he and Plato are counted the founders in the West.[^iep-aristotle-5][^sep-virtue-ethics-1]
 
 # Deep
 
 ## Life and works
 
-Aristotle was born in 384 BCE at Stagira, spent about twenty years in the Academy of [Plato](plato.md), and left Athens when Plato died in 347.[^sep-aristotle-1][^iep-aristotle-1] In 335 he opened a school in the Lyceum at Athens, the origin of the [Peripatetic school](../schools/peripatetic-school.md); he died at Chalcis in 322.[^sep-aristotle-1] The surviving treatises read like lecture notes, and passages are cited by the numbering of Bekker's edition of 1831–1836.[^sep-aristotle-2][^iep-aristotle-1] His usual method is to set out the appearances and the reputable opinions (*endoxa*), work through the puzzles, and keep the opinions that survive (*Nicomachean Ethics* 1145b2–7).[^sep-aristotle-3] He also wrote on biology, rhetoric, literary criticism and mathematics, which this text leaves aside.[^iep-aristotle]
+Aristotle was born in 384 BCE at Stagira, spent about twenty years in the Academy of [Plato](plato.md), and left Athens when Plato died in 347.[^sep-aristotle-1][^iep-aristotle-1] In 335 he returned to Athens and opened a school in the Lyceum, the origin of the [Peripatetic school](../schools/peripatetic-school.md); he died at Chalcis in 322.[^sep-aristotle-1] The surviving treatises read like lecture notes, and passages are cited by the numbering of Bekker's edition of 1831–1836.[^sep-aristotle-2][^iep-aristotle-1] His usual method is to set out the appearances and the reputable opinions (*endoxa*), work through the puzzles, and keep the opinions that survive (*Nicomachean Ethics* 1145b2–7).[^sep-aristotle-3] He also wrote on biology, rhetoric, criticism and mathematics, which this text leaves aside.[^iep-aristotle]
 
 ## Logic and demonstration
 
@@ -226,7 +229,7 @@ The *Categories* lists ten kinds: substance, quantity, quality, relative, where,
 
 ## Causes, matter and form
 
-*Physics* II.3 holds that we do not know a thing until we grasp its "why", and distinguishes four senses of "cause" (194b23–35).[^physics-2][^sep-aristotle-7] They are the matter, such as the bronze of a statue; the form, or the statement of what the thing is; the source of change, as the father is of the child; and the end, as health is of walking.[^physics-2] Tradition calls these the material, formal, efficient and final cause, the [four causes](../concepts/four-causes.md).[^sep-aristotle-7]
+*Physics* II.3 holds that we do not know a thing until we grasp its "why", and distinguishes four senses of "cause" (194b23–35).[^physics-2][^sep-aristotle-7] They are the matter, such as the bronze of a statue; the form, or the statement of what the thing is; the source of change, as the father is of the child; and the end, as health is of walking.[^physics-2] Tradition calls these the material, formal, efficient and final cause, the [four causes](../concepts/four-causes.md).[^sep-aristotle-7][^sep-metaphysics-11]
 
 Matter and form come from the analysis of change in *Physics* I.7–8: in every change something persists, the matter, and something is gained or lost, the form; this is [hylomorphism](../concepts/hylomorphism.md).[^sep-aristotle-8] Matter is potentially what form makes it actually, and of [potentiality and actuality](../concepts/potentiality-and-actuality.md) the second is prior: a potentiality is defined through its actuality (*Metaphysics* IX.8, 1049b4–16).[^sep-aristotle-8][^sep-metaphysics-12]
 
@@ -234,9 +237,9 @@ Matter and form come from the analysis of change in *Physics* I.7–8: in every 
 
 ## Substance
 
-The [*Metaphysics*](../works/metaphysics-aristotle.md), whose title is not Aristotle's own, studies beings in so far as they are beings.[^sep-metaphysics][^sep-metaphysics-1] "Being" is said in many ways, but all refer to one primary case, substance, as everything called healthy refers to health (IV.2).[^sep-metaphysics-3] The same science examines the most certain principle: "the same attribute cannot at the same time belong and not belong to the same subject and in the same respect" (IV.3, 1005b19).[^metaphysics-4][^sep-metaphysics-4]
+The [*Metaphysics*](../works/metaphysics-aristotle.md), whose title is not Aristotle's own, studies beings simply as beings.[^sep-metaphysics][^sep-metaphysics-1] "Being" is said in many ways, but all refer to one primary case, substance, as everything called healthy refers to health (IV.2).[^sep-metaphysics-3] The same science examines the most certain principle: "the same attribute cannot at the same time belong and not belong to the same subject and in the same respect" (IV.3, 1005b19).[^metaphysics-4][^sep-metaphysics-4]
 
-Book VII holds that the old question "what being is, is just the question, what is substance?" (1028b4).[^metaphysics-7][^sep-metaphysics-5] Matter stripped of every property is rejected as a candidate, because a substance must be separable and a "this" (VII.3, 1029a28).[^metaphysics-7][^sep-metaphysics-6] Chapter 17 treats substance as a cause: to ask why these bricks and stones are a house is to ask for "the form, by reason of which the matter is some definite thing; and this is the substance of the thing" (1041b6–9).[^metaphysics-7][^sep-metaphysics-11]
+Book VII holds that the old question "what being is, is just the question, what is substance?" (1028b4).[^metaphysics-7][^sep-metaphysics-5] Matter stripped of every property is rejected as a candidate, because a substance must be separable and a "this something" (VII.3, 1029a28).[^metaphysics-7][^sep-metaphysics-6] Chapter 17 treats substance as a cause: to ask why these bricks and stones are a house is to ask for "the form, by reason of which the matter is some definite thing; and this is the substance of the thing" (1041b6–9).[^metaphysics-7][^sep-metaphysics-11]
 
 Book I.9 argues against Plato's [theory of forms](../concepts/theory-of-forms.md): separate forms cause no movement or change, and cannot be the substance of things from which they exist apart.[^metaphysics-1-9]
 
@@ -252,11 +255,11 @@ Plants have nutrition only, animals add perception, humans add thought.[^sep-psy
 
 The [*Nicomachean Ethics*](../works/nicomachean-ethics.md) seeks the highest good, the end wanted for itself, and takes everyone to agree in calling it [eudaimonia](../terms/eudaimonia.md).[^sep-ethics-2] To say what it is, Aristotle asks for the function (*ergon*) of a human being: not nutrition or perception, which plants and animals share, but the activity of the part that has reason; so "human good turns out to be activity of soul in accordance with virtue", and "in a complete life", for "one swallow does not make a summer" (I.7, 1097b22–1098a20).[^nicomachean-ethics-1][^sep-ethics-2] He rejects Plato's form of the good, though the forms were introduced by "friends of our own": "good" has as many senses as "being" (I.6).[^nicomachean-ethics-1][^sep-ethics-3-2]
 
-Virtues of thought come mainly from teaching, virtues of character from habit: "we become just by doing just acts" (II.1).[^nicomachean-ethics-2] A virtue of character is "a state of character concerned with choice, lying in a mean, i.e. the mean relative to us", as the person of practical wisdom would determine it (II.6, 1106b36–1107a2).[^nicomachean-ethics-2][^iep-aristotle-4a] Courage is the mean between rashness and cowardice.[^nicomachean-ethics-2] The mean is not an arithmetical midpoint: it is what the circumstances call for, which can be a strong feeling.[^sep-ethics-5-1] This is the doctrine popularly called the [golden mean](../concepts/golden-mean.md), and Aristotle is counted with Plato as a founder of [virtue ethics](../concepts/virtue-ethics.md).[^sep-ethics-5-1][^sep-virtue-ethics-1] Full virtue requires practical wisdom (*phronesis*, 1144b14–17), which concerns doing ([praxis](../terms/praxis.md)), not making.[^sep-ethics-4][^sep-episteme-3] Book X ranks contemplation as "perfect happiness" and the life of the other virtues as happy "in a secondary degree" (X.7–8).[^nicomachean-ethics-10][^sep-ethics-10]
+Virtues of thought come mainly from teaching, virtues of character from habit: "we become just by doing just acts" (II.1).[^nicomachean-ethics-2] A virtue of character is "a state of character concerned with choice, lying in a mean, i.e. the mean relative to us", as the person of practical wisdom would determine it (II.6, 1106b36–1107a2).[^nicomachean-ethics-2][^iep-aristotle-4a] Courage is the mean between rashness and cowardice.[^nicomachean-ethics-2] The mean is not an arithmetical midpoint: it is what the circumstances call for, which can be a strong feeling.[^sep-ethics-5-1] This is the doctrine popularly called the [golden mean](../concepts/golden-mean.md), and Aristotle is counted with Plato as a founder of [virtue ethics](../concepts/virtue-ethics.md) in the West.[^sep-ethics-5-1][^sep-virtue-ethics-1] Full virtue requires practical wisdom (*phronesis*, 1144b14–17), which concerns doing ([praxis](../terms/praxis.md)), not making.[^sep-ethics-4][^sep-episteme-3] Book X ranks contemplation as "perfect happiness" and the life of the other virtues as happy "in a secondary degree" (X.7–8).[^nicomachean-ethics-10][^sep-ethics-10]
 
 ## Politics
 
-The [*Politics*](../works/politics-aristotle.md) continues the ethics: it asks which forms of community best realise the good life.[^sep-aristotle-12] The city originates "in the bare needs of life" and continues "for the sake of a good life" (I.2, 1252b29–30).[^politics-1][^sep-aristotle-12] It exists by nature, and "man is by nature a political animal"; speech, which can set out the just and the unjust, marks the difference from other animals (1253a2–18).[^politics-1][^iep-aristotle-4d] Rule by one, by few or by many is correct when it aims at the common interest and deviant when it aims at the rulers' own: kingship, aristocracy and polity against tyranny, oligarchy and democracy (III.7).[^politics-3][^sep-politics-3] For cities that fall short of the ideal, the best constitution rests on a numerous middle class (IV.11).[^sep-politics-4] Book II rejects the common property and children of [*The Republic*](../works/the-republic.md): people attend most to what is their own (1261b33–35).[^sep-politics-2]
+The [*Politics*](../works/politics-aristotle.md) continues the ethics: it asks which forms of community best realise the good life.[^sep-aristotle-12] The city originates "in the bare needs of life" and continues "for the sake of a good life" (I.2, 1252b29–30).[^politics-1][^sep-aristotle-12] It exists by nature, and "man is by nature a political animal"; speech, which can set out the just and the unjust, marks the difference from other animals (1253a2–18).[^politics-1][^iep-aristotle-4][^iep-aristotle-4d] Rule by one, by few or by many is correct when it aims at the common interest and deviant when it aims at the rulers' own: kingship, aristocracy and polity against tyranny, oligarchy and democracy (III.7).[^politics-3][^sep-politics-3] Where a city cannot reach the ideal, he judges best a constitution in the hands of a large middle class (IV.11).[^sep-politics-4] Book II rejects the common property and children of [*The Republic*](../works/the-republic.md): people attend most to what is their own (1261b33–35).[^sep-politics-2]
 
 Book I defends slavery: a slave is "a living possession", and some people are slaves by nature, those who share in reason enough to apprehend it but not to have it; for them slavery is "both expedient and right" (I.4–5).[^politics-1][^iep-aristotle-4d] Of the sexes it says that "the male is by nature superior, and the female inferior" (I.5).[^politics-1] The slave "has no deliberative faculty at all; the woman has, but it is without authority" (I.13, 1260a12–14).[^politics-1][^sep-politics-3] Miller observes that Aristotle gives no evidence for either claim.[^sep-politics-3]
 
@@ -264,11 +267,11 @@ Book I defends slavery: a slave is "a living possession", and some people are sl
 
 **What do the categories classify?** They have been read as kinds of predicate, kinds of predication and highest kinds of being.[^sep-logic-7-3] [Kant](kant.md) objected that Aristotle had no principle for the list and took the categories as he came upon them ([*Critique of Pure Reason*](../works/critique-of-pure-reason.md), A81/B107).[^sep-aristotle-6]
 
-**Does the argument for ends in nature succeed?** Shields finds the argument of *Physics* II.8 doubly problematic: it assumes that what is not chance is for an end, and Aristotle himself gives counterexamples elsewhere.[^sep-aristotle-9] Falcon reads the chapter as offering the best explanation of regularity, not a proof.[^sep-causality-4]
+**Does the argument for ends in nature succeed?** Shields writes that the argument of *Physics* II.8 seems doubly problematic: it assumes that what is not chance is for an end, and Aristotle himself gives counterexamples elsewhere.[^sep-aristotle-9] Falcon reads the chapter as offering the best explanation of regularity, not a proof.[^sep-causality-4]
 
 **Is form universal or particular?** *Metaphysics* VII seems to hold that substance is form, that form is universal and that no universal is a substance.[^sep-metaphysics-10] One line of interpretation (Sellars, Irwin, Witt) gives each individual its own form; another (Woods, Owen, Code, Loux) keeps one form for a species and reads the third claim more weakly, and Cohen and Reeve side with it.[^sep-metaphysics-10]
 
-**Whose intellect is the active intellect?** Some read *On the Soul* III.5 as about the human soul, and Christian interpreters found personal immortality in it; others take it to describe the divine mind of *Metaphysics* XII.[^sep-active-mind] For Ibn Rushd (Averroes), God is the agent intellect that activates human thinking; other passages tie all thinking to imagination and so to a living body.[^iep-aristotle-3aiii]
+**Whose intellect is the active intellect?** Some read *On the Soul* III.5 as about the human soul, and Christian interpreters found personal immortality in it; others take it to describe the divine mind of *Metaphysics* XII.[^sep-active-mind] For Ibn Rushd (Averroes), God is the agent intellect that activates human thinking; other passages tie all thinking to imagination and so to a living body.[^iep-aristotle-3aiii][^iep-aristotle-5]
 
 **Contemplation or virtue?** Some scholars hold that X.7–8 conflict with the rest of the *Ethics* and would allow unethical action for the sake of contemplation; Kraut argues that the philosopher's life still requires the ethical virtues.[^sep-ethics-10]
 
@@ -276,11 +279,12 @@ Book I defends slavery: a slave is "a living possession", and some people are sl
 
 ## Open problems
 
-How first principles come to be known is disputed: interpreters disagree widely about *nous*, and some charge Aristotle with too much optimism about our access to them.[^sep-logic-6-4][^sep-aristotle-4-2] The body is not matter in the way bronze is: a human body does not exist first and receive a soul later.[^sep-psychology-2] Aristotle does not argue that the emotions built into his virtues belong to every good life, which the [Stoics](../schools/stoicism.md) denied.[^sep-ethics-5-1]
+How first principles come to be known is disputed: interpreters disagree widely about how *nous* is reached, and some charge Aristotle with too much optimism about our access to them.[^sep-logic-6-4][^sep-aristotle-4-2] The body is not matter in the way bronze is: a human body does not exist first and receive a soul later.[^sep-psychology-2] Aristotle does not argue that the emotions built into his virtues belong to every good life, which the [Stoics](../schools/stoicism.md) denied.[^sep-ethics-5-1]
 
 [^iep-aristotle]: Humphreys, "Aristotle", IEP, introduction.
 [^iep-aristotle-1]: Humphreys, "Aristotle", IEP, section 1.
 [^iep-aristotle-3aiii]: Humphreys, "Aristotle", IEP, section 3.a.iii.
+[^iep-aristotle-4]: Humphreys, "Aristotle", IEP, section 4.
 [^iep-aristotle-4a]: Humphreys, "Aristotle", IEP, section 4a.
 [^iep-aristotle-4d]: Humphreys, "Aristotle", IEP, section 4d.
 [^iep-aristotle-5]: Humphreys, "Aristotle", IEP, section 5.
