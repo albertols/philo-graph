@@ -73,7 +73,9 @@ sources:
   - { id: aristotle-metaphysics-1-6, resource: "https://en.wikisource.org/wiki/Metaphysics_(Ross,_1908)/Book_1#Chapter_6", title: "Metaphysics, Book I, chapter 6, translated by W. D. Ross, 1908 (Wikisource)", x-philo-author: "Aristotle", x-philo-kind: primary }
   - { id: aristotle-metaphysics-13-4, resource: "https://classics.mit.edu/Aristotle/metaphysics.13.xiii.html", title: "Metaphysics, Book XIII, chapter 4, translated by W. D. Ross (Internet Classics Archive)", x-philo-author: "Aristotle", x-philo-kind: primary }
   - { id: aristotle-ethics-7, resource: "https://classics.mit.edu/Aristotle/nicomachaen.7.vii.html", title: "Nicomachean Ethics, Book VII, chapters 2 and 3, translated by W. D. Ross (Internet Classics Archive)", x-philo-author: "Aristotle", x-philo-kind: primary }
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T06:45:06Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:49:04Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T11:49:47Z" }
 x-philo-wikidata: Q913
 x-philo-born: { year: -470, circa: true }
 x-philo-died: -399
@@ -94,11 +96,11 @@ x-philo-edges:
   - type: develops
     target: /terms/eudaimonia.md
     sources: [sep-shorter-6, sep-ancient-ethics-2]
-    note: The source says that Socrates appears to be the first to make eudaimonia a goal in ethics; he argues that virtue is all one needs for it.
+    note: On Woodruff's account Socrates seems to have been the first to treat eudaimonia as an aim of ethics; Parry and Thorsrud report his argument that happiness requires nothing but virtue.
   - type: develops
     target: /terms/episteme.md
-    sources: [sep-episteme-1, sep-ancient-ethics-2]
-    note: Socratic intellectualism is the claim that virtue is knowledge; in Xenophon Socrates says that the wise are wise by knowledge (episteme) and does not separate it from skill.
+    sources: [sep-episteme-1]
+    note: In Xenophon Socrates says that the wise are wise by knowledge (episteme) and does not separate it from skill.
 x-philo-resources:
   - { title: "Socrates (Wikipedia)", url: "https://en.wikipedia.org/wiki/Socrates", kind: wikipedia, lang: en }
   - { title: "Sócrates (Wikipedia)", url: "https://es.wikipedia.org/wiki/S%C3%B3crates", kind: wikipedia, lang: es }
@@ -119,7 +121,7 @@ x-philo-resources:
 
 # Intro
 
-Socrates (about 469–399 BCE) was an Athenian philosopher who wrote nothing.[^iep-socrates] We know him through others, above all his follower [Plato](plato.md), whose dialogues he usually leads.[^iep-socrates][^iep-socrates-1biv] He spent his days in the marketplace asking people questions such as "What is courage?" and showing them that they could not answer.[^iep-socrates-1ai][^laches] He claimed no wisdom, except that he did not think he knew what he did not know.[^apology] He called himself a gadfly, sent to stir Athens as a fly stirs a big, sluggish horse.[^apology] At seventy he was tried by his city for disrespect to its gods and for corrupting the young, and was put to death.[^iep-socrates] "The unexamined life is not worth living", he told his judges.[^apology]
+Socrates (about 469–399 BCE) was an Athenian philosopher who wrote nothing.[^iep-socrates] We know him through others, above all his follower [Plato](plato.md), whose dialogues he usually leads.[^iep-socrates][^iep-socrates-1biv][^sep-socrates] He spent his days in the marketplace asking people questions such as "What is courage?" and showing them that they could not answer.[^iep-socrates-1ai][^laches] He claimed no wisdom, except that he did not think he knew what he did not know.[^apology] He called himself a gadfly, sent to stir Athens as a fly stirs a big, sluggish horse.[^apology] At seventy he was tried by his city for disrespect to its gods and for corrupting the young, and was put to death.[^iep-socrates] "The unexamined life is not worth living", he told his judges.[^apology]
 
 # Medium
 
@@ -129,17 +131,17 @@ Socrates was born in Athens about 469 BCE, the son of a stonemason and a midwife
 
 ## Questioning
 
-Socrates spent his days in the marketplace and other public places, talking with people of every kind, and took no money for it.[^sep-socrates-1] He typically asked what some virtue is, and wanted the one feature common to all its cases, not examples.[^iep-socrates-3ai][^sep-shorter-3] The other person had to say what he really believed; Socrates then won his agreement to further points and showed that they clashed with the first answer.[^sep-shorter-2] This cross-examination, the elenchus, is the heart of what is called the [Socratic method](../concepts/socratic-method.md).[^sep-shorter-1][^iep-socrates-3a] In the *Euthyphro* a man sure that he knows what piety is defines it as what all the gods love.[^sep-shorter-13] Socrates asks whether the gods love the pious because it is pious, or whether it is pious because they love it; the definition fails, and the dialogue ends without an answer.[^euthyphro][^sep-shorter-13]
+Socrates spent his days in the marketplace and other public places, talking with people of every kind, and took no money for it.[^sep-socrates-1] He typically asked what some virtue is, and wanted the one feature common to all its cases, not examples.[^iep-socrates-3ai][^sep-shorter-3] The other person had to say what he really believed; Socrates then won his agreement to further points and showed that they clashed with the first answer.[^sep-shorter-2] This cross-examination, the elenchus, is one form of what is called the [Socratic method](../concepts/socratic-method.md).[^sep-shorter-1][^iep-socrates-3a] In the *Euthyphro* a man sure that he knows what piety is defines it as what all the gods love.[^sep-shorter-13] Socrates asks whether the gods love the pious because it is pious, or whether it is pious because they love it; the definition fails, and the dialogue ends without an answer.[^euthyphro][^sep-shorter-13]
 
-By his own account an oracle had said that no one was wiser than he, and he came to see why: others believed that they knew what they did not, and he did not believe it of himself.[^apology][^iep-socrates-2bi] He does not say that he knows nothing at all, as the saying "[I know that I know nothing](../concepts/i-know-that-i-know-nothing.md)" has it.[^iep-socrates-2bi]
+By his own account an oracle had said that no one was wiser than he, and he came to see why: others believed that they knew what they did not, and he did not believe it of himself.[^apology][^iep-socrates-2bi] In saying so he does not claim, as the saying "[I know that I know nothing](../concepts/i-know-that-i-know-nothing.md)" has it, that he knows nothing.[^iep-socrates-2bi]
 
 ## What he held
 
-Socrates has firm convictions about how to live.[^iep-socrates-2bi] A person should care for the soul more than for wealth, reputation or the body.[^iep-socrates-2bii] Virtue is a kind of knowledge: whoever knows what is good does it, and wrongdoing comes from ignorance.[^sep-ancient-ethics-2] So no one does wrong willingly, and there is no weakness of will, in which a person knows the better course and takes the worse.[^sep-shorter-1][^sep-shorter-9] The virtues are in some way one.[^sep-shorter-7] Wrong may never be done, not even to repay a wrong, and it is better to suffer injustice than to commit it.[^sep-shorter-1][^iep-socrates-2civ] Everyone desires happiness ([eudaimonia](../terms/eudaimonia.md)), and virtue is all that it takes.[^sep-ancient-ethics-2]
+Socrates has firm convictions about how to live.[^iep-socrates-2bi] A person should care for the soul more than for wealth, reputation or the body.[^iep-socrates-2bii] Virtue is a kind of knowledge: whoever knows what is good does it, and wrongdoing comes from ignorance.[^sep-ancient-ethics-2] So no one does wrong willingly, and there is no weakness of will, in which a person knows the better course and takes the worse.[^sep-shorter-1][^sep-shorter-9] The virtues are in some way one.[^sep-shorter-7] Wrong may never be done, not even to repay a wrong, and it is better to suffer injustice than to commit it.[^sep-shorter-1][^iep-socrates-2civ] Everyone desires happiness ([eudaimonia](../terms/eudaimonia.md)), and virtue is all that it takes.[^sep-ancient-ethics-2][^iep-socrates-2cv]
 
 ## Trial and death
 
-In 399 BCE Socrates was charged with not recognising the gods of the city, bringing in new divinities and corrupting the young.[^iep-socrates-1aii2][^apology] Athens had lost a long war to Sparta five years before.[^iep-socrates-1aii1] Two of his associates had done the city harm: Alcibiades had fled to Sparta, and Critias had led the Thirty, the small group that Sparta installed and that ruled as tyrants.[^iep-socrates-1aii1] The jury found Socrates guilty and condemned him to death.[^sep-socrates-3] He refused a friend's plan of escape, on the ground that it would wrong the laws, and died by drinking hemlock.[^sep-shorter-12][^sep-socrates-3]
+In 399 BCE Socrates was charged with not recognising the gods of the city, bringing in new divinities and corrupting the young.[^iep-socrates-1aii2][^apology][^sep-socrates-3] Athens had lost a long war to Sparta five years before.[^iep-socrates-1aii1] Two of his associates had done the city harm: Alcibiades had fled to Sparta, and Critias had led the Thirty, the small group that Sparta installed and that ruled as tyrants.[^iep-socrates-1aii1] The jury found Socrates guilty and condemned him to death.[^sep-socrates-3] He refused a friend's plan of escape, on the ground that it would wrong the laws, and died by drinking hemlock.[^sep-shorter-12][^sep-socrates-3]
 
 ## Critics and heirs
 
@@ -165,23 +167,23 @@ Xenophon, who left Athens in 401 and was not at the trial, wrote four Socratic w
 
 In the *Apology* Socrates relates that his friend Chaerephon asked the oracle at Delphi whether anyone was wiser than he, and was told that no one was (21a).[^apology][^iep-socrates-2bi] He then examined politicians, poets and craftsmen, and found that each thought he knew what he did not (21b–23b).[^apology][^sep-shorter-2] Of the first he concludes: "I neither know nor think that I know."[^apology] He took the examining of others to be a task laid on him by the god.[^apology][^sep-socrates-1] He reproaches the Athenians for heaping up money and reputation while neglecting "the greatest improvement of the soul" (29d–30b).[^apology][^iep-socrates-2bii] He is the city's gadfly (30e), and "the unexamined life is not worth living" (38a).[^apology][^iep-socrates-2bii][^iep-socrates-2biii]
 
-This ignorance is not a claim to know nothing.[^iep-socrates-2bi] In the same speech: "I do know that injustice and disobedience to a better, whether God or man, is evil and dishonourable."[^apology]
+This ignorance is not a claim to know nothing.[^iep-socrates-2bi] In the same speech: "I do know that injustice and disobedience to a better, whether God or man, is evil and dishonourable".[^apology]
 
 ## Elenchus and definition
 
-His typical argument is the elenchus, a cross-examination at the core of what is called the [Socratic method](../concepts/socratic-method.md).[^iep-socrates-3a][^sep-shorter-1] The partner must answer from his own beliefs; Socrates secures his agreement to premises that prove inconsistent with the first answer.[^sep-shorter-2]
+His elenchus is typically a cross-examination that tests an answer and refutes it; it is one form of what is called the [Socratic method](../concepts/socratic-method.md).[^iep-socrates-3a][^sep-shorter-1] The partner must answer from his own beliefs; Socrates secures his agreement to premises that prove inconsistent with the first answer.[^sep-shorter-2]
 
 The usual question has the form "What is piety?" or "What is courage?"[^iep-socrates-3ai][^sep-shorter-1] A good answer must fit every case of the virtue, fit nothing else, and explain why the cases are cases of it.[^sep-shorter-3] In the *Laches* (190e) a general says that the brave man is one "who does not run away, but remains at his post"; Socrates wants "that common quality, which is the same in all these cases".[^laches][^sep-shorter-15] In the *Euthyphro* (9e–11b) piety is defined as what all the gods love, and Socrates asks "whether the pious or holy is beloved by the gods because it is holy, or holy because it is beloved of the gods".[^euthyphro][^iep-socrates-3ai][^sep-shorter-13] Euthyphro grants the first, so the gods' love is only an attribute of piety and not its essence.[^euthyphro][^sep-shorter-13]
 
-In Plato's *Theaetetus* (149a–151b) Socrates calls himself a midwife: barren himself, he delivers the thoughts of others and tests whether each is "a false idol or a noble and true birth".[^theaetetus][^iep-socrates-3b] [Dialectic](../concepts/dialectic.md), as [*The Republic*](../works/the-republic.md) defines it, is usually credited to Plato, not to him.[^iep-socrates-3c]
+In Plato's *Theaetetus* (149a–151b) Socrates calls himself a midwife: barren himself, he delivers the thoughts of others and tests whether each is "a false idol or a noble and true birth".[^theaetetus][^iep-socrates-3b] The method of [dialectic](../concepts/dialectic.md), of which [*The Republic*](../works/the-republic.md) gives one definition, is thought to be more Plato's than his.[^iep-socrates-3c]
 
 ## Virtue, knowledge and the soul
 
 The Socrates of these dialogues holds that virtue is knowledge, a position called intellectualism: whoever knows the good does it, and all error is ignorance.[^sep-ancient-ethics-2] In the *Protagoras* (352c) he rejects the common view that knowledge is like a slave, to be "dragged about anyhow" by pleasure or anger.[^protagoras][^sep-ancient-ethics-2] Being "overcome by pleasure", he argues, is a mistake in measuring pleasures and pains, so that "no man voluntarily pursues evil, or that which he thinks to be evil" (351b–358d).[^protagoras][^sep-shorter-20] Weakness of will (*akrasia*) is then impossible.[^sep-shorter-9][^iep-socrates-2cii] In the *Meno* (77b–78b) he argues that no one desires what is bad: those who seem to do so take it for good.[^meno][^iep-socrates-2ciii] Xenophon's Socrates says that "justice and all other virtue is wisdom" (*Memorabilia* III.9).[^memorabilia-3]
 
-Socrates treats virtue as if it were a craft (*techne*), an expertise in living well, yet doubts that it can be taught (*Protagoras* 319a); in Xenophon his word for knowledge, [episteme](../terms/episteme.md), is not separated from skill.[^sep-shorter-8][^sep-episteme-1] In the *Protagoras* (329b–333b) he argues that the virtues are one; the *Laches* breaks off when courage, defined as a kind of knowledge, turns out to be the whole of virtue (199e).[^iep-socrates-2ci][^sep-shorter-15]
+Socrates seems to treat virtue as if it were a craft (*techne*), an expertise in living well, yet doubts that it can be taught (*Protagoras* 319a); in Xenophon his word for knowledge, [episteme](../terms/episteme.md), is not separated from skill.[^sep-shorter-8][^sep-episteme-1] In the *Protagoras* (329b–333b) he argues that the virtues are one; the *Laches* breaks off when courage, defined as a kind of knowledge, turns out to be the whole of virtue (199e).[^iep-socrates-2ci][^sep-shorter-15]
 
-Virtue is to the soul what health is to the body, and wrongdoing harms the soul; life with a ruined soul is not worth living (*Crito* 47e–48a).[^sep-shorter-5][^sep-ancient-ethics-2] So it is better to suffer injustice than to do it (*Gorgias* 475a–d): "if I must choose between them, I would rather suffer than do".[^gorgias][^iep-socrates-2civ] Everyone desires happiness ([eudaimonia](../terms/eudaimonia.md)), and virtue is all it requires: "no evil can happen to a good man, either in life or after death" (*Apology* 41c).[^sep-ancient-ethics-2][^apology] Socrates seems to have been the first to treat happiness as an aim of ethics.[^sep-shorter-6]
+Virtue is to the soul what health is to the body, and wrongdoing harms the soul; life with a ruined soul is not worth living (*Crito* 47e–48a).[^sep-shorter-5][^sep-ancient-ethics-2] So it is better to suffer injustice than to do it: "if I must choose between them, I would rather suffer than do", Socrates tells Polus, and he argues for it at *Gorgias* 475a–d.[^gorgias][^iep-socrates-2civ] Everyone desires happiness, and virtue is all it requires: "no evil can happen to a good man, either in life or after death" (*Apology* 41c).[^sep-ancient-ethics-2][^apology] Socrates seems to have been the first to treat happiness ([eudaimonia](../terms/eudaimonia.md)) as an aim of ethics.[^sep-shorter-6]
 
 ## The law
 
@@ -189,7 +191,7 @@ In the *Crito* Socrates, in prison, refuses a friend's offer of escape.[^sep-sho
 
 ## Trial and death
 
-In 399 Meletus, with Anytus and Lycon, charged that Socrates corrupts the young and "does not believe in the gods of the state, but has other new divinities of his own" (*Apology* 24b); Xenophon gives the indictment in nearly the same terms.[^apology][^memorabilia-1][^iep-socrates-1aii2] Sparta had defeated Athens in 404, and the Thirty, led by Critias, ruled as tyrants until 403; Xenophon reports an accuser's argument that Critias and Alcibiades had been companions of Socrates (*Memorabilia* I.2).[^iep-socrates-1aii1][^memorabilia-1] An amnesty barred political prosecutions, and on Ambury's account that is why the charges were religious.[^iep-socrates-1aii1]
+In 399 Meletus, with Anytus and Lycon, charged that Socrates corrupts the young and "does not believe in the gods of the state, but has other new divinities of his own" (*Apology* 24b); Xenophon gives the indictment in nearly the same terms.[^apology][^memorabilia-1][^iep-socrates-1aii2][^sep-socrates-3] Sparta had defeated Athens in 404, and the Thirty, led by Critias, ruled as tyrants until 403; Xenophon reports an accuser's argument that Critias and Alcibiades had been companions of Socrates (*Memorabilia* I.2).[^iep-socrates-1aii1][^memorabilia-1] An amnesty barred political prosecutions, and on Ambury's account that is why the charges were religious.[^iep-socrates-1aii1]
 
 The vote was close: "had thirty votes gone over to the other side, I should have been acquitted" (36a–b).[^apology][^sep-socrates-3] He proposed a fine of thirty minae; the jury chose death (38b).[^apology][^sep-socrates-3] In the [*Phaedo*](../works/phaedo.md), whose narrator says that Plato was absent, ill, Socrates drinks the hemlock "readily and cheerfully"; his last words are "Crito, I owe a cock to Asclepius" (116c–118a).[^phaedo][^sep-socrates-3]
 
@@ -203,11 +205,11 @@ Aristotle examines the denial of *akrasia* in the [*Nicomachean Ethics*](../work
 
 ## Debates
 
-**Who was the historical Socrates?** This is the Socratic problem.[^sep-socrates-2] Until the nineteenth century scholars relied on Xenophon; Schleiermacher then argued that Xenophon's Socrates was too dull to explain his fame, and that Plato is the better witness.[^iep-socrates-1bi] Strauss still preferred Xenophon, as a historian.[^sep-socrates-notes] Dover argued that the *Clouds* gives one character the traits of several intellectuals.[^sep-socrates-2-1] Vlastos proposed that Plato's doctrines developed, that the order of the dialogues can be known, and that the early "elenctic" ones, such as the *Apology*, *Crito* and *Laches*, show the philosophy of Socrates.[^sep-socrates-2-2] Literary contextualists read each dialogue as a whole and take its ambiguities to be intended, so that for them no Socratic problem arises.[^sep-socrates-2-2] Cooper objected that "no such order is objectively known"; early orderings by style each assumed at the outset that one dialogue was early.[^sep-socrates-2-3][^sep-socrates-supplement]
+**Who was the historical Socrates?** This is the Socratic problem.[^sep-socrates-2] Until the nineteenth century scholars relied largely on Xenophon; Schleiermacher then argued that Xenophon's Socrates was too dull to explain his fame, and that Plato is the better witness.[^iep-socrates-1bi] Strauss still preferred Xenophon, as a historian.[^sep-socrates-notes] Dover argued that the *Clouds* gives one character the traits of several intellectuals.[^sep-socrates-2-1] Vlastos proposed that Plato's doctrines developed, that the order of the dialogues can be known, and that the early "elenctic" ones, such as the *Apology*, *Crito* and *Laches*, show the philosophy of Socrates.[^sep-socrates-2-2] Literary contextualists read each dialogue as a whole and take its ambiguities to be intended, so that for them no Socratic problem arises.[^sep-socrates-2-2] Cooper objected that "no such order is objectively known"; early orderings by style each assumed at the outset that one dialogue was early.[^sep-socrates-2-3][^sep-socrates-supplement]
 
-**What can the elenchus establish?** It shows only that an answer conflicts with other things the partner accepts.[^iep-socrates-3aii] Vlastos held that it still supports Socrates' own beliefs, which have survived every test; Benson, that it can only convict the partner of confusion.[^sep-shorter-2]
+**What can the elenchus establish?** It shows only that an answer conflicts with other things the partner accepts.[^iep-socrates-3aii] Vlastos held that it still supports Socrates' own beliefs, which have been tested and not refuted; Benson, that it can only convict the partner of confusion.[^sep-shorter-2]
 
-**Is the ignorance sincere?** Some readers, ancient and modern, take the disavowal of knowledge to be ironic.[^iep-socrates-2d][^sep-shorter-3] Geach named "the Socratic fallacy" the assumption that one must know what a virtue is before knowing any instance of it; no text plainly commits Socrates to it.[^sep-shorter-4]
+**Is the ignorance sincere?** Some readers, ancient and modern, take the disavowal of knowledge to be ironic.[^iep-socrates-2d][^sep-shorter-3] Geach attacked as "the Socratic fallacy" the assumption that one must know what a virtue is before knowing any instance of it; no text plainly commits Socrates to it.[^sep-shorter-4]
 
 **How far does the intellectualism go?** For Penner, Rowe and Reshotko a soul can be harmed only by ignorance and mistaken judgment; Brickhouse and Smith take a middle position; Gerson, Weiss and Woodruff deny that Socrates was an intellectualist.[^sep-shorter-8] Whether he is committed to the denial of *akrasia*, or only presses it against Protagoras, is disputed; the argument rests on a hedonism that he opposes in the *Gorgias*.[^sep-shorter-9][^sep-shorter-20][^sep-socrates-2-2]
 
@@ -273,7 +275,7 @@ If Socrates lacks definitions of the virtues, it is unclear how he can be right 
 [^sep-shorter-20]: Woodruff, "Plato's Shorter Ethical Works", SEP, section 20.
 [^sep-ancient-ethics-2]: Parry and Thorsrud, "Ancient Ethical Theory", SEP, section 2.
 [^sep-episteme-1]: Parry, "Episteme and Techne", SEP, section 1.
-[^apology]: Plato, *Apology*, trans. Jowett: 18a–b and 19c (the old accusers), 20e–23b (the oracle and the examinations), 24b (the charges), 29d–30e (the care of the soul and the gadfly), 31c–d (the sign), 32b–e (Arginusae and Leon), 34a, 36a–b (the vote), 38a–b, 41c; also the passages on his age and his campaigns.
+[^apology]: Plato, *Apology*, trans. Jowett: 18a–b and 19c (the old accusers), 20e–23b (the oracle and the examinations), 24b (the charges), 29d–30e (the care of the soul and the gadfly), 31c–d (the sign), 32b–e (Arginusae and Leon), 34a, 36a–b (the vote), 38a–b, 41c; also the passage on his campaigns.
 [^crito]: Plato, *Crito*, 49a–d (never return wrong for wrong) and 50a–54d (the speech of the laws), trans. Jowett.
 [^euthyphro]: Plato, *Euthyphro*, 9e–11b and the close of the dialogue, trans. Jowett.
 [^laches]: Plato, *Laches*, 190e and what follows (the first answer) and 199e to the close, trans. Jowett.
