@@ -8,12 +8,12 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { resolve } from "node:path";
-import { ensureDatabase } from "./lib/database.ts";
+import { databaseOrExit } from "./lib/database.ts";
 
 const root = resolve(import.meta.dirname, "..");
 const port = process.env.PORT ?? "4300";
 const host = process.env.HOST ?? "127.0.0.1";
-const data = process.env.PHILO_DATA ?? ensureDatabase(root);
+const data = process.env.PHILO_DATA ?? databaseOrExit(root);
 
 const build = spawnSync("pnpm --filter @philo-graph/web build", { cwd: root, shell: true, stdio: "inherit" });
 if (build.status !== 0) process.exit(build.status ?? 1);

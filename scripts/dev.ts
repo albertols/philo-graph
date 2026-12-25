@@ -5,10 +5,10 @@
 
 import { spawn } from "node:child_process";
 import { resolve } from "node:path";
-import { ensureDatabase } from "./lib/database.ts";
+import { databaseOrExit } from "./lib/database.ts";
 
 const root = resolve(import.meta.dirname, "..");
-const data = process.env.PHILO_DATA ?? ensureDatabase(root);
+const data = process.env.PHILO_DATA ?? databaseOrExit(root);
 
 const server = spawn("pnpm --filter @philo-graph/web dev", {
   cwd: root,

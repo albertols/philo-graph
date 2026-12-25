@@ -21,6 +21,8 @@ macOS, Windows and Linux. M1 puts the first 30 thinkers through it.
 - **AC-003-05** The built web server answers `/api/health` on its own port: the API runs inside it.
 - **AC-003-06** `/` redirects to `/en`. `/en`, `/es` and `/fr` answer HTML with the matching `lang` attribute. Another first segment answers 404.
 - **AC-003-07** The home page shows the version and the state of the store that the API reports.
+- **AC-003-08** `pnpm start` builds the database of the content as it is now, in a directory named by its version. When the content has errors, it serves the newest database that exists and says so. With no database at all it stops.
+- **AC-003-09** The gates build the web application into a directory of their own, so a platform that is running keeps its files.
 
 ## Out of scope
 

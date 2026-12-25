@@ -16,7 +16,15 @@ interface Gate {
   readonly commands: readonly string[];
   /** A program that must be installed. Without it the gate cannot run, and the verdict says so. */
   readonly needs?: string;
+  /** Variables of the environment for the commands. */
+  readonly env?: Readonly<Record<string, string>>;
 }
+
+/**
+ * The gates build the web application into a directory of their own. `pnpm start` serves from
+ * `.output`, and a build that rewrites those files stops a platform that is running.
+ */
+const TEST_BUILD = { PHILO_OUTPUT: ".output-test" };
 
 /** Google Chrome is an application, not a program on PATH. */
 const CHROME = "Google Chrome";
@@ -68,6 +76,7 @@ const GATES: readonly Gate[] = [
       "pnpm --filter @philo-graph/web build",
       "pnpm exec vitest run --config e2e/vitest.config.ts stack",
     ],
+    env: TEST_BUILD,
   },
   {
     name: "screens",
@@ -77,6 +86,7 @@ const GATES: readonly Gate[] = [
       "pnpm exec vitest run --config e2e/vitest.config.ts screens",
     ],
     needs: CHROME,
+    env: TEST_BUILD,
   },
 ];
 
@@ -113,7 +123,11 @@ function main(argv: readonly string[]): number {
     let output = "";
     let passed = true;
     for (const command of gate.commands) {
-      const run = spawnSync(command, { encoding: "utf8", shell: true });
+      const run = spawnSync(command, {
+        encoding: "utf8",
+        shell: true,
+        env: { ...process.env, ...gate.env },
+      });
       output += `${run.stdout ?? ""}${run.stderr ?? ""}${run.error?.message ?? ""}`;
       if (run.status !== 0) {
         passed = false;

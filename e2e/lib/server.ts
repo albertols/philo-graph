@@ -1,4 +1,4 @@
-// Starts the built web server (apps/web/.output) on a free port, on a database of its own.
+// Starts the built web server on a free port, on a database of its own.
 // The tests of e2e/ talk to it over HTTP or through a browser.
 
 import { type ChildProcess, spawn } from "node:child_process";
@@ -14,7 +14,9 @@ import {
 import { buildStore } from "../../packages/store/src/index.ts";
 
 const ROOT = resolve(import.meta.dirname, "../..");
-const SERVER = join(ROOT, "apps/web/.output/server/index.mjs");
+/** The gates build into `PHILO_OUTPUT`. Outside them the tests use the build of `pnpm build`. */
+export const BUILD = join(ROOT, "apps/web", process.env.PHILO_OUTPUT ?? ".output");
+const SERVER = join(BUILD, "server/index.mjs");
 const FIXTURE = join(ROOT, "packages/pipeline/test/fixtures/sample");
 
 export interface Running {

@@ -1,12 +1,12 @@
 // Spec 003: one process, one port, Node only. These tests start the built web server
-// (apps/web/.output) on a free port with an empty data directory and talk to it over HTTP.
+// on a free port with an empty data directory and talk to it over HTTP.
 // The screens on a database with content are in screens.test.ts.
 
-import { mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { type Running, startServer } from "./lib/server.ts";
+import { BUILD, type Running, startServer } from "./lib/server.ts";
 
 describe("the stack", () => {
   let server: Running | undefined;
@@ -22,6 +22,12 @@ describe("the stack", () => {
   afterAll(async () => {
     await server?.stop();
     if (data) rmSync(data, { recursive: true, force: true, maxRetries: 5 });
+  });
+
+  it("AC-003-09 runs the gates on a build of their own, beside the one of the platform", () => {
+    expect(existsSync(join(BUILD, "server/index.mjs"))).toBe(true);
+    // `pnpm gates` names the directory. A test that is run by hand uses the build of `pnpm build`.
+    if (process.env.PHILO_OUTPUT !== undefined) expect(basename(BUILD)).not.toBe(".output");
   });
 
   it("AC-003-05 answers /api/health on the port of the web server", async () => {

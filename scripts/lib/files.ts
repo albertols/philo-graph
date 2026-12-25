@@ -4,7 +4,16 @@ import { existsSync, readdirSync } from "node:fs";
 import { delimiter, join } from "node:path";
 import { parseFrontmatter } from "../../packages/pipeline/src/bundle.ts";
 
-const SKIPPED = new Set(["node_modules", "dist", ".git", ".output", "spikes", "third_party", "fixtures"]);
+const SKIPPED = new Set([
+  "node_modules",
+  "dist",
+  ".git",
+  ".output",
+  ".output-test",
+  "spikes",
+  "third_party",
+  "fixtures",
+]);
 
 /** Every file under the given roots whose path matches, without dependencies and build output. */
 export function sourceFiles(roots: readonly string[], pattern: RegExp): string[] {
