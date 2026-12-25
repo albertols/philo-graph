@@ -231,7 +231,9 @@ sources:
     title: "Prolegomena to Any Future Metaphysics, Introduction (edited in English by Paul Carus)"
     x-philo-author: Immanuel Kant
     x-philo-kind: primary
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T01:01:50Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T06:48:09Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T06:48:34Z" }
 x-philo-wikidata: Q37160
 x-philo-born: 1711
 x-philo-died: 1776
@@ -257,11 +259,11 @@ x-philo-edges:
   - type: develops
     target: /concepts/humes-fork.md
     sources: [sep-hume-2-2, ehu-4]
-    note: Section 4 of the first Enquiry divides the objects of reason into relations of ideas and matters of fact.
+    note: Section 4 of the first Enquiry divides the objects of reason into two kinds, relations of ideas and matters of fact.
   - type: develops
     target: /concepts/bundle-theory.md
-    sources: [treatise-1-1-6, treatise-1-4-6, sep-hume-2-1, sep-substance-2-6]
-    note: Hume finds no idea of substance beyond a collection of qualities and calls a person a bundle of perceptions; later empiricists made of this the theory that a substance is a bundle of properties.
+    sources: [treatise-1-1-6, treatise-1-4-6, sep-hume-2-1]
+    note: Hume finds no idea of substance beyond a collection of qualities and calls a person a bundle of perceptions.
   - type: develops
     target: /concepts/personal-identity.md
     sources: [treatise-1-4-6, sep-hume-2-1]
@@ -273,7 +275,7 @@ x-philo-edges:
   - type: develops
     target: /concepts/free-will.md
     sources: [ehu-8, sep-hume-2-2]
-    note: Hume defines liberty as a power of acting according to the determinations of the will, compatible with necessity.
+    note: Hume defines liberty as "a power of acting or not acting, according to the determinations of the will", compatible with necessity.
   - type: develops
     target: /concepts/virtue-ethics.md
     sources: [sep-hume-4-4]
@@ -332,7 +334,7 @@ David Hume (1711–1776), born in Edinburgh, belonged to the Scottish [Enlighten
 
 Hume is an [empiricist](../schools/empiricism.md) after the manner of [Locke](locke.md).[^sep-hume-2-1] The mind holds impressions (sensations and feelings) and ideas, their fainter images in thought.[^treatise-1-1-1] All ideas are copied from impressions, so a term for which no impression can be found is suspect.[^ehu-2]
 
-What is now called [Hume's fork](../concepts/humes-fork.md) divides the objects of reason in two.[^sep-hume-2-2] Relations of ideas, as in arithmetic, are discovered by thought alone; matters of fact are not, because their contrary is always possible.[^ehu-4] In later vocabulary the first are known [a priori](../terms/a-priori-and-a-posteriori.md) and the second a posteriori.[^sep-hume-2-2]
+What is now called [Hume's fork](../concepts/humes-fork.md) divides the objects of reason in two.[^sep-hume-2-2][^ehu-4] Relations of ideas, as in arithmetic, are discovered by thought alone; matters of fact are not, because their contrary is always possible.[^ehu-4] The first are known [a priori](../terms/a-priori-and-a-posteriori.md) and the second a posteriori.[^sep-hume-2-2]
 
 Reasoning about matters of fact depends on cause and effect, which only experience reveals.[^ehu-4] Yet experience shows events "conjoined, but never connected": the necessity we ascribe to causes is copied from our own habit of expecting one event after another.[^ehu-7] Nor can argument show that the future will resemble the past, since every argument from experience assumes it.[^ehu-4] This is the source of the [problem of induction](../concepts/problem-of-induction.md).[^sep-induction] Hume's own answer is that custom, not reasoning, produces our expectations.[^ehu-5]
 
@@ -358,15 +360,15 @@ Hume is an [empiricist](../schools/empiricism.md) after the manner of [Locke](lo
 
 ## Relations of ideas and matters of fact
 
-Section 4 of the first Enquiry divides "the objects of human reason or enquiry" into relations of ideas and matters of fact.[^ehu-4] The first, as in geometry and arithmetic, are "discoverable by the mere operation of thought".[^ehu-4] The second cannot be demonstrated, because their contrary never implies a contradiction: that the sun will not rise tomorrow is as intelligible as that it will.[^ehu-4] This division, now called [Hume's fork](../concepts/humes-fork.md), suggests one line between knowledge that is [a priori](../terms/a-priori-and-a-posteriori.md), [analytic](../concepts/analytic-synthetic-distinction.md) and necessary and knowledge that is a posteriori, synthetic and contingent; [Kant](kant.md) disputed that line with his synthetic a priori.[^sep-hume-2-2]
+Section 4 of the first Enquiry divides "the objects of human reason or enquiry" into two kinds, relations of ideas and matters of fact.[^ehu-4] The first, as in geometry and arithmetic, are "discoverable by the mere operation of thought".[^ehu-4] The second cannot be demonstrated, because their contrary never implies a contradiction: that the sun will not rise tomorrow is as intelligible as that it will.[^ehu-4] This division, now called [Hume's fork](../concepts/humes-fork.md), suggests one line between knowledge that is [a priori](../terms/a-priori-and-a-posteriori.md), [analytic](../concepts/analytic-synthetic-distinction.md) and necessary and knowledge that is a posteriori, synthetic and contingent; [Kant](kant.md) disputed that line with his synthetic a priori.[^sep-hume-2-2]
 
 ## Causation
 
-For Hume all reasoning about matters of fact rests on cause and effect, a relation known from experience and never a priori.[^ehu-4] He therefore seeks the impression behind the idea of necessary connexion.[^sep-hume-2-2] A single case shows only one event following another: events seem "conjoined, but never connected".[^ehu-7] What repetition adds lies in the observer: habit carries the mind from one event to its usual attendant, and this felt "customary transition of the imagination" is the impression from which the idea of necessary connexion is formed.[^ehu-7] Hence two definitions of a cause: "an object, followed by another, and where all the objects similar to the first are followed by objects similar to the second", and "an object followed by another, and whose appearance always conveys the thought to that other".[^ehu-7] The Treatise explains why we still place necessity in things: "the mind has a great propensity to spread itself on external objects".[^treatise-1-3-14] It adds that all causes are of one kind, with no ground for separating efficient, formal, material and final causes (the [four causes](../concepts/four-causes.md)).[^treatise-1-3-14]
+For Hume all reasoning about matters of fact rests on cause and effect, a relation known from experience and never a priori.[^ehu-4] He therefore seeks the impression behind the idea of necessary connexion.[^sep-hume-2-2] A single case shows only one event following another: events seem "conjoined, but never connected".[^ehu-7] What repetition adds lies in the observer: habit carries the mind from one event to its usual attendant, and this felt "customary transition of the imagination" is the impression that the idea of necessary connexion copies.[^ehu-7] Hence two definitions of a cause: "an object, followed by another, and where all the objects similar to the first are followed by objects similar to the second", and "an object followed by another, and whose appearance always conveys the thought to that other".[^ehu-7] The Treatise explains why we still place necessity in things: "the mind has a great propensity to spread itself on external objects".[^treatise-1-3-14] It adds that all causes are of one kind, with no ground for separating efficient, formal, material and final causes (the [four causes](../concepts/four-causes.md)).[^treatise-1-3-14]
 
 ## Induction
 
-The second part of Section 4 holds that conclusions from experience "are not founded on reasoning, or any process of the understanding".[^ehu-4] The step from past conjunctions to the expectation that similar objects will have similar effects needs an argument.[^ehu-4] That argument cannot be demonstrative, since a change in the course of nature implies no contradiction.[^ehu-4] It cannot be probable either: arguments from experience suppose that the future will be conformable to the past, so to prove that supposition by them is "going in a circle".[^ehu-4] Section 5 names what does the work: "Custom or Habit".[^ehu-5] This argument, with its earlier version in the Treatise, is the original source of the [problem of induction](../concepts/problem-of-induction.md).[^sep-induction]
+The second part of Section 4 holds that conclusions from experience "are not founded on reasoning, or any process of the understanding".[^ehu-4] The step from past conjunctions to the expectation that similar objects will have similar effects needs an argument.[^ehu-4] That argument cannot be demonstrative, since a change in the course of nature implies no contradiction.[^ehu-4] It cannot be probable either: arguments from experience suppose "that the future will be conformable to the past", so to prove that supposition by them is "going in a circle".[^ehu-4] Section 5 names what does the work: "Custom or Habit".[^ehu-5] This argument, with its earlier version in the Treatise, is the original source of the [problem of induction](../concepts/problem-of-induction.md).[^sep-induction]
 
 ## The self, bodies and scepticism
 
@@ -380,7 +382,7 @@ In the Conclusion of Book 1 Hume is "ready to reject all belief and reasoning", 
 
 Book 2 of the Treatise undertakes to prove "that reason alone can never be a motive to any action of the will" and that it cannot oppose passion.[^treatise-2-3-3] Hence the dictum: "Reason is, and ought only to be the slave of the passions".[^treatise-2-3-3] A passion is an "original existence" that represents nothing, so only a judgment that accompanies it can be unreasonable.[^treatise-2-3-3]
 
-Book 3 applies this to morals: morals influence actions and affections, reason alone does not, so the rules of morality are not conclusions of reason.[^sep-hume-4-1] Nor is vice a matter of fact in the act: examine a wilful murder and the vice escapes you until you find in yourself "a sentiment of disapprobation".[^treatise-3-1-1] The section closes by noting that moral systems pass from "is" to "ought", and asks how the new relation "can be a deduction from others, which are entirely different from it".[^treatise-3-1-1] From this passage comes the [is–ought problem](../concepts/is-ought-problem.md): statements of obligation cannot simply be deduced from statements of fact.[^iep-hume-7]
+Book 3 applies this to morals: morals influence actions and affections, reason alone does not, so the rules of morality are not conclusions of reason.[^sep-hume-4-1] Nor is vice a matter of fact in the act: examine a wilful murder and the vice escapes you until you find in yourself "a sentiment of disapprobation".[^treatise-3-1-1] The section closes by noting that moral systems pass from "is" to "ought", and asks how the new relation "can be a deduction from others, which are entirely different from it".[^treatise-3-1-1] From this passage comes the [is–ought problem](../concepts/is-ought-problem.md): claims about what ought to be cannot be derived from claims about what is.[^iep-hume-7]
 
 Hume traces moral sentiment to sympathy, by which a lively idea of another's passion "is presently converted into the passion itself".[^treatise-3-3-1][^sep-hume-4-1] To correct for each person's peculiar position, "we fix on some steady and general points of view".[^treatise-3-3-1] Some virtues are natural, but the sense of justice "arises artificially, though necessarily from education, and human conventions".[^sep-hume-4-2][^treatise-3-2-1] The convention is no promise: two men rowing a boat pull together without having promised anything.[^treatise-3-2-2] In political theory Hume denies that allegiance rests on a [social contract](../concepts/social-contract.md) and argues against Locke's [natural right](../concepts/natural-rights.md) to property.[^iep-hume-8] The second Enquiry calls public utility the "SOLE origin of justice", and defines personal merit as mental qualities useful or agreeable to the person or to others.[^epm-3][^epm-9]
 
@@ -392,7 +394,7 @@ Hume takes it as plain fact that actions follow motives, inclinations and circum
 
 Section 10 of the first Enquiry holds that a wise man "proportions his belief to the evidence".[^ehu-10] A miracle is "a violation of the laws of nature", and uniform experience has established those laws, so testimony can establish a miracle only if its falsehood would be "more miraculous" than the event.[^ehu-10] Hume concludes that a miracle can never be proved "so as to be the foundation of a system of religion".[^ehu-10] The Natural History of Religion traces belief to hope and fear, with polytheism preceding monotheism.[^sep-hume-5-2]
 
-In the [Dialogues concerning Natural Religion](../works/dialogues-concerning-natural-religion.md) Cleanthes argues that the world is "one great machine" whose order shows an author somewhat similar to the human mind.[^dialogues-2] Philo replies that the inference would need "experience of the origin of worlds".[^dialogues-2] Nor can the analogy show one perfect deity: many worlds may have been "botched and bungled" before this one, and several deities may have made it.[^dialogues-5] Philo finally concedes that the cause or causes of order "probably bear some remote analogy to human intelligence".[^dialogues-12][^sep-hume-5-3]
+In the [Dialogues concerning Natural Religion](../works/dialogues-concerning-natural-religion.md) Cleanthes argues that the world is "one great machine" whose order shows an author somewhat similar to the human mind.[^dialogues-2] Philo replies that the inference would need "experience of the origin of worlds".[^dialogues-2] Nor can the analogy show one perfect deity: many worlds may have been "botched and bungled" before this one, and several deities may have made it.[^dialogues-5] Philo finally concedes that "the cause or causes of order in the universe probably bear some remote analogy to human intelligence".[^dialogues-12][^sep-hume-5-3]
 
 ## Debates
 
@@ -404,7 +406,7 @@ In the [Dialogues concerning Natural Religion](../works/dialogues-concerning-nat
 
 **Treatise and Enquiries.** Selby-Bigge took the later works for a simplified Treatise; Millican takes them for a real advance on it.[^sep-hume-1]
 
-**Liberty.** Fieser holds that the Treatise rejects liberty and the Enquiry turns compatibilist; Qu and Radcliffe find essentially the same compatibilist view in both, differently framed.[^iep-hume-3f][^sep-hume-2-2]
+**Liberty.** Fieser holds that the Treatise rejects liberty and the Enquiry is more compatibilist; Qu and Radcliffe find essentially the same compatibilist view in both, differently framed.[^iep-hume-3f][^sep-hume-2-2]
 
 **Ethics.** Kames, Adam Smith and later Rawls read Hume as a [utilitarian](../schools/utilitarianism.md); the dominant reading today is that he judges character, not consequences, as in [virtue ethics](../concepts/virtue-ethics.md).[^sep-hume-4-4]
 
@@ -449,7 +451,7 @@ In the Appendix Hume names two principles that he cannot render consistent, yet 
 [^ehu-3]: Hume, *An Enquiry Concerning Human Understanding*, Section 3.
 [^ehu-4]: Hume, *An Enquiry Concerning Human Understanding*, Section 4.
 [^ehu-5]: Hume, *An Enquiry Concerning Human Understanding*, Section 5, Part 1.
-[^ehu-7]: Hume, *An Enquiry Concerning Human Understanding*, Section 7, Part 2.
+[^ehu-7]: Hume, *An Enquiry Concerning Human Understanding*, Section 7.
 [^ehu-8]: Hume, *An Enquiry Concerning Human Understanding*, Section 8, Part 1.
 [^ehu-10]: Hume, *An Enquiry Concerning Human Understanding*, Section 10.
 [^ehu-12]: Hume, *An Enquiry Concerning Human Understanding*, Section 12.
