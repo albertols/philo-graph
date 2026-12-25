@@ -65,7 +65,9 @@ sources:
   - { id: principles-letter, resource: "https://www.gutenberg.org/cache/epub/4391/pg4391-images.html#id00009", title: "Selections from the Principles of Philosophy, Letter of the Author to the French translator, translated by John Veitch (Project Gutenberg)", x-philo-author: "René Descartes", x-philo-kind: primary }
   - { id: principles-1, resource: "https://www.gutenberg.org/cache/epub/4391/pg4391-images.html#id00033", title: "Selections from the Principles of Philosophy, Part I, translated by John Veitch (Project Gutenberg)", x-philo-author: "René Descartes", x-philo-kind: primary }
   - { id: principles-2, resource: "https://www.gutenberg.org/cache/epub/4391/pg4391-images.html#id00186", title: "Selections from the Principles of Philosophy, Part II, translated by John Veitch (Project Gutenberg)", x-philo-author: "René Descartes", x-philo-kind: primary }
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T01:53:48Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T06:53:24Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T06:53:26Z" }
 x-philo-wikidata: Q9191
 x-philo-born: 1596
 x-philo-died: 1650
@@ -78,8 +80,8 @@ x-philo-edges:
   - { type: influenced_by, target: /thinkers/plato.md, sources: [wikidata] }
   - type: influenced_by
     target: /thinkers/aristotle.md
-    sources: [wikidata, sep-descartes-1-1, sep-descartes-1-2]
-    note: The Jesuit philosophy course at La Flèche followed Aristotle; the source adds that his early reading would have given him the Aristotelian notion that substances have essences.
+    sources: [wikidata, sep-descartes-1-2]
+    note: The source says that his reading from 1620 on, which included Jesuit commentators on Aristotle, would have given him basic concepts, among them the Aristotelian notion that substances have essences.
   - { type: member_of, target: /schools/rationalism.md, sources: [wikidata, sep-rationalism, sep-rationalism-1-2] }
   - { type: authored, target: /works/discourse-on-the-method.md, sources: [wikidata, sep-descartes] }
   - { type: authored, target: /works/meditations-on-first-philosophy.md, sources: [wikidata-meditations-on-first-philosophy, sep-descartes] }
@@ -119,7 +121,7 @@ x-philo-edges:
   - type: criticised
     target: /concepts/four-causes.md
     sources: [iep-descartes-2a, iep-descartes-8c]
-    note: He rejected final causes as explanations in physics; the criticism does not extend to efficient causes.
+    note: He rejected final causes as explanations in physics and looked for mechanistic causes instead.
   - type: criticised
     target: /concepts/syllogism.md
     sources: [iep-descartes-3]
@@ -142,13 +144,13 @@ x-philo-resources:
 
 # Intro
 
-René Descartes (1596–1650) was a French philosopher, mathematician and scientist, often called the father of modern philosophy.[^sep-descartes][^iep-descartes] He asked what he could know for certain: his senses sometimes mislead him, he might be dreaming, a powerful demon might be deceiving him about everything.[^meditations-1] One truth survives: if he doubts, he thinks, and if he thinks, he exists.[^meditations-2] He put it in the words "I think, therefore I am", known as the [cogito](../concepts/cogito.md).[^discourse-4][^sep-epistemology-4-1] He went on to argue that the mind is a thinking thing distinct from the body, a view called [mind–body dualism](../concepts/mind-body-dualism.md).[^meditations-6] He also described nature as matter in motion under a few laws, and showed how to describe curves by equations.[^sep-descartes][^sep-descartes-1-2]
+René Descartes (1596–1650) was a French philosopher, mathematician and scientist, often called the father of modern philosophy.[^sep-descartes][^sep-descartes-1-1][^iep-descartes] He asked what he could know for certain: his senses sometimes mislead him, he might be dreaming, a powerful demon might be deceiving him about everything.[^meditations-1] One truth survives: if he doubts, he thinks, and if he thinks, he exists.[^meditations-2] He put it in the words "I think, therefore I am", known as the [cogito](../concepts/cogito.md).[^discourse-4][^sep-epistemology-4-1] He went on to argue that the mind is a thinking thing distinct from the body, a view called [mind–body dualism](../concepts/mind-body-dualism.md).[^meditations-6][^sep-descartes-3-4] He also described nature as matter that follows a few universal laws, and showed how to describe curves by equations.[^sep-descartes][^sep-descartes-1-2]
 
 # Medium
 
 ## Life and works
 
-Descartes was born in 1596 at La Haye in France and went to the Jesuit college of La Flèche, where the philosophy course followed [Aristotle](aristotle.md).[^sep-descartes-1-1] He took a law degree, served as a gentleman soldier, and late in 1628 moved to the Netherlands, where he lived until 1649.[^sep-descartes-1-1][^iep-descartes-1] His main philosophical books are the [*Discourse on the Method*](../works/discourse-on-the-method.md) (1637), the [*Meditations on First Philosophy*](../works/meditations-on-first-philosophy.md) (1641) and the [*Principles of Philosophy*](../works/principles-of-philosophy.md) (1644).[^sep-descartes] He died in 1650 in Sweden, where he had joined the court of Queen Christina.[^iep-descartes-1]
+Descartes was born in 1596 at La Haye in France and went to the Jesuit college of La Flèche, where the philosophy course followed [Aristotle](aristotle.md).[^sep-descartes-1-1] He took a law degree, served as a gentleman soldier, and late in 1628 moved to the Netherlands, where he lived until 1649.[^sep-descartes-1-1][^iep-descartes-1] His major works include the [*Discourse on the Method*](../works/discourse-on-the-method.md) (1637), the [*Meditations on First Philosophy*](../works/meditations-on-first-philosophy.md) (1641) and the [*Principles of Philosophy*](../works/principles-of-philosophy.md) (1644).[^sep-descartes] He died in 1650 in Sweden, where he had joined the court of Queen Christina.[^iep-descartes-1]
 
 ## Doubt and the cogito
 
@@ -176,7 +178,7 @@ Antoine Arnauld objected that the reasoning runs in a circle: the rule of truth 
 
 ## Life and writings
 
-Descartes was born on 31 March 1596 at La Haye in Touraine and studied from 1606 or 1607 at the Jesuit college of La Flèche, where the philosophy curriculum followed [Aristotle](aristotle.md).[^sep-descartes-1-1] After a law degree at Poitiers (1616) he became a gentleman soldier.[^sep-descartes-1-1] By the end of 1628 he had abandoned his *Rules for the Direction of the Mind* and moved to the Netherlands.[^sep-descartes-1-2] He suppressed his treatise *The World* on learning that Galileo had been condemned, and in 1637 published anonymously, in French, the [*Discourse on the Method*](../works/discourse-on-the-method.md) with essays on optics, meteorology and geometry.[^sep-descartes-1-3][^sep-descartes] The [*Meditations on First Philosophy*](../works/meditations-on-first-philosophy.md) appeared in Latin in 1641, with objections from Hobbes, Gassendi, Arnauld and others and Descartes' replies.[^sep-descartes-1-4][^sep-descartes] The [*Principles of Philosophy*](../works/principles-of-philosophy.md) followed in 1644 and *The Passions of the Soul* in 1649.[^sep-descartes] He died in Sweden on 11 February 1650.[^sep-descartes-1-5] In 1663 his works were placed on the Index of Prohibited Books.[^sep-descartes-1-4]
+Descartes was born on 31 March 1596 at La Haye in Touraine and studied from 1606 or 1607 at the Jesuit college of La Flèche, where the philosophy curriculum followed [Aristotle](aristotle.md).[^sep-descartes-1-1] After a law degree at Poitiers (1616) he became a gentleman soldier.[^sep-descartes-1-1] By the end of 1628 he had abandoned his *Rules for the Direction of the Mind* and moved to the Netherlands.[^sep-descartes-1-2] He suppressed his treatise *The World* on learning that Galileo had been condemned, and in 1637 published anonymously, in French, the [*Discourse on the Method*](../works/discourse-on-the-method.md) with essays on optics, meteorology and geometry.[^sep-descartes-1-3][^sep-descartes] The [*Meditations on First Philosophy*](../works/meditations-on-first-philosophy.md) appeared in Latin in 1641, with objections from Hobbes, Gassendi, Arnauld and others and Descartes' replies.[^sep-descartes-1-4][^sep-descartes] The [*Principles of Philosophy*](../works/principles-of-philosophy.md) followed in 1644 and *The Passions of the Soul* in 1649.[^sep-descartes] He died in Sweden on 11 February 1650.[^sep-descartes-1-5] In 1663 his works were put on the Index of Prohibited Books.[^sep-descartes-1-4]
 
 ## Method
 
@@ -192,9 +194,9 @@ The Second Meditation finds what the demon cannot undo: if he is deceived, he ex
 
 ## God and the rule of truth
 
-The Third Meditation draws a rule from the cogito: whatever is perceived very clearly and distinctly is true (AT 7:35).[^meditations-3][^sep-descartes-3-2] It at once recalls that God could have given him a nature that errs in what seems most evident, so that until he knows whether God exists and can deceive, "I do not see that I can ever be certain of anything".[^meditations-3] Ideas appear to be innate, adventitious (coming from outside) or made by himself; and beyond its reality as a mode of thought, each idea has an "objective reality", that of the thing it represents.[^meditations-3][^iep-descartes-5a] The proof turns on a principle said to be manifest by the natural light: "there must at least be as much reality in the efficient and total cause as in its effect" (AT 7:40).[^meditations-3][^sep-descartes-3-2] A finite being cannot be the source of the idea of an infinite substance, so God exists, and the idea of God is innate, like "the mark of the workman impressed on his work".[^meditations-3] God cannot be a deceiver, since all deception springs from some defect.[^meditations-3]
+The Third Meditation draws a rule from the cogito (AT 7:35): whatever is perceived very clearly and distinctly is true.[^meditations-3][^sep-descartes-3-2] It at once recalls that God could have given him a nature that errs in what seems most evident, so that until he knows whether God exists and can deceive, "I do not see that I can ever be certain of anything".[^meditations-3] Ideas appear to be innate, adventitious (coming from outside) or made by himself; and beyond its reality as a mode of thought, each idea has an "objective reality", that of the thing it represents.[^meditations-3][^iep-descartes-5a] The proof turns on a principle said to be manifest by the natural light: "there must at least be as much reality in the efficient and total cause as in its effect" (AT 7:40).[^meditations-3][^sep-descartes-3-2] A finite being cannot be the source of the idea of an infinite substance, so God exists, and the idea of God is innate, like "the mark of the workman impressed on his work".[^meditations-3] God cannot be a deceiver, since all deception springs from some defect.[^meditations-3]
 
-The Fifth Meditation adds the argument now called ontological: existence can no more be separated from the essence of a supremely perfect being than the idea of a mountain from that of a valley.[^meditations-5][^sep-ontological] It concludes that "the certitude and truth of all science depends on the knowledge alone of the true God".[^meditations-5]
+The Fifth Meditation adds the argument now called ontological: the existence of a supremely perfect being can no more be separated from its essence than the idea of a mountain from that of a valley.[^meditations-5][^sep-ontological] It concludes that "the certitude and truth of all science depends on the knowledge alone of the true God".[^meditations-5]
 
 ## Error
 
