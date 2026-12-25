@@ -21,8 +21,10 @@ English is canonical. A translation is prose only, at the same path in
    follow it, and add the term you settle.
 4. **Keep every footnote label and every link target as they are.** Translate only
    the link text and the footnote text.
-5. **Copy no facts.** No years, edges, image or resources: the validator rejects them.
-6. **Record the source text:**
+5. **Leave nothing out, and do not pad.** A translation may be a quarter longer than
+   the English limits: 150, 813 and 2,500 words. Tighten the wording if it goes over.
+6. **Copy no facts.** No years, edges, image or resources: the validator rejects them.
+7. **Record the source text:**
 
    ```yaml
    type: <same as the English file>
@@ -33,7 +35,7 @@ English is canonical. A translation is prose only, at the same path in
 
    Get the hash with `node packages/pipeline/src/cli.ts hash content /thinkers/kant.md`.
 
-7. **Run** `pnpm content:validate`.
+8. **Run** `pnpm content:validate`.
 
 A translation has its own trust state. A review of the English text does not
 review the Spanish one.

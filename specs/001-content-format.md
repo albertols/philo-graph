@@ -34,6 +34,7 @@ and holds prose only.
 - **AC-001-15** The English bundle passes the OKF v0.3 reference validator with `--strict`. A translation bundle passes it without errors; its footnotes cite the sources of the English file.
 - **AC-001-16** `philo hash <content> <path>` prints the hash that a translation of that English file records.
 - **AC-001-17** An Intro holds 120 words at most, a Medium 650 and a Deep 2,000. The validator reports a longer one.
+- **AC-001-22** A translation may be a quarter longer than those limits (150, 813 and 2,500 words): Spanish and French need more words than English, and a translation leaves nothing out.
 - **AC-001-18** A depth text cites at least one source. A text without a footnote is an error.
 
 - **AC-001-19** A footnote that a text uses has its note in the body. A source may be one section of a longer text, with its own address, so that a claim can be checked where it stands.

@@ -45,6 +45,18 @@ export const DEPTH_HEADINGS: Record<Depth, string> = {
 export const DEPTH_WORD_LIMITS: Record<Depth, number> = { intro: 120, medium: 650, deep: 2000 };
 
 /**
+ * How much longer than the English limit a translation may be. Spanish and French need more
+ * words than English for the same text, and a translation leaves nothing out.
+ */
+export const TRANSLATION_LENGTH_FACTOR = 1.25;
+
+/** The most words a depth may hold in a language. */
+export function depthWordLimit(depth: Depth, language: Language): number {
+  const limit = DEPTH_WORD_LIMITS[depth];
+  return language === CANONICAL_LANGUAGE ? limit : Math.ceil(limit * TRANSLATION_LENGTH_FACTOR);
+}
+
+/**
  * An edge is stored once, in the file of its subject.
  * `flow` says which way the idea travels, so a view can draw the arrow:
  * "to-subject" for "Kant was influenced by Hume" (Hume -> Kant).

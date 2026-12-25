@@ -261,6 +261,18 @@ describe("translations", () => {
     expect(codes(root)).toEqual(["translation-facts", "translation-orphan", "translation-type"]);
   });
 
+  it("AC-001-22 lets a translation be a quarter longer than the English limit", () => {
+    const english = concept(SOURCED_HUME, "# Intro\n\nHume was an empiricist.[^w]\n\n[^w]: A source.\n");
+    const root = content({ ...VALID, "en/thinkers/hume.md": english });
+    const intro = (words: number) =>
+      `${translation(root)}# Intro\n\n${"palabra ".repeat(words - 1)}fin.[^w]\n\n[^w]: Una fuente.\n`;
+    const file = join(mkdir(root, "es/thinkers"), "hume.md");
+    writeFileSync(file, intro(150));
+    expect(codes(root)).toEqual([]);
+    writeFileSync(file, intro(151));
+    expect(codes(root)).toEqual(["depth-too-long"]);
+  });
+
   it("AC-001-10 warns that a translation is stale after the English text changed", () => {
     const root = content(VALID);
     writeFileSync(join(mkdir(root, "es/thinkers"), "hume.md"), translation(root));

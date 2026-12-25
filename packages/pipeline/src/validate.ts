@@ -5,8 +5,8 @@ import {
   type CanonicalFrontmatter,
   canonicalFrontmatter,
   DEPTH_HEADINGS,
-  DEPTH_WORD_LIMITS,
   DEPTHS,
+  depthWordLimit,
   ENTITY_DIRECTORIES,
   type EntityType,
   FACT_KEYS,
@@ -66,7 +66,7 @@ function extensionKeyFindings(file: ContentFile): Finding[] {
     }));
 }
 
-function sectionFindings(file: ContentFile): Finding[] {
+function sectionFindings(file: ContentFile, language: Language): Finding[] {
   const findings: Finding[] = [];
   const allowed = DEPTHS.map((depth) => DEPTH_HEADINGS[depth]);
   let last = -1;
@@ -95,12 +95,13 @@ function sectionFindings(file: ContentFile): Finding[] {
     if (text === undefined || text === "") continue;
     const prose = withoutFootnoteDefinitions(text);
     const words = prose.split(/\s+/).filter(Boolean).length;
-    if (words > DEPTH_WORD_LIMITS[depth]) {
+    const limit = depthWordLimit(depth, language);
+    if (words > limit) {
       findings.push({
         level: "error",
         code: "depth-too-long",
         file: file.file,
-        message: `"# ${DEPTH_HEADINGS[depth]}" has ${words} words; the most is ${DEPTH_WORD_LIMITS[depth]}`,
+        message: `"# ${DEPTH_HEADINGS[depth]}" has ${words} words; the most is ${limit}`,
       });
     }
     if (footnoteLabels(prose).size === 0) {
@@ -215,7 +216,7 @@ function canonicalFindings(bundle: Bundle, parsed: ReadonlyMap<string, Parsed>):
         (data.sources ?? []).map((source) => source.id),
         edges.flatMap((edge) => edge.sources),
       ),
-      ...sectionFindings(file),
+      ...sectionFindings(file, CANONICAL_LANGUAGE),
       ...referenceFindings(file, new Set(parsed.keys())),
       ...extensionKeyFindings(file),
     );
@@ -264,7 +265,7 @@ function translationFindings(bundle: Bundle, canonical: ReadonlyMap<string, Pars
       error("translation-facts", `facts live in the English file only; remove ${facts.join(", ")}`);
     }
     findings.push(
-      ...sectionFindings(file),
+      ...sectionFindings(file, bundle.language),
       ...referenceFindings(file, new Set(canonical.keys())),
       ...extensionKeyFindings(file),
     );
