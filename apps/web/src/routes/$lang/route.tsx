@@ -19,14 +19,14 @@ function LanguageLayout() {
   return (
     <>
       <header className="top">
-        <Link className="brand" to="/$lang" params={{ lang }}>
+        <Link className="brand" to="/$lang" params={{ lang }} aria-label="philo-graph">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
             <path d="M6 7l6 10 6-10M6 7h12" fill="none" stroke="currentColor" strokeWidth="1.6" />
             <circle cx="6" cy="7" r="2.6" fill="currentColor" />
             <circle cx="18" cy="7" r="2.6" fill="currentColor" />
             <circle cx="12" cy="17" r="2.6" fill="currentColor" />
           </svg>
-          philo-graph
+          <span className="brand-name">philo-graph</span>
         </Link>
         <nav className="top-nav">
           <Link to="/$lang/explore" params={{ lang }} activeProps={{ "aria-current": "page" }}>

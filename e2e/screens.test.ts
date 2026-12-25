@@ -257,4 +257,29 @@ describe("the explorer and the reading pane", () => {
       expect(await toggle.getAttribute("aria-expanded")).toBe("true");
     }
   });
+
+  it("AC-006-13 fits a screen 390 px wide, with the list folded until it is asked for", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const sideways = () =>
+      page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+    for (const path of ["/en", "/en/thinkers/kant?depth=medium"]) {
+      await page.goto(`${origin}${path}`);
+      expect(await sideways(), path).toBe(0);
+    }
+
+    await open("/en/explore?node=thinkers%2Fkant");
+    expect(await sideways()).toBe(0);
+    expect(await page.getByTestId("toggle-filters").getAttribute("aria-expanded")).toBe("false");
+    expect(await page.getByTestId("filters").count()).toBe(0);
+    // The graph stands above the text.
+    const graph = await page.getByTestId("graph").boundingBox();
+    const reader = await page.getByTestId("reader").boundingBox();
+    expect(graph?.height).toBeGreaterThan(300);
+    expect(reader?.y).toBeGreaterThanOrEqual((graph?.y ?? 0) + (graph?.height ?? 0));
+
+    await page.getByTestId("toggle-filters").click();
+    expect(await page.getByTestId("filters").count()).toBe(1);
+    expect(await sideways()).toBe(0);
+  });
 });

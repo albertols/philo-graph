@@ -25,6 +25,7 @@ is a link that a student can send to another.
 - **AC-006-10** `/en/thinkers/kant` is the same text as a page of its own, complete without JavaScript.
 - **AC-006-11** A button switches between the light and the dark theme, and the choice lasts across visits.
 - **AC-006-12** Each side pane collapses and opens again.
+- **AC-006-13** On a screen 390 px wide no page scrolls sideways. The explorer stacks its panes, with the list of entities folded until the reader opens it.
 
 ## Out of scope
 

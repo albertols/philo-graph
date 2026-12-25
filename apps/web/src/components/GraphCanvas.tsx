@@ -32,6 +32,8 @@ interface EdgeFlags {
 }
 interface StageFlags {
   hasFocus: boolean;
+  /** The view is so wide that the works would sit on the portrait of their author. */
+  isFar: boolean;
 }
 type Renderer = Sigma<Attributes, Attributes, Attributes, NodeFlags, EdgeFlags, StageFlags>;
 
@@ -47,6 +49,9 @@ const SHAPES: Partial<Record<EntityType, string>> = {
   Work: "square",
   Term: "triangle",
 };
+
+/** Below this many pixels for one unit of the layout, the works and their links are not drawn. */
+const FAR_BELOW = 0.3;
 
 const FLOW: ReadonlySet<EdgeType> = new Set(["influenced_by", "student_of"]);
 const CLASH: ReadonlySet<EdgeType> = new Set(["criticised", "opposes"]);
@@ -122,6 +127,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
           kind: node.type,
         });
       }
+      const works = new Set(graph.nodes.filter((node) => node.type === "Work").map((node) => node.id));
       for (const edge of graph.edges) {
         if (!data.hasNode(edge.source) || !data.hasNode(edge.target)) continue;
         const flow = FLOW.has(edge.type);
@@ -129,6 +135,8 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
           size: flow ? 1.8 : 1.1,
           color: colour(CLASH.has(edge.type) ? "--edge-clash" : flow ? "--edge-flow" : "--edge"),
           unverified: edge.unverified,
+          // A link to a work goes with the work when the view is far.
+          minor: works.has(edge.source) || works.has(edge.target),
         });
       }
 
@@ -139,7 +147,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
         const drawing = new SigmaClass(data, element, {
           customNodeState: { isActive: false, isChosen: false },
           customEdgeState: { isActive: false },
-          customGraphState: { hasFocus: false },
+          customGraphState: { hasFocus: false, isFar: false },
           primitives: {
             nodes: {
               // The image layer reads the address of the portrait from this variable.
@@ -187,6 +195,8 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
               labelColor: colour("--graph-label"),
               labelFont: "Inter Variable, system-ui, sans-serif",
               depth: (_node, own) => (own.isActive ? "topNodes" : "nodes"),
+              visibility: (node, own, stage) =>
+                stage.isFar && node.kind === "Work" && !own.isActive ? "hidden" : "visible",
               cursor: "pointer",
             },
             edges: {
@@ -196,6 +206,8 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
               opacity: (edge, own, stage) =>
                 own.isActive ? 1 : stage.hasFocus ? 0.4 : edge.unverified === true ? 0.55 : 1,
               depth: (_edge, own) => (own.isActive ? "topEdges" : "edges"),
+              visibility: (edge, own, stage) =>
+                stage.isFar && edge.minor === true && !own.isActive ? "hidden" : "visible",
             },
           },
         });
@@ -211,6 +223,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
       if (camera !== undefined) renderer.getCamera().setState(camera);
 
       keepPickingApart(renderer, element);
+      watchDistance(renderer);
       renderer.on("clickNode", ({ node }) => select.current(node));
       renderer.on("clickStage", () => select.current(undefined));
       renderer.on("enterNode", ({ node }) => {
@@ -338,6 +351,20 @@ function centre(state: Live, id: string | undefined, duration: number): void {
  * into. WebGL refuses such a draw, and no node answers a click. So a spare unit is made active
  * before each frame: the picking texture lands where no layer reads.
  */
+/** Tells the stage when the view becomes far or near, at each move of the camera and each resize. */
+function watchDistance(renderer: Renderer): void {
+  let far = false;
+  const look = () => {
+    const now = renderer.getGraphToViewportRatio() < FAR_BELOW;
+    if (now === far) return;
+    far = now;
+    renderer.setGraphState({ isFar: now });
+  };
+  renderer.getCamera().on("updated", look);
+  renderer.on("resize", look);
+  look();
+}
+
 function keepPickingApart(renderer: Renderer, element: HTMLElement): void {
   const gl = element.querySelector("canvas")?.getContext("webgl2");
   if (!gl) return;

@@ -343,4 +343,19 @@
     max-height: 40dvh;
     overflow-y: auto;
   }
+
+  /* Until the browser has taken over, the list that will start folded is not shown. */
+  .explore[data-filters="auto"] .filters .pane-body {
+    display: none;
+  }
+
+  .hint {
+    top: 52px;
+    right: 12px;
+    left: 12px;
+    border-radius: var(--radius);
+    text-align: center;
+    transform: none;
+    white-space: normal;
+  }
 }

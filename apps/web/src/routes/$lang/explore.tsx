@@ -18,6 +18,7 @@ import { Reading, type ReadingLinks } from "../../components/Reading.tsx";
 import { STRINGS, type Strings } from "../../i18n.ts";
 import { getEntity, getGraph } from "../../lib/data.ts";
 import { entityParams, isDepth } from "../../lib/entities.ts";
+import { useNarrow } from "../../lib/screen.ts";
 import { useTheme } from "../../lib/theme.ts";
 
 interface ExploreSearch {
@@ -77,7 +78,10 @@ function Explore() {
   const navigate = Route.useNavigate();
   const theme = useTheme();
   const t = STRINGS[lang];
-  const [filtersOpen, setFiltersOpen] = useState(true);
+  // The list starts open beside the graph, and folded where it would stand above it.
+  const narrow = useNarrow();
+  const [filtersChoice, setFiltersChoice] = useState<boolean>();
+  const filtersOpen = filtersChoice ?? !narrow;
   // The text opens when an entity is chosen, and the graph gets its room when none is. The reader
   // may fold or open the pane; that choice holds until another entity is chosen.
   const [readingChoice, setReadingChoice] = useState<{ node: string | undefined; open: boolean }>();
@@ -152,7 +156,7 @@ function Explore() {
   return (
     <main
       className="explore"
-      data-filters={filtersOpen ? "open" : "closed"}
+      data-filters={filtersChoice === undefined ? "auto" : filtersOpen ? "open" : "closed"}
       data-reading={readingOpen ? "open" : "closed"}
     >
       <h1 className="visually-hidden">{t.explore}</h1>
@@ -163,7 +167,7 @@ function Explore() {
           side="left"
           label={filtersOpen ? t.collapseFilters : t.openFilters}
           testid="toggle-filters"
-          onClick={() => setFiltersOpen(!filtersOpen)}
+          onClick={() => setFiltersChoice(!filtersOpen)}
         />
         {filtersOpen && (
           <div className="pane-body" data-testid="filters">
