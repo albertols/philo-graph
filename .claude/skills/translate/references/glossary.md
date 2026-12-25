@@ -1,0 +1,67 @@
+# Glossary: one rendering per term
+
+The renderings that this bundle uses. Add a row when you settle a new term, in the
+same change as the translation that needs it.
+
+**For a link to an entry,** use the name of the target in
+`content/wikimedia/<lang>.json`, in lower case inside a sentence. Where that name and
+this table differ, the table wins.
+
+| English | Spanish | French |
+| :-- | :-- | :-- |
+| *a priori*, *a posteriori* | *a priori*, *a posteriori* | *a priori*, *a posteriori* |
+| analytic, synthetic judgment | juicio analítico, sintético | jugement analytique, synthétique |
+| appearance (Kant) | fenómeno | phénomène |
+| thing in itself | cosa en sí | chose en soi |
+| understanding (*Verstand*) | entendimiento | entendement |
+| intuition (*Anschauung*) | intuición | intuition |
+| categorical imperative | imperativo categórico | impératif catégorique |
+| transcendental idealism | idealismo trascendental | idéalisme transcendantal |
+| mind | mente | esprit |
+| soul | alma | âme |
+| impressions and ideas (Hume) | impresiones e ideas | impressions et idées |
+| relations of ideas, matters of fact | relaciones de ideas, cuestiones de hecho | relations d'idées, faits |
+| custom or habit | costumbre o hábito | coutume ou habitude |
+| bundle theory | teoría del haz | théorie du faisceau |
+| is and ought | ser y deber ser | être et devoir-être |
+| will, representation (Schopenhauer) | voluntad, representación | volonté, représentation |
+| will to power | voluntad de poder | volonté de puissance |
+| eternal recurrence | eterno retorno | éternel retour |
+| *Übermensch* | *Übermensch* (superhombre) | *Übermensch* (surhomme) |
+| theory of forms | teoría de las Formas | théorie des Formes |
+| knowledge, opinion (ancient) | conocimiento, opinión | connaissance, opinion |
+| belief (modern) | creencia | croyance |
+| virtue | virtud | vertu |
+| *eudaimonia* | *eudaimonía* (felicidad) | *eudaimonia* (bonheur) |
+| golden mean | término medio | juste milieu |
+| practical wisdom (*phronesis*) | prudencia (*phrónesis*) | prudence (*phronèsis*) |
+| potentiality and actuality | potencia y acto | puissance et acte |
+| unmoved mover | motor inmóvil | premier moteur immobile |
+| substance, attribute, mode | sustancia, atributo, modo | substance, attribut, mode |
+| mind–body dualism | dualismo mente-cuerpo | dualisme de l'âme et du corps |
+| free will | libre albedrío | libre arbitre |
+| pre-established harmony | armonía preestablecida | harmonie préétablie |
+| principle of sufficient reason | principio de razón suficiente | principe de raison suffisante |
+| state of nature | estado de naturaleza | état de nature |
+| social contract | contrato social | contrat social |
+| natural rights | derechos naturales | droits naturels |
+| primary and secondary qualities | cualidades primarias y secundarias | qualités premières et secondes |
+| personal identity | identidad personal | identité personnelle |
+| *Geist* | espíritu (*Geist*) | esprit (*Geist*) |
+| sublation (*Aufhebung*) | superación (*Aufhebung*) | *Aufhebung* (dépassement) |
+| master–slave dialectic | dialéctica del amo y el esclavo | dialectique du maître et de l'esclave |
+| the Enlightenment | la Ilustración | les Lumières |
+| alienation | alienación | aliénation |
+| historical materialism | materialismo histórico | matérialisme historique |
+| being-in-the-world | ser-en-el-mundo | être-au-monde |
+| bad faith | mala fe | mauvaise foi |
+| the absurd | el absurdo | l'absurde |
+| falsifiability | falsabilidad | réfutabilité |
+| the unconscious | el inconsciente | l'inconscient |
+| intentionality | intencionalidad | intentionnalité |
+| lifeworld (*Lebenswelt*) | mundo de la vida | monde de la vie |
+| language game | juego de lenguaje | jeu de langage |
+| vital reason | razón vital | raison vitale (*razón vital*) |
+
+**Names of people** follow the language: Platón and Platon, Aristóteles and Aristote,
+Sócrates and Socrate, Immanuel Kant and Emmanuel Kant.

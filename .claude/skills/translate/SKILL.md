@@ -17,6 +17,8 @@ English is canonical. A translation is prose only, at the same path in
    that scholars use, and keep one rendering for the whole bundle. Keep terms that
    stay in the original (*Dasein*, *a priori*, *razón vital*) in italics, with a
    gloss the first time.
+   The renderings in use are in [`references/glossary.md`](references/glossary.md):
+   follow it, and add the term you settle.
 4. **Keep every footnote label and every link target as they are.** Translate only
    the link text and the footnote text.
 5. **Copy no facts.** No years, edges, image or resources: the validator rejects them.
