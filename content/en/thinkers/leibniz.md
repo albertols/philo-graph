@@ -57,7 +57,9 @@ sources:
   - { id: theodicy-20-25, resource: "https://www.gutenberg.org/files/17147/17147-h/17147-h.htm#page135", title: "Theodicy, Part One, sections 20 to 25, translated by E. M. Huggard (Project Gutenberg)", x-philo-author: "Gottfried Wilhelm Leibniz", x-philo-kind: primary }
   - { id: theodicy-414-416, resource: "https://www.gutenberg.org/files/17147/17147-h/17147-h.htm#page370", title: "Theodicy, Part Three, sections 414 to 416, translated by E. M. Huggard (Project Gutenberg)", x-philo-author: "Gottfried Wilhelm Leibniz", x-philo-kind: primary }
   - { id: new-essays-preface, resource: "https://archive.org/stream/newessaysconcern00leib/newessaysconcern00leib_djvu.txt", title: "New Essays Concerning Human Understanding, Preface, translated by Alfred Gideon Langley, 1896 (Internet Archive)", x-philo-author: "Gottfried Wilhelm Leibniz", x-philo-kind: primary }
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T06:44:47Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:48:01Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T11:48:09Z" }
 x-philo-wikidata: Q9047
 x-philo-born: 1646
 x-philo-died: 1716
@@ -126,7 +128,7 @@ x-philo-edges:
     note: The New Essays reject the account of the mind as a blank tablet.
   - type: criticised
     target: /works/an-essay-concerning-human-understanding.md
-    sources: [sep-leibniz-6-3, iep-leib-ove-1]
+    sources: [sep-leibniz-6-3, new-essays-preface]
     note: The New Essays are a book-length reply to this work.
   - type: criticised
     target: /schools/materialism.md
@@ -170,7 +172,7 @@ Leibniz was born in Leipzig in 1646 and chose service at court over a university
 
 ## Principles
 
-Leibniz rests all reasoning on two principles.[^monadology] The principle of contradiction declares false whatever involves a contradiction; the [principle of sufficient reason](../concepts/principle-of-sufficient-reason.md) says that no fact is real and no statement true without a reason why it is so and not otherwise.[^monadology] With them goes his account of truth: in every true affirmative statement the concept of the predicate is contained in that of the subject.[^sep-leibniz-3-2] A further principle is the [identity of indiscernibles](../concepts/identity-of-indiscernibles.md): no two things are exactly alike and differ only in number.[^sep-leibniz-3-5]
+Leibniz grounds reasoning on two great principles.[^monadology] The principle of contradiction declares false whatever involves a contradiction; the [principle of sufficient reason](../concepts/principle-of-sufficient-reason.md) says that no fact is real and no statement true without a sufficient reason for its being so and not otherwise.[^monadology] With them goes his account of truth: in every true affirmative statement the concept of the predicate is included in that of the subject.[^sep-leibniz-3-2] A further principle is the [identity of indiscernibles](../concepts/identity-of-indiscernibles.md): no two things are exactly alike and differ only in number.[^sep-leibniz-3-5]
 
 ## Monads and harmony
 
@@ -178,7 +180,7 @@ Against Descartes, Leibniz denied that matter, which can be divided without end,
 
 ## God, evil and freedom
 
-Each contingent fact depends on another, so the reason for the whole series must lie outside it, in a necessary being, God.[^monadology] God's ideas contain infinitely many possible worlds, and his choice among them must have a reason: ours is the [best of all possible worlds](../concepts/best-of-all-possible-worlds.md).[^monadology][^theodicy-8-10] It is not a world without evil: Leibniz denies that a world without sin and suffering would have been better.[^theodicy-8-10] He coined the word "theodicy" for this defence of God's justice.[^sep-evil-3]
+Each contingent fact depends on another, so the reason for the whole series must lie outside it, in a necessary being, God.[^monadology] God's ideas contain infinitely many possible worlds, and his choice among them must have a reason: ours is the [best of all possible worlds](../concepts/best-of-all-possible-worlds.md).[^monadology][^theodicy-8-10] It is not a world without evil: Leibniz denies that the world would have been better without sin and suffering.[^theodicy-8-10] He coined the word "theodicy" for this defence of God's justice.[^sep-evil-3]
 
 A person's complete concept contains everything that will ever happen to that person, so human actions are certain; they are not necessary, Leibniz argues, because their opposite implies no contradiction.[^dm] On this basis he holds that [free will](../concepts/free-will.md) is compatible with that certainty.[^sep-modal-4]
 
@@ -210,7 +212,7 @@ The *Monadology* (§§31–32) names "two great principles": contradiction, and 
 
 ## Unity and activity
 
-[Descartes](descartes.md) held that the essence of body is extension.[^sep-leibniz-2] Leibniz objects that what is extended is divisible without end and so lacks true unity; he tells Arnauld that what is not truly *one* being is not truly one *being*.[^sep-leibniz-2][^sep-leibniz-4-2] Extension also contains no source of activity, whereas a substance is "a being capable of action".[^sep-leibniz-4-3] The *Discourse* (§§10–12) restores the substantial forms of the Scholastics, while granting that they explain no particular phenomenon in physics.[^dm]
+[Descartes](descartes.md) held that the essence of body is extension.[^sep-leibniz-2] Leibniz objects that what is extended is divisible without end and so lacks true unity; he tells Arnauld that "what is not truly *one* being is not truly one *being* either".[^sep-leibniz-2][^sep-leibniz-4-2] Extension also contains no source of activity, whereas a substance is "a being capable of action".[^sep-leibniz-4-3] The *Discourse* (§§10–12) restores the substantial forms of the Scholastics, while granting that they explain no particular phenomenon in physics.[^dm]
 
 ## Monads
 
@@ -228,17 +230,17 @@ Since body is not a substance for him, Leibniz also rejects Cartesian [mind–bo
 
 ## Bodies, space and time
 
-A body is an aggregate with only the reality of its constituents; Leibniz compares it to a rainbow, which we see as one thing.[^sep-mind-1][^sep-leibniz-4-2] Bodies are "well-founded phenomena", grounded in simple substances.[^sep-leibniz-4-2] He writes to De Volder that there is nothing in things but simple substances and, in them, perception and appetition, which is a form of [idealism](../schools/idealism.md).[^sep-leibniz-5-2]
+A body is an aggregate with only the reality of its constituents; Leibniz compares it to a rainbow, which we see as one thing.[^sep-mind-1][^sep-leibniz-4-2] Bodies are "well-founded phenomena", grounded in simple substances.[^sep-leibniz-4-2] He writes to De Volder that "there is nothing in things but simple substances, and in them, perception and appetition", which is a form of [idealism](../schools/idealism.md).[^sep-leibniz-5-2]
 
 In letters to Samuel Clarke (1715–16) Leibniz attacks Newton's absolute space and time.[^iep-leib-met-7a] If space were absolute, God would have no reason to place the world in it one way and not another, and the two placements would be indiscernible, hence the same.[^sep-physics-5-1] Space is "an order of coexistences, as time is an order of successions".[^sep-physics-5-2]
 
 ## God and the best world
 
-The *Monadology* argues for God [a posteriori](../terms/a-priori-and-a-posteriori.md), from the series of contingent things, whose sufficient reason must lie in a necessary substance outside it (§§36–38), and a priori: God must exist if he is possible, and nothing can hinder the possibility of what has no limits (§45).[^monadology] The second amends the ontological argument of Descartes's [*Meditations*](../works/meditations-on-first-philosophy.md), which Leibniz thought faulty until a most perfect being is shown to be possible.[^sep-leibniz-7-1]
+The *Monadology* argues for God [a posteriori](../terms/a-priori-and-a-posteriori.md), from the series of contingent things, whose sufficient reason must lie in a necessary substance outside it (§§36–38), and a priori: God must exist if he is possible, and nothing can hinder the possibility of what has no limits (§45).[^monadology] The second amends the ontological argument of Descartes's [*Meditations*](../works/meditations-on-first-philosophy.md), which Leibniz thought faulty until a most perfect being is shown to be possible.[^sep-leibniz-7][^sep-leibniz-7-1]
 
-God's ideas contain infinitely many possible universes, and the reason for his choice of one lies in their degrees of perfection (§§53–54).[^monadology] The [*Theodicy*](../works/theodicy.md) (§8) argues that supreme wisdom joined to infinite goodness "cannot but have chosen the best", and that without a best among possible worlds God would have produced none.[^theodicy-8-10] This is the [best of all possible worlds](../concepts/best-of-all-possible-worlds.md), which the *Discourse* (§6) describes as "the simplest in hypotheses and the richest in phenomena".[^sep-evil-3-1][^dm]
+God's ideas contain infinitely many possible universes, and the reason for his choice of one lies in their degrees of perfection (§§53–54).[^monadology] The [*Theodicy*](../works/theodicy.md) (§8) argues that supreme wisdom joined to infinite goodness "cannot but have chosen the best", and that without a best among possible worlds God would have produced none.[^theodicy-8-10] The world so chosen is the [best of all possible worlds](../concepts/best-of-all-possible-worlds.md), which the *Discourse* (§6) describes as "the simplest in hypotheses and the richest in phenomena".[^sep-evil-3-1][^dm]
 
-To the objection that the world could have lacked sin and suffering, Leibniz replies: "I deny that then it would have been better" (§9).[^theodicy-8-10] All things in a world are connected, so that without its smallest evil "it would no longer be this world".[^theodicy-8-10] He distinguishes metaphysical evil (imperfection), physical evil (suffering) and moral evil (sin), and finds the source of evil in the original imperfection of every creature (§§20–21).[^theodicy-20-25] God wills the good antecedently and the best consequently; moral evil he only permits (§§22–25).[^theodicy-20-25] The book ends with a fable: Pallas shows Theodorus a pyramid of possible worlds, each with its own Sextus, the actual world at the apex (§§414–416).[^theodicy-414-416]
+To the objection that the world could have lacked sin and suffering, Leibniz replies: "I deny that then it would have been better" (§9).[^theodicy-8-10] All things in a world are connected, so that without its smallest evil "it would no longer be this world".[^theodicy-8-10] He distinguishes metaphysical evil (imperfection), physical evil (suffering) and moral evil (sin), and finds the source of evil in the original imperfection of every creature (§§20–21).[^theodicy-20-25] God wills the good antecedently and the best consequently; moral evil he only permits (§§22–25).[^theodicy-20-25] Part Three ends with a fable: Pallas shows Theodorus a pyramid of possible worlds, each with its own Sextus, the actual world at the apex (§§414–416).[^theodicy-414-416]
 
 ## Contingency and freedom
 
@@ -248,7 +250,7 @@ Asked why Judas will certainly sin, Leibniz answers that otherwise he would not 
 
 ## Knowledge
 
-The [*New Essays*](../works/new-essays-on-human-understanding.md) reply at length to [Locke](locke.md)'s [*Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md).[^sep-leibniz-6-3] Against the [tabula rasa](../terms/tabula-rasa.md), the Preface compares the mind to a block of marble whose veins already mark out a figure: ideas and truths are innate "as inclinations, dispositions, habits, or natural potentialities".[^new-essays-preface] Experience, Leibniz argues, can support an induction but cannot show that a truth is necessary.[^sep-leibniz-6-3] He sides here with [Plato](plato.md), whose doctrine of reminiscence ([anamnesis](../terms/anamnesis.md)) he accepts once it is "purged of the error of pre-existence" (*Discourse* §26).[^dm][^sep-leibniz-6-3] His defence of innate ideas is one reason he is classed with [rationalism](../schools/rationalism.md).[^sep-leibniz-6-3]
+The [*New Essays*](../works/new-essays-on-human-understanding.md) reply at length to [Locke](locke.md)'s [*Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md).[^sep-leibniz-6-3] Against the [tabula rasa](../terms/tabula-rasa.md), the Preface compares the mind to a block of marble whose veins already mark out a figure: ideas and truths are innate "as inclinations, dispositions, habits, or natural potentialities".[^new-essays-preface] Experience, Leibniz argues, can support an induction but cannot show that a truth is necessary.[^sep-leibniz-6-3] He sides here with [Plato](plato.md), in whose doctrine of reminiscence ([anamnesis](../terms/anamnesis.md)) he finds much truth once it is "purged of the error of pre-existence" (*Discourse* §26).[^dm][^sep-leibniz-6-3] His defence of innate ideas is one reason he is classed with [rationalism](../schools/rationalism.md).[^sep-leibniz-6-3]
 
 The Preface also argues for perceptions too small to notice: to hear the roar of the sea we must hear each wave, since "a hundred thousand nothings cannot make something".[^new-essays-preface] Burnham credits Leibniz with one of the first philosophical analyses of the [unconscious](../concepts/unconscious.md) in mental life.[^iep-leib-met-9b]
 
@@ -258,19 +260,19 @@ The Preface also argues for perceptions too small to notice: to hear the roar of
 
 ## Debates
 
-**Logic or metaphysics first?** Couturat and [Russell](russell.md) took the principle of sufficient reason in Leibniz to be a logical notion, or one that reduces to logic.[^sep-psr-3-1] Others, such as Frankel, treat the logical version and the metaphysical one, in which the reason for each state of a substance is its primitive active force, as equally fundamental.[^sep-psr-3-1]
+**Logic or metaphysics first?** Couturat and [Russell](russell.md) took the principle of sufficient reason in Leibniz to be a logical notion, or one that reduces to logic.[^sep-psr-3-1] Others, such as Frankel, treat the logical version and the metaphysical one, in which each state of a substance has its reason in the primitive active force of that substance, as equally fundamental.[^sep-psr-3-1]
 
-**Corporeal substances or only monads?** In the period of the *Discourse* Leibniz can be read as holding a kind of Aristotelian [hylomorphism](../concepts/hylomorphism.md), on which a substance is a composite of matter and form; later he more clearly says that only monads are substances.[^sep-leibniz-4-2] Whether Leibniz's idealism amounts to phenomenalism is also disputed: for Look, bodies grounded in simple substances are not mere phenomena as in Berkeley; Glowienka concludes that it does.[^sep-leibniz-4-2][^iep-leib-ove-3e]
+**Corporeal substances or only monads?** In the period of the *Discourse* Leibniz can be read as holding a kind of Aristotelian [hylomorphism](../concepts/hylomorphism.md), on which a substance is a composite of matter and form; later it seems clearer that only monads are substances.[^sep-leibniz-4-2] Whether Leibniz's idealism amounts to phenomenalism is also disputed: for Look, bodies grounded in simple substances are not mere phenomena as in Berkeley; Glowienka concludes that it does.[^sep-leibniz-4-2][^iep-leib-ove-3e]
 
 **Is every property essential?** Look attributes to Leibniz "superessentialism": an individual could have lacked none of its properties, so the Adams of other possible worlds are counterparts and not Adam himself.[^sep-modal-3] The strength of this essentialism is debated; Sleigh, and Cover and Hawthorne, offer rival readings.[^sep-modal-3][^sep-modal-1]
 
-**Is contingency saved?** Whether Leibniz's distinctions secure the freedom he claims remains strongly debated.[^iep-leib-met-3] Melamed and Lin call obscure the idea of an analysis that converges on an identity without reaching it.[^sep-psr-3-1]
+**Is contingency saved?** Whether Leibniz's distinctions secure the freedom he claims remains strongly debated.[^iep-leib-met-3] Melamed and Lin find obscure the notion of an analysis that approaches an identity and never arrives at it.[^sep-psr-3-1]
 
-**What makes a world the best?** Simplicity of laws with richness of phenomena, the happiness of minds, harmony and metaphysical perfection all appear in the texts; scholars disagree about how they combine, and about what makes substances compossible.[^iep-leib-ove-4c][^sep-evil-3-1]
+**What makes a world the best?** Simple means with rich effects, the happiness of rational beings, harmony and metaphysical perfection all appear in the texts; how they combine, and what makes substances compossible, is much discussed.[^iep-leib-ove-4c][^sep-evil-3-1]
 
 ## Open problems
 
-Leibniz's theory of truth requires that a relation, such as one leaf lying to the left of another, reduce to internal properties of the things related; many modern logicians regard this as the chief weakness of his logic.[^iep-leib-met-7c] His argument that a monad cannot be acted on because it has no parts seems also to exclude God's action on it, which he affirms.[^sep-mind-2] The argument for the best world assumes that there is a best and not an endless series of better worlds.[^sep-evil-3-1] If Max Black's universe of two exactly similar spheres (1952) is possible, at least some versions of the identity of indiscernibles are false.[^sep-pii-1]
+Leibniz's theory of truth requires that a relation, such as one leaf lying to the left of another, reduce to internal properties of the substances involved; many modern logicians regard this as the chief weakness of his logic.[^iep-leib-met-7c] His argument that a monad cannot be acted on because it has no parts seems also to exclude God's action on it, which he affirms.[^sep-mind-2] The argument for the best world assumes that there is a best and not an endless series of better worlds.[^sep-evil-3-1] If Max Black's universe of two exactly similar spheres (1952) is possible, the identity of indiscernibles fails in at least some of its versions.[^sep-pii-1]
 
 [^sep-leibniz-1]: Look, "Gottfried Wilhelm Leibniz", SEP, section 1.
 [^sep-leibniz-1-1]: Look, "Gottfried Wilhelm Leibniz", SEP, section 1.1.
