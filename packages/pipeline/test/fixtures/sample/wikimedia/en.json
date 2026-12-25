@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "licence": "CC BY-SA 4.0",
+  "entities": {
+    "thinkers/hume": {
+      "label": "David Hume",
+      "description": "Scottish philosopher (1711–1776)",
+      "wikipedia": {
+        "title": "David Hume",
+        "extract": "David Hume was a Scottish philosopher.",
+        "url": "https://en.wikipedia.org/wiki/David_Hume",
+        "revision": "1001",
+        "timestamp": "2026-12-01T00:00:00Z"
+      }
+    },
+    "thinkers/kant": {
+      "label": "Immanuel Kant",
+      "description": "German philosopher (1724–1804)",
+      "wikipedia": {
+        "title": "Immanuel Kant",
+        "extract": "Immanuel Kant was a German philosopher.",
+        "url": "https://en.wikipedia.org/wiki/Immanuel_Kant",
+        "revision": "1002"
+      }
+    },
+    "works/critique-of-pure-reason": {
+      "label": "Critique of Pure Reason",
+      "description": "1781 book by Immanuel Kant"
+    }
+  }
+}

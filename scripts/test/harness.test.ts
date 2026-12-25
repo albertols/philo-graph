@@ -10,7 +10,7 @@ describe("the committed fixture", () => {
   it("AC-001-01 passes the content rules without an error", () => {
     const report = validateContent(loadContent(FIXTURE));
     expect(report.findings.filter((finding) => finding.level === "error")).toEqual([]);
-    expect(report.concepts).toBe(3);
+    expect(report.concepts).toBe(5);
   });
 
   it.skipIf(!hasUv)(
