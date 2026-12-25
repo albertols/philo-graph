@@ -41,7 +41,9 @@ sources:
   - { id: lu-prolegomena, resource: "https://archive.org/stream/logischeuntersuc01hussuoft/logischeuntersuc01hussuoft_djvu.txt", title: "Logische Untersuchungen, Erster Theil: Prolegomena zur reinen Logik, 1900, §22 (Internet Archive, German text)", x-philo-author: "Edmund Husserl", x-philo-kind: primary }
   - { id: lu-2, resource: "https://archive.org/stream/logischeuntersuc00hussuoft/logischeuntersuc00hussuoft_djvu.txt", title: "Logische Untersuchungen, Zweiter Theil: Untersuchungen zur Phänomenologie und Theorie der Erkenntnis, 1901, Einleitung, §2 (Internet Archive, German text)", x-philo-author: "Edmund Husserl", x-philo-kind: primary }
   - { id: ideen-1, resource: "https://archive.org/stream/ideenzueinerrein00unse/ideenzueinerrein00unse_djvu.txt", title: "Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie, Erstes Buch, 1913, printing of 1922, §§24, 32, 49 and 89 (Internet Archive, German text)", x-philo-author: "Edmund Husserl", x-philo-kind: primary }
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:43:30Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T16:46:10Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T16:46:20Z" }
 x-philo-wikidata: Q58586
 x-philo-born: 1859
 x-philo-died: 1938
@@ -51,7 +53,7 @@ x-philo-image:
   author: "Unknown (Mondadori Publishers)"
   source: "https://commons.wikimedia.org/wiki/File:Edmund_Husserl_1910s.jpg"
 x-philo-edges:
-  - { type: influenced_by, target: /thinkers/kant.md, sources: [wikidata, sep-husserl-3] }
+  - { type: influenced_by, target: /thinkers/kant.md, sources: [wikidata, sep-husserl-3, sep-phenomenology-4] }
   - { type: authored, target: /works/logical-investigations.md, sources: [wikidata, sep-husserl-1] }
   - { type: authored, target: /works/cartesian-meditations.md, sources: [wikidata-cartesian-meditations, sep-husserl-1] }
   - { type: authored, target: /works/the-crisis-of-european-sciences.md, sources: [wikidata-the-crisis-of-european-sciences, sep-husserl-1] }
@@ -70,7 +72,7 @@ x-philo-edges:
   - type: develops
     target: /concepts/intentionality.md
     sources: [sep-husserl-2, iep-phenom-3b]
-    note: Logical Investigations analyses each experience as directed at an object, by its quality and its matter.
+    note: Logical Investigations analyses each intentional experience as directed at an object, by its quality and its matter.
   - type: develops
     target: /terms/epoche.md
     sources: [sep-husserl-3, ideen-1]
@@ -82,15 +84,15 @@ x-philo-edges:
   - type: develops
     target: /terms/lifeworld.md
     sources: [sep-husserl-6]
-    note: The Crisis (1936) makes the lifeworld the ground from which scientific concepts grow.
+    note: The Crisis, his last work, makes the lifeworld the ground from which scientific concepts grow.
   - type: develops
     target: /concepts/transcendental-idealism.md
     sources: [sep-husserl-3, iep-phenom-1]
-    note: From Ideas I (1913) Husserl presents phenomenology as a form of transcendental idealism, which he set apart from traditional idealism.
+    note: From Ideas I (1913) Husserl calls his phenomenology a transcendental idealism, which he set apart from traditional idealism.
   - type: criticised
     target: /schools/naturalism.md
     sources: [sep-husserl-3, iep-husserl]
-    note: Naturalism reduces consciousness to an object in the world and overlooks that it is the subject for which there is a world.
+    note: Naturalism treats consciousness as one more object in the world and overlooks that it is also the subject for which there is a world.
   - type: criticised
     target: /concepts/thing-in-itself.md
     sources: [sep-husserl-3]
@@ -112,7 +114,7 @@ x-philo-resources:
 
 # Intro
 
-Edmund Husserl (1859–1938) was a German philosopher, born in Moravia, who founded [phenomenology](../schools/phenomenology.md): the careful description of experience as we live it, before any theory about it.[^sep-husserl][^sep-husserl-1][^iep-husserl] He starts from the fact that an experience is of or about something, a feature called [intentionality](../concepts/intentionality.md).[^sep-husserl-2] Look at a desk: you see one side at a time, yet what you experience is the whole desk.[^sep-husserl-2] To study experience he proposed the [epoché](../terms/epoche.md): setting aside, without denying it, our everyday assumption that the world is simply there.[^sep-husserl-3] Late in life he argued that science grows out of the [lifeworld](../terms/lifeworld.md), the everyday world we take for granted.[^sep-husserl-6] Because of his Jewish ancestry, the National Socialist regime barred him from academic life.[^sep-husserl-1]
+Edmund Husserl (1859–1938) was a German philosopher, born in Moravia, who founded [phenomenology](../schools/phenomenology.md): the careful description of experience as we live it, before any theory about it.[^sep-husserl][^sep-husserl-1][^iep-husserl] He analysed how an experience is of or about something, a feature called [intentionality](../concepts/intentionality.md).[^sep-husserl-2] Look at a desk: you never see all its sides at once, yet what you see is the desk.[^sep-husserl-2] To study experience he proposed the [epoché](../terms/epoche.md): setting aside, without denying it, our everyday assumption that the world is simply there.[^sep-husserl-3] Late in life he argued that science grows out of the [lifeworld](../terms/lifeworld.md), the everyday world we take for granted.[^sep-husserl-6] Because of his Jewish ancestry, the National Socialist regime barred him from academic life.[^sep-husserl-1]
 
 # Medium
 
@@ -130,13 +132,13 @@ The same work analyses [intentionality](../concepts/intentionality.md): each exp
 
 *Ideas I* (1913) adds a method.[^sep-husserl-3] In daily life and in science we take the reality of the world for granted; Husserl calls this the natural attitude.[^sep-husserl-3] The [epoché](../terms/epoche.md), or [bracketing](../concepts/bracketing.md), suspends that assumption without doubting or denying the world.[^sep-husserl-3][^ideen-1] It opens the transcendental reduction, the study of how the world is given to consciousness.[^sep-husserl-3] A further step, the eidetic reduction, varies an example in imagination to find what cannot be removed from it: its essence.[^iep-phenom-2c] Husserl called his position [transcendental idealism](../concepts/transcendental-idealism.md), a term that points to [Kant](kant.md), though he rejected Kant's unknowable [thing-in-itself](../concepts/thing-in-itself.md).[^sep-husserl-3] What this idealism amounts to is still disputed.[^sep-husserl-3]
 
-## Later themes
+## Further themes
 
-Later work treats the experience of time, the lived body and our experience of other people, and argues that what is objective is what is there for everyone.[^sep-husserl-4][^sep-husserl-5] [*Cartesian Meditations*](../works/cartesian-meditations.md) (1931) grew out of lectures given in Paris.[^sep-husserl-1] [*The Crisis of European Sciences*](../works/the-crisis-of-european-sciences.md) (1936) argues that modern science since Galileo has taken its mathematical method for reality itself, although its concepts are rooted in the [lifeworld](../terms/lifeworld.md), the world of everyday experience.[^sep-husserl-6] Husserl opposed [naturalism](../schools/naturalism.md) for treating consciousness as one more object in the world.[^sep-husserl-3]
+Husserl also analysed the experience of time, the lived body and our experience of other people, and he tied objectivity to what is accessible to everyone.[^sep-husserl-4][^sep-husserl-5] [*Cartesian Meditations*](../works/cartesian-meditations.md) (1931) grew out of lectures given in Paris.[^sep-husserl-1] [*The Crisis of European Sciences*](../works/the-crisis-of-european-sciences.md) (1936) argues that modern science since Galileo has taken its mathematical method for reality itself, although its concepts are rooted in the [lifeworld](../terms/lifeworld.md), the world of everyday experience.[^sep-husserl-1][^sep-husserl-6] Husserl opposed [naturalism](../schools/naturalism.md) for treating consciousness as one more object in the world.[^sep-husserl-3]
 
 ## Critics
 
-Early followers such as Adolf Reinach and Roman Ingarden rejected the turn to idealism.[^sep-phenomenology-4][^iep-phenom-1] Heidegger held that we are always in the world, so that our activities cannot be studied by bracketing it.[^sep-phenomenology-4] [Sartre](sartre.md) argued that the ego is an object for consciousness, not a transcendental subject behind it.[^sep-sartre-2] Even so, Husserl set the agenda of later [phenomenology](../schools/phenomenology.md).[^iep-phenom-1]
+Adolf Reinach, an early student, and Roman Ingarden, of the next generation, resisted the turn to idealism.[^sep-phenomenology-4][^iep-phenom-1] Heidegger held that we are always in the world, so that our activities cannot be studied by bracketing it.[^sep-phenomenology-4] [Sartre](sartre.md) argued that the ego is an object for consciousness, not a transcendental subject behind it.[^sep-sartre-2] Even so, Husserl set the agenda of later [phenomenology](../schools/phenomenology.md).[^iep-phenom-1]
 
 # Deep
 
@@ -148,7 +150,7 @@ In the 1930s the National Socialist regime barred Husserl, because of his Jewish
 
 ## Against psychologism
 
-The *Prolegomena*, the first part of [*Logical Investigations*](../works/logical-investigations.md) (1900–01), argue that logic cannot be founded on psychology.[^sep-husserl-2][^sep-psychologism-5] If logical laws were psychological laws they would be vague, merely probable and known only from experience; but they are exact and known [a priori](../terms/a-priori-and-a-posteriori.md) (§21).[^sep-psychologism-5] §22 gives the example of a calculating machine: natural laws make its figures appear as arithmetic requires, yet no one explains its working by the laws of arithmetic; so too the causes of thinking differ from the norms of logic.[^lu-prolegomena] Psychologism, Husserl concludes, makes truth relative to the human species, and such relativism is absurd (§§36–38).[^sep-psychologism-5] An act of judging occurs in time; what is judged, a theorem or a law, is an ideal unity that many acts can share.[^sep-husserl-2]
+The *Prolegomena*, the first part of [*Logical Investigations*](../works/logical-investigations.md) (1900–01), argue that logic cannot be founded on psychology.[^sep-husserl-2][^sep-psychologism-5] Were the laws of logic laws of psychology, they would be vague, merely probable and known only from experience; but they are exact and known [a priori](../terms/a-priori-and-a-posteriori.md) (§21).[^sep-psychologism-5][^sep-husserl-2] §22 gives the example of a calculating machine: natural laws make its figures appear as arithmetic requires, yet no one explains its working by the laws of arithmetic; so too the causal laws of thinking are not the norms of logic.[^lu-prolegomena] Psychologism, Husserl concludes, makes truth relative to the human species, and such relativism is absurd (§§36–38).[^sep-psychologism-5] An act of judging occurs in time; what is judged, a theorem or a law, is an ideal unity that many acts can share.[^sep-husserl-2]
 
 ## Intentionality and evidence
 
@@ -156,23 +158,23 @@ The second part introduces the method that Husserl calls phenomenology and analy
 
 Every intentional experience has a quality (doubting, hoping, judging) and a matter, which fixes what it is about and as what the object is meant; the two vary independently but never occur apart.[^sep-husserl-2] Husserl allows that some sensations, such as pain, are not intentional.[^sep-husserl-2] Brentano had made intentionality a mark of the mental, and his students objected that an object placed inside the act would duplicate the real one; Husserl treats the object as transcendent to the act, which can be directed at what does not exist.[^sep-brentano-3-2][^iep-phenom-3b]
 
-An object can be merely meant or be given "in the flesh" in intuition.[^sep-husserl-2] Knowledge is fulfilment: evidence is the coincidence of what is meant with what is given.[^sep-husserl-2] Perception of a thing is always inadequate, since the thing shows one side at a time, while the hidden sides are co-given as a horizon of possible further perceptions.[^sep-husserl-2][^iep-phenom-4c] What seemed evident can therefore be overturned, but only by further evidence.[^sep-husserl-2] Husserl extends intuition beyond the senses to states of affairs ("categorial intuition").[^sep-husserl-2] He rejects the theory that we perceive inner pictures of things: an ego that looked at pictures in a box would need a further inner picture of each, without end (Hua 36/106).[^sep-husserl-2]
+An object can be merely meant or be given "in the flesh" in intuition.[^sep-husserl-2] Justification and truth are understood as fulfilment: evidence is the coincidence of what is meant with what is given.[^sep-husserl-2] Perception of a thing is always inadequate, since the thing shows one side at a time, while the hidden sides are co-given as a horizon of possible further perceptions.[^sep-husserl-2][^iep-phenom-4c] What seemed evident can be overturned, but only by further evidence.[^sep-husserl-2] Husserl extends intuition beyond the senses to states of affairs ("categorial intuition").[^sep-husserl-2] He rejects the theory that we perceive inner pictures of things: an ego that looked at pictures in a box would need a further inner picture of each, without end (Hua 36/106).[^sep-husserl-2]
 
 ## The transcendental turn
 
-*Ideas I* (1913) marks Husserl's embrace of transcendental philosophy.[^sep-husserl-3] Its "principle of all principles" (§24) says that whatever intuition gives originally is to be accepted as it gives itself, and only within the limits in which it gives itself.[^iep-phenom-2b][^ideen-1] In the natural attitude of daily life and of positive science the world is simply taken to be there.[^sep-husserl-3] §32 puts the [epoché](../terms/epoche.md) in the place of [Descartes](descartes.md)'s attempt at [universal doubt](../concepts/cartesian-doubt.md): the general thesis of the natural attitude is put out of action and the natural world is placed in brackets ([bracketing](../concepts/bracketing.md)).[^ideen-1] Husserl says there that he does not deny the world as a sophist would, or doubt it as a sceptic would; he makes no use of any judgement about spatio-temporal existence, those of the sciences included.[^ideen-1]
+With *Ideas I* (1913) Husserl turns openly to transcendental philosophy.[^sep-husserl-3] Its "principle of all principles" (§24) says that whatever intuition gives originally is to be accepted as it gives itself, and only within the bounds in which it gives itself.[^iep-phenom-2b][^sep-husserl-2][^ideen-1] In the natural attitude of daily life and of positive science the world is simply taken to be there.[^sep-husserl-3] §32 puts the [epoché](../terms/epoche.md) in the place of [Descartes](descartes.md)'s attempt at [universal doubt](../concepts/cartesian-doubt.md): the general thesis of the natural attitude is put out of action and the natural world is placed in brackets ([bracketing](../concepts/bracketing.md)).[^ideen-1] Husserl says there that he does not deny the world as a sophist would, or doubt it as a sceptic would; he makes no use of any judgement about spatio-temporal existence, those of the sciences included.[^ideen-1]
 
 The epoché is the first step of the transcendental reduction, the analysis that leads back (*re-ducere*) from the world to the subjectivity in which it is given and "constituted".[^sep-husserl-3] The eidetic reduction is a different operation: by freely varying an example in imagination, a triangle for instance, it seeks the features without which the thing would no longer be of its kind.[^iep-phenom-2c][^iep-huss-int-3]
 
-In §49 Husserl writes that an annihilation of the world of things would modify the being of consciousness but not touch its existence, whereas the world of transcendent things depends throughout on actual consciousness.[^ideen-1] He called the position [transcendental idealism](../concepts/transcendental-idealism.md) and tied the word "transcendental" to the legacy of [Kant](kant.md).[^sep-husserl-3] He rejected Kant's [thing-in-itself](../concepts/thing-in-itself.md) as countersensical, and he also denied that a material thing is an experience (Hua 3/71).[^sep-husserl-3] His objection to [naturalism](../schools/naturalism.md) is that it reduces consciousness to an object in the world and overlooks that it is also the subject for which there is a world.[^sep-husserl-3]
+In §49 Husserl writes that an annihilation of the world of things would modify the being of consciousness but not touch its existence, whereas the world of transcendent things depends throughout on actual consciousness.[^ideen-1] He called the position [transcendental idealism](../concepts/transcendental-idealism.md) and tied the word "transcendental" to the legacy of [Kant](kant.md).[^sep-husserl-3] He rejected Kant's [thing-in-itself](../concepts/thing-in-itself.md) as countersensical, and he also denied that a material thing is an experience (Hua 3/71).[^sep-husserl-3] Against [naturalism](../schools/naturalism.md) he objects that it treats consciousness as one more thing in the world and overlooks that it is also the subject for which there is a world.[^sep-husserl-3]
 
 ## Noesis and noema
 
-*Ideas I* gives new names to the two sides of intentionality: the noesis is the act of consciousness, the noema its correlate, for example the perceived as perceived.[^iep-phenom-3c][^sep-husserl-3] §89 separates the noema from the thing: the tree itself can burn down and be resolved into its chemical elements, but the sense of the perception cannot burn and has no real properties.[^ideen-1]
+*Ideas I* gives new names to the two sides of intentionality: the noesis is the conscious act, the noema its correlate, for example the perceived as perceived.[^iep-phenom-3c][^sep-husserl-3] §89 sets the noematic sense apart from the thing: the tree itself can burn down and be resolved into its chemical elements, but the sense of the perception cannot burn and has no real properties.[^ideen-1]
 
 ## Time, self, body, others
 
-Lectures of 1905, published in 1928, ask how we can hear a melody and not just one note after another.[^sep-husserl-1][^sep-husserl-4] Husserl answers that each phase of consciousness joins a primal impression of the present note with a retention of the notes just past and a protention of what is about to come; retention is not memory, for the past notes are still heard.[^sep-husserl-4] The first edition of *Logical Investigations* found no pure ego, a view close to that of [Hume](hume.md); the second edition (1913) accepts one, as the bare subject of experience.[^sep-husserl-4][^iep-phenom-5c] Lectures of 1907 argue that things appear in perspective only to an embodied subject, and Husserl separates the body as lived (*Leib*) from the body as one object among others (*Körper*).[^sep-husserl-5] Empathy, he holds, lets us experience [other](../concepts/the-other.md) subjects and not merely infer them, though never their experience as they themselves live it.[^sep-husserl-5] [*Cartesian Meditations*](../works/cartesian-meditations.md) (1931, §61) holds that objectivity is constituted intersubjectively.[^sep-husserl-5]
+Lectures of 1905, published in 1928, ask how we can hear a melody and not just one note after another.[^sep-husserl-1][^sep-husserl-4] Husserl answers that each phase of consciousness joins a primal impression of the present note with a retention of the notes just past and a protention of what is about to come; retention is not memory, for the past notes are still heard.[^sep-husserl-4] The first edition of *Logical Investigations* found no pure ego, a view close to that of [Hume](hume.md); the second edition (1913) accepts one, as the bare subject of experience.[^sep-husserl-4][^iep-phenom-5c] Lectures of 1907 already stress embodiment; Husserl argues that things appear in perspective only to an embodied subject, and he separates the body as lived (*Leib*) from the body as one object among others (*Körper*).[^sep-husserl-5] Empathy, he holds, lets us experience [other](../concepts/the-other.md) subjects and not merely infer them, though never their experience as they themselves live it.[^sep-husserl-5] [*Cartesian Meditations*](../works/cartesian-meditations.md) (1931, §61) holds that objectivity is constituted intersubjectively.[^sep-husserl-1][^sep-husserl-5]
 
 ## The lifeworld
 
@@ -180,7 +182,7 @@ Lectures of 1905, published in 1928, ask how we can hear a melody and not just o
 
 ## Debates
 
-**What kind of idealism?** Ingarden and Philipse read Husserl as a reductive idealist for whom all being derives from consciousness; Ingarden, his student, disputed the point with him from 1918 to 1938.[^sep-husserl-3][^sep-ingarden-2-1][^iep-husserl-2] Willard and D. W. Smith find no more than a defence of ideality and of the role of ideal meaning.[^sep-husserl-3] Carr, Crowell and Thomasson hold that the reduction concerns the meaning of the world, not its being, and makes no first-order claim about objects.[^sep-husserl-3] Zahavi answers that Husserl counted metaphysical questions as part of phenomenology and denied that the world is independent of actually existing consciousness.[^sep-husserl-3] Joel Smith finds some reason to read *Ideas I* §46 as a phenomenalism that turns talk of unperceived things into talk of possible perceptions.[^iep-phenom-4d] Husserl himself claimed in 1931 that his [idealism](../schools/idealism.md) lay beyond the usual dispute with realism and did not deny that the real world exists.[^iep-husserl-2]
+**What kind of idealism?** Ingarden and Philipse read Husserl as a reductive idealist for whom all being derives from consciousness; Ingarden, his student, disputed the point with him from 1918 to 1938.[^sep-husserl-3][^sep-ingarden-2-1][^iep-husserl-2] Willard finds in Husserl's idealism only the claim that ideality is irreducible; D. W. Smith, only the dependence of intentional directedness on ideal meaning.[^sep-husserl-3] Carr, Crowell and Thomasson hold that Husserl's method concerns the meaning of the world, not its being, and that his idealism makes no first-order claim about the nature of objects.[^sep-husserl-3] Zahavi answers that Husserl counted metaphysical questions as part of phenomenology and denied that the world is independent of actually existing consciousness.[^sep-husserl-3] Joel Smith finds some reason to read *Ideas I* §46 as a phenomenalism that turns talk of unperceived things into talk of possible perceptions.[^iep-phenom-4d] Husserl himself claimed in 1931 that his [idealism](../schools/idealism.md) lay beyond the usual dispute with realism and did not deny that the real world exists.[^iep-husserl-2]
 
 **Realist first, idealist later?** Ingarden argued that Husserl began as a realist and gave the position up; Stein reported that his students were surprised by the idealist passages of *Ideas I*.[^iep-husserl-2] Fink saw one consistent development from *Ideas I* onward, and Husserl said that he had always meant to be a transcendental idealist.[^iep-husserl-2]
 
@@ -188,13 +190,13 @@ Lectures of 1905, published in 1928, ask how we can hear a melody and not just o
 
 **Was the turn against psychologism Frege's doing?** Many commentators say that Frege's review caused it; Mohanty, from the correspondence, argues that it grew out of Husserl's own thinking.[^iep-husserl-2]
 
-**Do the arguments of the *Prolegomena* work?** Schlick and Natorp charged Husserl with begging the question; Sigwart called truths that hold apart from any thinker "mythology"; Wundt saw a circle between self-evidence and the validity of logical laws.[^sep-psychologism-6]
+**Do the arguments of the *Prolegomena* work?** Schlick charged Husserl with begging the question, and Natorp hinted at the same charge; Sigwart called it "sheer mythology" to posit sentences as independent essences, apart from any thinking subject; Wundt saw a circle between self-evidence and the validity of logical laws.[^sep-psychologism-6]
 
 **Heidegger and Sartre.** Heidegger is commonly said to reject the epoché, since for him our basic relation to the world is practical and not a belief that could be suspended; he redefined the reduction as the move from a being to its being and called his own work [fundamental ontology](../concepts/fundamental-ontology.md).[^iep-phenom-2d][^iep-phenom-1] [Sartre](sartre.md) argued that the ego is an object of reflection, not a transcendental subject; Reynolds and Renaudie note that the Fifth Logical Investigation of 1901 had reasoned in the same way.[^sep-sartre-2]
 
 ## Open problems
 
-The analysis of time ends in an absolute consciousness that constitutes time without being in time, and Husserl admits that names for it are lacking.[^iep-phenom-6c] Once tradition and history enter the transcendental sphere, the position has to counter the threat of historicism and cultural relativism.[^sep-husserl-5] The account of empathy wavers between calling it a perception of the other and denying it the originality of perception.[^sep-husserl-5] Interpreters disagree on whether Husserl was an instrumentalist about the unobservable entities of physics.[^sep-husserl-6] The manuscripts still being published in *Husserliana* have already forced the revision of widespread interpretations.[^sep-husserl-1]
+The analysis of time ends in an absolute consciousness that constitutes time without being in time, and Husserl admits that names for it are lacking.[^iep-phenom-6c] Once tradition and history enter the transcendental sphere, the position must guard against historicism and cultural relativism.[^sep-husserl-5] The account of empathy wavers between calling it a perception of the other and denying it the originality of self-experience.[^sep-husserl-5] Interpreters disagree on whether Husserl was an instrumentalist about the unobservable entities that theories postulate.[^sep-husserl-6] The manuscripts still being published in *Husserliana* have already forced the revision of widespread interpretations.[^sep-husserl-1]
 
 [^sep-husserl]: Zahavi, "Edmund Husserl", SEP, introduction.
 [^sep-husserl-1]: Zahavi, "Edmund Husserl", SEP, section 1.
@@ -228,4 +230,4 @@ The analysis of time ends in an absolute consciousness that constitutes time wit
 [^sep-sartre-2]: Reynolds and Renaudie, "Jean-Paul Sartre", SEP, section 2.
 [^lu-prolegomena]: Husserl, *Logische Untersuchungen*, first part, *Prolegomena zur reinen Logik* (1900), §22, pp. 68–69 of the first edition (the calculating machine; ideal and real laws). German text; the summary is the drafter's.
 [^lu-2]: Husserl, *Logische Untersuchungen*, second part (1901), Einleitung, §2, p. 7 of the first edition. German text.
-[^ideen-1]: Husserl, *Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie*, first book (1913), §24 (pp. 43–44), §32 (pp. 56–57), §49 (pp. 91–92) and §89 (p. 184). German text; the summaries are the drafter's.
+[^ideen-1]: Husserl, *Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie*, first book (1913), §24 (pp. 43–44), §32 (pp. 56–57), §49 (pp. 91–92) and §89 (p. 184); the pages are those of the printing of 1922. German text; the summaries are the drafter's.
