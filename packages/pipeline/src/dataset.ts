@@ -37,9 +37,9 @@ import { entityIdOf, renderDepth } from "./render.ts";
 import { WIKIMEDIA_DIRECTORY, type Wikimedia } from "./wikimedia.ts";
 
 /** Change this when the builder changes what it writes, so that every database is rebuilt. */
-export const BUILDER_VERSION = "1";
+export const BUILDER_VERSION = "2";
 /** A thinker belongs to the era that holds this many years after the birth. */
-export const ERA_OFFSET = 40;
+export const ERA_OFFSET = 45;
 
 const MEDIA_TYPES: Record<string, string> = {
   ".jpg": "image/jpeg",

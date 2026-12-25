@@ -21,7 +21,7 @@ committed in `content/wikimedia/`, so a start needs no network.
 - **AC-004-04** A link to another concept becomes a link to that entity in the language of the text. A web link opens in a new tab.
 - **AC-004-05** An edge runs the way the idea travels: "Kant was influenced by Hume" runs from Hume to Kant. An edge whose sources are all of the kind `wikidata` is marked unverified.
 - **AC-004-06** Every entity has a position. The same content gives the same positions on every run, and thinkers stand from left to right in the order of their birth.
-- **AC-004-07** A thinker gets the era that holds the year 40 years after the birth.
+- **AC-004-07** A thinker gets the era that holds the year 45 years after the birth.
 - **AC-004-08** A stub, and an entity without a translation, gets its title and description in Spanish and French from Wikidata.
 - **AC-004-09** Each depth states its number of words and its reading time at 220 words a minute.
 - **AC-004-10** `philo ingest <content>` stores, for each entity with a Wikidata id and each language, the label, the description and the Wikipedia summary with its page, revision and licence. An entity that fails keeps what was stored before.

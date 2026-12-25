@@ -196,7 +196,7 @@ describe("the dataset", () => {
     );
   });
 
-  it("AC-004-07 gives a thinker the era that holds the year 40 years after the birth", () => {
+  it("AC-004-07 gives a thinker the era that holds the year 45 years after the birth", () => {
     expect(entity("en", "thinkers/kant").era).toEqual({
       id: "eras/early-modern",
       label: "Early modern philosophy",
