@@ -1,30 +1,107 @@
 // The API as a value: `createApp` takes a store and gives a Hono application. The web server
-// mounts it under its own port, and `server.ts` runs it alone. Decision: docs/adr/0007-api.md
+// mounts it under its own port, and `server.ts` runs it alone. It only reads.
+// Decision: docs/adr/0007-api.md. Spec: specs/005-api.md
 
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
-import type { Store } from "./store.ts";
+import {
+  CANONICAL_LANGUAGE,
+  ENTITY_DIRECTORIES,
+  entityDocument,
+  graphDocument,
+  LANGUAGES,
+} from "@philo-graph/schema";
+import type { Store } from "@philo-graph/store";
 
 export const healthSchema = z
   .object({
     status: z.literal("ok"),
-    version: z.string().openapi({ example: "0.1.0" }),
+    version: z.string().openapi({ example: "0.2.0" }),
     store: z.object({
       engine: z.string().openapi({ example: "PostgreSQL" }),
       version: z.string().openapi({ example: "19.0" }),
-      concepts: z.number().int().nonnegative(),
+      dataset: z
+        .string()
+        .nullable()
+        .openapi({ description: "The version of the dataset, or null when the database is empty." }),
+      entities: z.number().int().nonnegative(),
+      edges: z.number().int().nonnegative(),
     }),
   })
   .openapi("Health");
 export type Health = z.infer<typeof healthSchema>;
 
-export const errorSchema = z.object({ error: z.string() }).openapi("Error");
+export const errorSchema = z
+  .object({ error: z.enum(["not_found", "bad_request", "no_dataset", "internal"]) })
+  .openapi("Error");
+
+const json = <T extends z.ZodType>(description: string, schema: T) => ({
+  description,
+  content: { "application/json": { schema } },
+});
+const language = z
+  .enum(LANGUAGES)
+  .default(CANONICAL_LANGUAGE)
+  .openapi({ param: { name: "lang", in: "query" }, example: "es" });
+const failures = {
+  400: json("The request is not valid.", errorSchema),
+  404: json("There is no such thing.", errorSchema),
+};
 
 const healthRoute = createRoute({
   method: "get",
   path: "/api/health",
   summary: "Is the platform up, and what does the store hold?",
+  responses: { 200: json("The platform is up.", healthSchema) },
+});
+
+const graphRoute = createRoute({
+  method: "get",
+  path: "/api/graph",
+  summary: "Every node and every edge, with the labels of one language.",
+  request: { query: z.object({ lang: language }) },
   responses: {
-    200: { description: "The platform is up.", content: { "application/json": { schema: healthSchema } } },
+    200: json("The graph.", graphDocument),
+    400: failures[400],
+    503: json("The database holds no dataset yet.", errorSchema),
+  },
+});
+
+const entityRoute = createRoute({
+  method: "get",
+  path: "/api/entities/{directory}/{slug}",
+  summary: "One entity: its facts, its texts at three depths, its sources and its links.",
+  request: {
+    params: z.object({
+      directory: z
+        .enum(Object.values(ENTITY_DIRECTORIES) as [string, ...string[]])
+        .openapi({ example: "thinkers" }),
+      slug: z
+        .string()
+        .regex(/^[a-z0-9][a-z0-9-]*$/)
+        .openapi({ example: "kant" }),
+    }),
+    query: z.object({ lang: language }),
+  },
+  responses: { 200: json("The entity.", entityDocument), ...failures },
+});
+
+const assetRoute = createRoute({
+  method: "get",
+  path: "/api/assets/{kind}/{directory}/{file}",
+  summary: "An image of the bundle, such as a portrait.",
+  request: {
+    params: z.object({
+      kind: z.string().openapi({ example: "images" }),
+      directory: z.string().openapi({ example: "thinkers" }),
+      file: z.string().openapi({ example: "kant.jpg" }),
+    }),
+  },
+  responses: {
+    200: {
+      description: "The image.",
+      content: { "image/*": { schema: z.string().openapi({ format: "binary" }) } },
+    },
+    404: failures[404],
   },
 });
 
@@ -35,11 +112,44 @@ export interface AppOptions {
 }
 
 export function createApp({ store, version }: AppOptions): OpenAPIHono {
-  const app = new OpenAPIHono();
+  const app = new OpenAPIHono({
+    // A request that does not fit its route: one short code, not the inner words of the validator.
+    defaultHook: (result, context) => {
+      if (!result.success) {
+        const missing = result.target === "param";
+        return context.json({ error: missing ? "not_found" : "bad_request" } as const, missing ? 404 : 400);
+      }
+      return undefined;
+    },
+  });
 
   app.openapi(healthRoute, async (context) =>
     context.json({ status: "ok" as const, version, store: await store.info() }, 200),
   );
+
+  app.openapi(graphRoute, async (context) => {
+    const graph = await store.graph(context.req.valid("query").lang);
+    if (graph === undefined) return context.json({ error: "no_dataset" } as const, 503);
+    return context.json(graph, 200);
+  });
+
+  app.openapi(entityRoute, async (context) => {
+    const { directory, slug } = context.req.valid("param");
+    const entity = await store.entity(`${directory}/${slug}`, context.req.valid("query").lang);
+    if (entity === undefined) return context.json({ error: "not_found" } as const, 404);
+    return context.json(entity, 200);
+  });
+
+  app.openapi(assetRoute, async (context) => {
+    const { kind, directory, file } = context.req.valid("param");
+    const asset = await store.asset(`${kind}/${directory}/${file}`);
+    if (asset === undefined) return context.json({ error: "not_found" } as const, 404);
+    // The dataset never changes an image in place: a new image is a new database.
+    return context.body(new Uint8Array(asset.bytes), 200, {
+      "content-type": asset.mediaType,
+      "cache-control": "public, max-age=31536000, immutable",
+    }) as never;
+  });
 
   app.doc31("/api/openapi.json", {
     openapi: "3.1.0",

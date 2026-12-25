@@ -12,11 +12,14 @@
     "start": "node src/server.ts"
   },
   "dependencies": {
-    "@electric-sql/pglite": "0.6.4",
     "@hono/node-server": "2.1.13",
     "@hono/zod-openapi": "1.6.5",
     "@philo-graph/schema": "workspace:*",
+    "@philo-graph/store": "workspace:*",
     "hono": "5.0.5",
     "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@philo-graph/pipeline": "workspace:*"
   }
 }

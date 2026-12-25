@@ -30,7 +30,7 @@ function Home() {
           {health.store.engine} {health.store.version}
         </dd>
         <dt>{t.concepts}</dt>
-        <dd>{health.store.concepts}</dd>
+        <dd>{health.store.entities}</dd>
       </dl>
     </main>
   );
