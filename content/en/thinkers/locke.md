@@ -20,6 +20,7 @@ sources:
   - { id: sep-locke-3, resource: "https://plato.stanford.edu/entries/locke/#LockMajoWorkEduc", title: "John Locke (Stanford Encyclopedia of Philosophy), section 3: Locke's major works on education", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
   - { id: sep-locke-4, resource: "https://plato.stanford.edu/entries/locke/#TwoTreaGove", title: "John Locke (Stanford Encyclopedia of Philosophy), section 4: The Two Treatises of Government", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
   - { id: sep-locke-4-1, resource: "https://plato.stanford.edu/entries/locke/#SecoTreaGove", title: "John Locke (Stanford Encyclopedia of Philosophy), section 4.1: The Second Treatise of Government", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
+  - { id: sep-locke-4-2, resource: "https://plato.stanford.edu/entries/locke/#HumaNatuGodsPurp", title: "John Locke (Stanford Encyclopedia of Philosophy), section 4.2: Human nature and God's purposes", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
   - { id: sep-locke-4-3, resource: "https://plato.stanford.edu/entries/locke/#OfWarSlav", title: "John Locke (Stanford Encyclopedia of Philosophy), section 4.3: Of war and slavery", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
   - { id: sep-locke-4-5, resource: "https://plato.stanford.edu/entries/locke/#SociContTheo", title: "John Locke (Stanford Encyclopedia of Philosophy), section 4.5: The social contract theory", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
   - { id: sep-locke-5, resource: "https://plato.stanford.edu/entries/locke/#LockReliTole", title: "John Locke (Stanford Encyclopedia of Philosophy), section 5: Locke and religious toleration", x-philo-author: "William Uzgalis", x-philo-kind: encyclopedia }
@@ -71,7 +72,9 @@ sources:
   - { id: treatise-19, resource: "https://www.gutenberg.org/files/7370/7370-h/7370-h.htm#CHAPTER_XIX", title: "Second Treatise of Government, chapter XIX: Of the dissolution of government (Project Gutenberg)", x-philo-author: "John Locke", x-philo-kind: primary }
   - { id: letter, resource: "https://en.wikisource.org/wiki/A_Letter_Concerning_Toleration", title: "A Letter Concerning Toleration, 1689 (Wikisource)", x-philo-author: "John Locke", x-philo-kind: primary }
   - { id: carolina, resource: "https://avalon.law.yale.edu/17th_century/nc05.asp", title: "The Fundamental Constitutions of Carolina, 1 March 1669, article 110 (Avalon Project, Yale Law School)", x-philo-kind: primary }
-generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T01:54:57Z" }
+generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:51:13Z" }
+verified:
+  - { by: "citation-checker/claude-fable-5-2", at: "2026-12-25T11:51:31Z" }
 x-philo-wikidata: Q9353
 x-philo-born: 1632
 x-philo-died: 1704
@@ -90,16 +93,16 @@ x-philo-edges:
   - type: member_of
     target: /schools/liberalism.md
     sources: [sep-liberalism-1-1, sep-enlightenment-2-1]
-    note: The sources call Locke a paradigmatic liberal and the Second Treatise the classical source of modern liberal political theory.
+    note: The sources count Locke among the "paradigmatic liberals" and call the Second Treatise the "classical source" of modern liberal political theory.
   - type: member_of
     target: /schools/age-of-enlightenment.md
     sources: [sep-locke-influence, sep-enlightenment-1-2, sep-enlightenment]
     contested: true
-    note: Peter Gay calls Locke the founder of the Enlightenment in education as in much else; Bristow calls the Essay a foundational text of the Enlightenment but lists Locke among the earlier thinkers who prepared the eighteenth-century movement.
+    note: Peter Gay calls Locke "the founder of the Enlightenment in education as in much else"; Bristow calls the Essay a foundational text of the Enlightenment but counts Locke among the earlier thinkers whose work is needed to understand the eighteenth-century movement.
   - type: criticised
     target: /thinkers/descartes.md
-    sources: [sep-locke-1-1, sep-locke-2, sep-locke-2-2]
-    note: Locke denies the innate knowledge that Descartes accepts and rejects the Cartesian definition of body as extension alone.
+    sources: [sep-locke-1-1, sep-locke-2-2]
+    note: Uzgalis says that Locke was critical of the rationalism of Descartes, and that he denies the Cartesian view that body is extension alone.
   - type: develops
     target: /terms/tabula-rasa.md
     sources: [essay-2-1, sep-locke-2-2]
@@ -119,7 +122,7 @@ x-philo-edges:
   - type: develops
     target: /concepts/natural-rights.md
     sources: [treatise-2, sep-locke-4]
-    note: Second Treatise §6 says that no one ought to harm another in his life, health, liberty or possessions.
+    note: Second Treatise §6 says that "no one ought to harm another in his life, health, liberty, or possessions".
   - type: develops
     target: /concepts/social-contract.md
     sources: [treatise-8, sep-locke-4-5]
@@ -144,37 +147,37 @@ x-philo-resources:
 
 # Intro
 
-John Locke (1632–1704) was an English philosopher and physician.[^sep-locke][^sep-locke-1-1] In [*An Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md) he argues that nobody is born with knowledge: the mind starts like "white paper", and all its ideas come from experience.[^essay-2-1][^sep-locke-2] Someone who has never tasted a pineapple, he says, has no idea of its taste.[^essay-2-1] This view is called [empiricism](../schools/empiricism.md).[^iep-locke] In politics he holds that people are by nature free and equal, that governments exist by their consent to protect life, liberty and property, and that a government which fails to do so may be replaced.[^sep-locke-political] He also argued that the state must not use force to bring people to a religion.[^sep-locke-political]
+John Locke (1632–1704) was an English philosopher and physician.[^sep-locke][^iep-locke-1] In [*An Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md) he argues that nobody is born with knowledge: the mind starts like "white paper", and all its ideas come from experience.[^essay-2-1][^sep-locke-2] Someone who has never tasted a pineapple, he says, has no idea of its taste.[^essay-2-1] This view is called [empiricism](../schools/empiricism.md).[^iep-locke] In politics he holds that people are by nature free and equal, that governments exist by their consent to protect life, liberty and property, and that a government which fails to do so may be replaced.[^sep-locke-political] He also argued that the state must not use force to bring people to a religion.[^sep-locke-political]
 
 # Medium
 
 ## Life
 
-Locke was born at Wrington in the west of England, studied and held academic posts at Christ Church, Oxford, and trained in medicine.[^sep-locke-1-1][^iep-locke-1] In 1667 he joined the London household of Lord Ashley, later Earl of Shaftesbury, as physician and secretary, and through him held posts concerned with trade and the American colonies.[^sep-locke-1-1][^sep-locke-1-2] Shaftesbury became a leader of the opposition, and Locke spent 1683 to 1689 in exile in Holland.[^sep-locke-4][^sep-locke-1-2] After his return he published the [*Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md) and, without his name, the [*Two Treatises of Government*](../works/two-treatises-of-government.md) and [*A Letter Concerning Toleration*](../works/a-letter-concerning-toleration.md).[^sep-locke-1-3]
+Locke was born at Wrington in the west of England, studied and held academic posts at Christ Church, Oxford, and trained in medicine.[^sep-locke-1-1][^iep-locke-1] In 1667 he joined the London household of Lord Ashley, later Earl of Shaftesbury, as physician and secretary, and through him held posts concerned with trade and the American colonies.[^sep-locke-1-1][^sep-locke-1-2][^iep-locke-1] Shaftesbury became a leader of the opposition, and Locke spent 1683 to 1689 in exile in Holland.[^sep-locke-4][^sep-locke-1-2] After his return he published the [*Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md) and, without his name, the [*Two Treatises of Government*](../works/two-treatises-of-government.md); [*A Letter Concerning Toleration*](../works/a-letter-concerning-toleration.md) also appeared, in translation and without his name.[^sep-locke-1-3]
 
 ## Experience and knowledge
 
 The *Essay* sets out to find the limits of human understanding.[^sep-locke-2] Book I denies that any principle is innate: if one were, children would be aware of it, and they are not.[^essay-1-2][^sep-locke-2-1] Book II describes the mind as "white paper", the [tabula rasa](../terms/tabula-rasa.md) or blank slate, which gets all its ideas from sensation and from reflection on its own operations.[^essay-2-1][^sep-locke-2-2] The mind receives simple ideas passively and combines them into complex ones.[^sep-locke-2] Many count Locke the founder of British [empiricism](../schools/empiricism.md); unlike [Descartes](descartes.md), whose "way of ideas" he adopted, he denied innate knowledge.[^iep-locke][^sep-locke-1-1][^sep-locke-2] The *Essay* is counted among the foundational texts of the [Enlightenment](../schools/age-of-enlightenment.md).[^sep-enlightenment-1-2]
 
-Bodies have [primary qualities](../concepts/primary-and-secondary-qualities.md), such as solidity, extension, figure and motion, which our ideas resemble, and secondary qualities, such as colour and taste, which are only powers to produce sensations in us.[^essay-2-8] A [person](../concepts/personal-identity.md) stays the same over time as far as consciousness reaches back to past actions, whatever becomes of soul or body.[^sep-locke-identity-1] Knowledge is the perception of the agreement or disagreement of ideas; it is certain in mathematics and morality, but of bodies, whose real essence is hidden, we mostly have probable opinion.[^sep-locke-2-4]
+Bodies have [primary qualities](../concepts/primary-and-secondary-qualities.md), such as solidity, extension, figure and motion, which our ideas resemble, and secondary qualities, such as colour and taste, which are only powers to produce sensations in us.[^essay-2-8] A [person](../concepts/personal-identity.md) stays the same over time as far as consciousness reaches back to past actions, whatever becomes of soul or body.[^sep-locke-identity-1] Knowledge is the perception that ideas agree or disagree; it is certain in mathematics and morality, but of bodies, whose real essence is hidden, we mostly have probable opinion.[^sep-locke-2-4]
 
 ## Government and toleration
 
-The second *Treatise* begins with a [state of nature](../concepts/state-of-nature.md), in which people are free and equal under a law of nature that reason teaches.[^treatise-2] By that law no one may harm another's life, health, liberty or possessions; these are [natural rights](../concepts/natural-rights.md), held before any government exists.[^treatise-2][^sep-locke-4] A person owns his labour, and so owns what he mixes it with, at least where nothing spoils and enough is left for others.[^treatise-5] Because everyone in the state of nature is judge in his own case, people agree to form a community and to be bound by its majority: Locke's [social contract](../concepts/social-contract.md).[^treatise-2][^treatise-8][^sep-locke-4-5] Government holds its power in trust, and if it attacks the lives, liberties or estates of the people, they may replace it.[^treatise-13][^treatise-19] The work is counted as the classical source of modern [liberal](../schools/liberalism.md) political theory.[^sep-enlightenment-2-1]
+The second *Treatise* starts from a [state of nature](../concepts/state-of-nature.md), in which people are free and equal under a law of nature that reason teaches.[^treatise-2] By that law no one may harm another's life, health, liberty or possessions; these are [natural rights](../concepts/natural-rights.md), held before any government exists.[^treatise-2][^sep-locke-4-2] A person owns his labour, and so owns what he mixes it with, at least where nothing spoils and enough is left for others.[^treatise-5] Because everyone in the state of nature is judge in his own case, people agree to form a community and to be bound by its majority: Locke's [social contract](../concepts/social-contract.md).[^treatise-2][^treatise-8][^sep-locke-4-5] Government holds its power in trust, and if it attacks the lives, liberties or estates of the people, they may replace it.[^treatise-13][^treatise-19] Bristow calls the second *Treatise* the "classical source" of modern [liberal](../schools/liberalism.md) political theory.[^sep-enlightenment-2-1]
 
 The *Letter* argues that the state exists to protect civil interests and has no authority over souls, since belief cannot be forced.[^letter] It refuses toleration to atheists and, as commentators read it, to Catholics.[^letter][^sep-locke-5]
 
 ## Critics
 
-[Leibniz](leibniz.md) answered the attack on innate knowledge in his [*New Essays*](../works/new-essays-on-human-understanding.md).[^sep-rationalism-empiricism-3] Berkeley argued that if we perceive only ideas we cannot know an external world, and that the distinction between primary and secondary qualities is untenable.[^sep-locke-influence] Thomas Reid objected that an identity resting on memory leads to contradiction.[^sep-locke-identity-3] Jonas Proast replied to the *Letter* that force can bring people to the truth indirectly.[^sep-locke-political-7] C. B. Macpherson read the theory of property as a defence of unlimited accumulation; James Tully and others reject that reading.[^sep-locke-political-3]
+[Leibniz](leibniz.md) answered the attack on innate knowledge in his [*New Essays*](../works/new-essays-on-human-understanding.md).[^sep-rationalism-empiricism-3] Berkeley argued that if we perceive only ideas we cannot know an external world, and that the line between primary and secondary qualities cannot be defended.[^sep-locke-influence] Thomas Reid objected that an identity resting on memory leads to contradiction.[^sep-locke-identity-3] Jonas Proast replied to the *Letter* that force can bring people to the truth indirectly.[^sep-locke-political-7] C. B. Macpherson read the theory of property as a defence of unlimited accumulation; James Tully and others reject that reading.[^sep-locke-political-3]
 
-Locke was secretary to the proprietors of Carolina, whose constitution gave every freeman "absolute power and authority over his negro slaves".[^sep-locke-1-2][^carolina] How far he was responsible for that clause, and how his conduct fits a theory that condemns absolute power, is disputed.[^sep-locke-notes][^sep-locke-4-3]
+Locke was secretary to the proprietors of Carolina, whose constitution gave every freeman "absolute power and authority over his negro slaves".[^sep-locke-1-2][^carolina] How far he was responsible for that clause, and whether his conduct contradicts his political theory, is disputed.[^sep-locke-notes][^sep-locke-4-3]
 
 # Deep
 
 ## Life and writings
 
-Locke was born in 1632 at Wrington.[^sep-locke-1-1] At Oxford he studied medicine and was guided in science by Robert Boyle.[^sep-locke-1-1] He adopted the "way of ideas" of [Descartes](descartes.md) but was critical of his [rationalism](../schools/rationalism.md).[^sep-locke-1-1] From 1667 he lived in London as physician and secretary to Lord Ashley, later Earl of Shaftesbury, a leader of the opposition party.[^sep-locke-1-1][^sep-locke-4] In 1683 he went into exile in Holland; he returned in 1689 and published the [*Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md) and, anonymously, the [*Two Treatises of Government*](../works/two-treatises-of-government.md) and [*A Letter Concerning Toleration*](../works/a-letter-concerning-toleration.md); [*Some Thoughts Concerning Education*](../works/some-thoughts-concerning-education.md) followed in 1693.[^sep-locke-1-2][^sep-locke-1-3][^sep-locke-3] He died in 1704.[^sep-locke-1-3]
+Locke was born in 1632 at Wrington.[^sep-locke][^sep-locke-1-1] At Oxford he studied medicine and was guided in science by Robert Boyle.[^sep-locke-1-1] He adopted the "way of ideas" of [Descartes](descartes.md) but was critical of his [rationalism](../schools/rationalism.md).[^sep-locke-1-1] From 1667 he lived in London as physician and secretary to Lord Ashley, later Earl of Shaftesbury, a leader of the opposition party.[^sep-locke-1-1][^sep-locke-4][^iep-locke-1] In 1683 he went into exile in Holland; he returned in 1689 and published the [*Essay Concerning Human Understanding*](../works/an-essay-concerning-human-understanding.md) and, anonymously, the [*Two Treatises of Government*](../works/two-treatises-of-government.md); [*A Letter Concerning Toleration*](../works/a-letter-concerning-toleration.md) appeared anonymously in translation, and [*Some Thoughts Concerning Education*](../works/some-thoughts-concerning-education.md) followed in 1693.[^sep-locke-1-2][^sep-locke-1-3][^sep-locke-3] He died in 1704.[^sep-locke-1-3]
 
 ## The Essay against innate principles
 
@@ -200,19 +203,19 @@ Book III holds that words "in their primary or immediate signification, stand fo
 
 ## Knowledge and its limits
 
-Book IV defines knowledge as the perception of the "agreement, or disagreement and repugnancy of any of our ideas" (IV.i.2).[^essay-4-1] It has three degrees: intuitive, as that white is not black; demonstrative, which needs proofs; and sensitive, of "the particular existence of finite beings without us" (IV.ii.1–2, 14).[^essay-4-2] Morality is demonstrable like mathematics: "Where there is no property there is no injustice" is as certain as any demonstration in Euclid (IV.iii.18).[^essay-4-3] Of the properties of bodies, experience gives only "judgment and opinion, not knowledge and certainty" (IV.xii.10).[^essay-4-12] Beyond knowledge lies probability, where assent should be proportioned to the evidence.[^sep-locke-2-5][^sep-locke-2-6]
+Book IV defines knowledge as the perception of the "agreement, or disagreement and repugnancy of any of our ideas" (IV.i.2).[^essay-4-1] It has three degrees: intuitive, as that white is not black; demonstrative, which needs proofs; and sensitive, of "the particular existence of finite beings without us" (IV.ii.1–3, 14).[^essay-4-2] Morality is demonstrable like mathematics: "Where there is no property there is no injustice" is as certain as any demonstration in Euclid (IV.iii.18).[^essay-4-3] Of the properties of bodies, experience gives only "judgment and opinion, not knowledge and certainty" (IV.xii.10).[^essay-4-12] Beyond knowledge lies probability, where assent should be proportioned to the evidence.[^sep-locke-2-5][^sep-locke-2-6]
 
 Locke himself raises the objection that knowledge confined to our own ideas might be "building a castle in the air" (IV.iv.1), and answers that simple ideas, which the mind cannot make, must be produced by things acting on it (IV.iv.4).[^essay-4-4]
 
 ## State of nature and property
 
-The *Two Treatises* were written during the Exclusion Crisis, about 1681, not to justify the revolution of 1688.[^sep-locke-4] The first attacks Robert Filmer's claim that kings inherit absolute authority from Adam.[^sep-locke-4][^sep-enlightenment-2-1] The second begins from the [state of nature](../concepts/state-of-nature.md), "a state of perfect freedom" and equality "within the bounds of the law of nature" (§4).[^treatise-2] That law is reason, which teaches that "no one ought to harm another in his life, health, liberty, or possessions" (§6).[^treatise-2] These are [natural rights](../concepts/natural-rights.md), held before any government exists.[^sep-locke-4] Against Hobbes, Locke separates the state of nature from the state of war (§19).[^treatise-3][^sep-locke-4-3] Its defect is that everyone is judge in his own case (§13).[^treatise-2]
+The *Two Treatises* were written during the Exclusion Crisis, about 1681, not to justify the revolution of 1688.[^sep-locke-4] The first attacks Robert Filmer's claim that kings inherit absolute authority from Adam.[^sep-locke-4][^sep-enlightenment-2-1] The second begins from the [state of nature](../concepts/state-of-nature.md), "a state of perfect freedom" and equality "within the bounds of the law of nature" (§4).[^treatise-2] That law is reason, which teaches that "no one ought to harm another in his life, health, liberty, or possessions" (§6).[^treatise-2] These are [natural rights](../concepts/natural-rights.md), held before any government exists.[^sep-locke-4-2] Against Hobbes, Locke separates the state of nature from the state of war (§19).[^treatise-3][^sep-locke-4-3] Its defect is that everyone is judge in his own case (§13).[^treatise-2]
 
 The earth is given in common, but "every man has a property in his own person", and what he has "mixed his labour with" becomes his, "at least where there is enough, and as good, left in common for others" (§27).[^treatise-5] No one may take more than he can use before it spoils (§31).[^treatise-5] Money, which does not spoil and has its value by consent, permits unequal possessions (§50).[^treatise-5]
 
 ## Consent, government and resistance
 
-No one can be subjected to political power "without his own consent" (§95).[^treatise-8] People unite into one community and are bound by its majority: this is Locke's [social contract](../concepts/social-contract.md) (§§95–97).[^treatise-8][^sep-locke-4-5] Their aim is "the mutual preservation of their lives, liberties and estates, which I call by the general name, property" (§123).[^treatise-9] Only express consent makes a full member; holding land or travelling on the highway is tacit consent, which obliges obedience (§§119, 122).[^treatise-8] Locke distinguishes legislative, executive and "federative" (war, peace and alliances) powers (§§143–146).[^treatise-12] The legislative is supreme, yet "only a fiduciary power to act for certain ends", and the people keep "a supreme power to remove or alter" it (§149).[^treatise-13] With no judge on earth, the people may "appeal to heaven" (§168); Locke expects this only after "a long train of abuses" (§225).[^treatise-14][^treatise-19] The *Second Treatise* is counted the classical source of modern [liberal](../schools/liberalism.md) political theory.[^sep-enlightenment-2-1]
+No one can be subjected to political power "without his own consent" (§95).[^treatise-8] People unite into one community and are bound by its majority: this is Locke's [social contract](../concepts/social-contract.md) (§§95–97).[^treatise-8][^sep-locke-4-5] Their aim is "the mutual preservation of their lives, liberties and estates, which I call by the general name, property" (§123).[^treatise-9] Only express consent makes a full member; holding land or travelling on the highway is tacit consent, which obliges obedience (§§119, 122).[^treatise-8] Locke distinguishes legislative, executive and "federative" (war, peace and alliances) powers (§§143–146).[^treatise-12] The legislative is supreme, yet "only a fiduciary power to act for certain ends", and the people keep "a supreme power to remove or alter" it (§149).[^treatise-13] With no judge on earth, the people may "appeal to heaven" (§168); Locke expects this only after "a long train of abuses" (§225).[^treatise-14][^treatise-19] Bristow calls the *Second Treatise* the "classical source" of modern [liberal](../schools/liberalism.md) political theory.[^sep-enlightenment-2-1]
 
 ## Toleration
 
@@ -236,7 +239,7 @@ In the *Letter* a commonwealth is "a society of men constituted only for the pro
 
 ## Open problems
 
-Locke never produced the demonstrative morality that he thought possible, though William Molyneux pressed him to.[^sep-locke-2-3] Nor did he deduce the law of nature in full from first premises.[^sep-locke-political-1] It is unclear how sensitive knowledge, which relates an idea to a thing, fits a definition of knowledge as a relation between ideas.[^iep-locke-2e]
+Locke never produced the demonstrative morality that he thought possible, though William Molyneux pressed him to.[^sep-locke-2-3] Nor did he deduce the law of nature in full from first premises.[^sep-locke-political-1] It is unclear how sensitive knowledge, which seems to relate an idea to a thing, fits a definition of knowledge as a relation between ideas.[^iep-locke-2e]
 
 [^sep-locke]: Uzgalis, "John Locke", SEP, introduction.
 [^sep-locke-1-1]: Uzgalis, "John Locke", SEP, section 1.1.
@@ -251,6 +254,7 @@ Locke never produced the demonstrative morality that he thought possible, though
 [^sep-locke-2-6]: Uzgalis, "John Locke", SEP, section 2.6.
 [^sep-locke-3]: Uzgalis, "John Locke", SEP, section 3.
 [^sep-locke-4]: Uzgalis, "John Locke", SEP, section 4 (opening).
+[^sep-locke-4-2]: Uzgalis, "John Locke", SEP, section 4.2.
 [^sep-locke-4-3]: Uzgalis, "John Locke", SEP, section 4.3.
 [^sep-locke-4-5]: Uzgalis, "John Locke", SEP, section 4.5.
 [^sep-locke-5]: Uzgalis, "John Locke", SEP, section 5.
@@ -283,7 +287,7 @@ Locke never produced the demonstrative morality that he thought possible, though
 [^essay-3-3]: Locke, *Essay*, III.iii.12–13 (the workmanship of the understanding) and III.iii.15 (real and nominal essence).
 [^essay-3-6]: Locke, *Essay*, III.vi.3 (the clock at Strasbourg) and III.vi.9 (real essences are not known).
 [^essay-4-1]: Locke, *Essay*, IV.i.2.
-[^essay-4-2]: Locke, *Essay*, IV.ii.1–2 (intuition and demonstration) and IV.ii.14 (sensitive knowledge).
+[^essay-4-2]: Locke, *Essay*, IV.ii.1–3 (intuition and demonstration) and IV.ii.14 (sensitive knowledge).
 [^essay-4-3]: Locke, *Essay*, IV.iii.6 (thinking matter) and IV.iii.18 (morality capable of demonstration).
 [^essay-4-4]: Locke, *Essay*, IV.iv.1–4.
 [^essay-4-12]: Locke, *Essay*, IV.xii.10.
