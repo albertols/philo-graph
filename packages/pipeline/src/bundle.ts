@@ -130,6 +130,52 @@ export function footnoteLabels(body: string): Set<string> {
   return new Set([...withoutCode.matchAll(/\[\^([^\]\s]+)\]/g)].map((match) => match[1] as string));
 }
 
+/** The footnote definitions of a body by label: "[^sep-kant]: SEP, section 3." */
+export function footnoteDefinitions(body: string): Map<string, string> {
+  const found = new Map<string, string>();
+  for (const match of body.matchAll(/^\[\^([^\]\s]+)\]:[ \t]*(.*)$/gm)) {
+    found.set(match[1] as string, (match[2] as string).trim());
+  }
+  return found;
+}
+
+/** A body without its footnote definitions: the prose that a reader sees. */
+export function withoutFootnoteDefinitions(text: string): string {
+  return text.replace(/^\[\^[^\]\s]+\]:.*$/gm, "").trim();
+}
+
+/**
+ * The concepts that a body links to, as bundle paths. A link is relative to the file, as OKF
+ * writes it ("hume.md", "../schools/empiricism.md"), or starts at the bundle root ("/thinkers/hume.md").
+ */
+export function conceptLinks(file: ContentFile): { target: string; path: string | undefined }[] {
+  const links: { target: string; path: string | undefined }[] = [];
+  const withoutCode = file.body.replace(/`[^`]*`/g, "");
+  for (const match of withoutCode.matchAll(/\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)/g)) {
+    const target = match[1] as string;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(target) || target.startsWith("#")) continue; // a web address or an anchor
+    links.push({ target, path: resolveConceptLink(file.path, target) });
+  }
+  return links;
+}
+
+/** The bundle path that a link in the file at `from` points at, or undefined when it leaves the bundle. */
+export function resolveConceptLink(from: string, target: string): string | undefined {
+  const clean = target.split("#")[0] as string;
+  if (!clean.endsWith(".md")) return undefined;
+  const parts = clean.startsWith("/") ? [] : from.split("/").slice(1, -1);
+  for (const part of clean.split("/")) {
+    if (part === "" || part === ".") continue;
+    if (part === "..") {
+      if (parts.length === 0) return undefined;
+      parts.pop();
+    } else {
+      parts.push(part);
+    }
+  }
+  return `/${parts.join("/")}`;
+}
+
 /** The hash a translation records, so a later change of the English text shows as stale. */
 export function canonicalHash(file: ContentFile): string {
   const title = typeof file.frontmatter?.title === "string" ? file.frontmatter.title : "";

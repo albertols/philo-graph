@@ -85,6 +85,15 @@ describe("after-edit check", () => {
     expect(checksFor("README.md")).toEqual([]);
   });
 
+  it("AC-002-08 shows only the findings of the entity that was edited", () => {
+    const keep = checksFor("content/es/thinkers/kant.md")[0]?.keep as (line: string) => boolean;
+    expect(keep('error   source-unknown         en/thinkers/kant.md: "x" is cited')).toBe(true);
+    expect(keep("error   translation-orphan     es/thinkers/kant.md: there is no English file")).toBe(true);
+    expect(keep('error   source-unknown         en/thinkers/hume.md: "x" is cited')).toBe(false);
+    expect(keep("warning translation-missing    en/thinkers/kant.md: no fr translation yet")).toBe(false);
+    expect(keep("CONTENT FAILED: 3 concepts, 1 languages, 1 errors, 0 warnings")).toBe(false);
+  });
+
   it("AC-002-07 says nothing after a sound edit", () => {
     const payload = { tool_name: "Edit", tool_input: { file_path: "packages/schema/src/trust.ts" } };
     const run = spawnSync(process.execPath, ["scripts/hooks/after-edit.ts"], {

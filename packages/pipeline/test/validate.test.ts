@@ -115,7 +115,7 @@ describe("canonical bundle", () => {
   it("AC-001-06 reports a footnote that cites an unknown source", () => {
     const root = content({
       ...VALID,
-      "en/thinkers/hume.md": concept(SOURCED_HUME, "# Intro\n\nA claim.[^nowhere]\n"),
+      "en/thinkers/hume.md": concept(SOURCED_HUME, "# Intro\n\nA claim.[^nowhere]\n\n[^nowhere]: Nowhere.\n"),
     });
     expect(codes(root)).toEqual(["source-unknown"]);
   });
@@ -131,8 +131,36 @@ describe("canonical bundle", () => {
     ]);
   });
 
+  it("AC-001-19 reports a footnote that has no note", () => {
+    const root = content({
+      ...VALID,
+      "en/thinkers/hume.md": concept(
+        SOURCED_HUME,
+        "# Intro\n\nA claim.[^w] Another.[^v]\n\n[^w]: Wikidata.\n",
+      ),
+    });
+    expect(codes(root)).toEqual(["footnote-undefined", "source-unknown"]);
+  });
+
+  it("AC-001-20 reports a link to a concept that does not exist", () => {
+    const linked = (target: string) =>
+      content({
+        ...VALID,
+        "en/thinkers/hume.md": concept(
+          SOURCED_HUME,
+          `# Intro\n\nSee [Kant](${target}).[^w]\n\n[^w]: Wikidata.\n`,
+        ),
+      });
+    expect(codes(linked("kant.md"))).toEqual([]);
+    expect(codes(linked("../thinkers/kant.md"))).toEqual([]);
+    expect(codes(linked("/thinkers/kant.md"))).toEqual([]);
+    expect(codes(linked("https://plato.stanford.edu/entries/kant/"))).toEqual([]);
+    expect(codes(linked("locke.md"))).toEqual(["link-target-missing"]);
+    expect(codes(linked("../../kant.md"))).toEqual(["link-target-missing"]);
+  });
+
   it("AC-001-08 reports a section that is not a depth, and depths out of order", () => {
-    const body = "# Deep\n\nLong.[^w]\n\n# Intro\n\nShort.[^w]\n\n# Biography\n\nLife.\n";
+    const body = "# Deep\n\nLong.[^w]\n\n# Intro\n\nShort.[^w]\n\n# Biography\n\nLife.\n\n[^w]: Wikidata.\n";
     const root = content({ "en/thinkers/hume.md": concept(SOURCED_HUME, body) });
     expect(codes(root)).toEqual(["section-order", "section-unknown"]);
   });
@@ -177,7 +205,7 @@ describe("canonical bundle", () => {
     const living = (extra: string) =>
       concept(
         `type: Thinker\ntitle: A Living Thinker\ndescription: Alive.\nx-philo-living: true\nsources: [{ id: w, resource: "https://example.org" }]\ngenerated: { by: drafter/claude, at: "2026-12-20" }\n${extra}`,
-        "# Intro\n\nShort.[^w]\n\n# Deep\n\nLong.[^w]\n",
+        "# Intro\n\nShort.[^w]\n\n# Deep\n\nLong.[^w]\n\n[^w]: Wikidata.\n",
       );
     expect(codes(content({ "en/thinkers/living.md": living("") }))).toEqual(["living-unreviewed"]);
     const reviewed = living('verified: [{ by: "human:ana", at: "2026-12-21" }]');
