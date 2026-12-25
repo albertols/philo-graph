@@ -7,21 +7,29 @@
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
-import { onPath } from "./lib/files.ts";
+import { hasChrome, onPath } from "./lib/files.ts";
 
 interface Gate {
   readonly name: string;
   readonly what: string;
   /** Shell command lines, run in order. They go through `pnpm exec`, so they work on Windows too. */
   readonly commands: readonly string[];
-  /** A program that must be on PATH. Without it the gate cannot run, and the verdict says so. */
+  /** A program that must be installed. Without it the gate cannot run, and the verdict says so. */
   readonly needs?: string;
 }
 
-/** One tsconfig per runtime: the Node packages at the root, one in each app, one for the prototypes. */
+/** Google Chrome is an application, not a program on PATH. */
+const CHROME = "Google Chrome";
+const installed = (program: string): boolean => (program === CHROME ? hasChrome() : onPath(program));
+
+/**
+ * One tsconfig per runtime: the Node packages at the root, one in each app, one for the tests
+ * that run code in a browser, one for the prototypes.
+ */
 const projects = [
   "tsconfig.json",
   ...apps().map((app) => `apps/${app}/tsconfig.json`),
+  "e2e/tsconfig.json",
   "prototypes/tsconfig.json",
 ].filter((file) => existsSync(file));
 
@@ -57,7 +65,19 @@ const GATES: readonly Gate[] = [
   {
     name: "stack",
     what: "the built server answers over HTTP (spec 003)",
-    commands: ["pnpm --filter @philo-graph/web build", "pnpm exec vitest run --config e2e/vitest.config.ts"],
+    commands: [
+      "pnpm --filter @philo-graph/web build",
+      "pnpm exec vitest run --config e2e/vitest.config.ts stack",
+    ],
+  },
+  {
+    name: "screens",
+    what: "the screens in Chrome (spec 006)",
+    commands: [
+      "pnpm --filter @philo-graph/web build",
+      "pnpm exec vitest run --config e2e/vitest.config.ts screens",
+    ],
+    needs: CHROME,
   },
 ];
 
@@ -85,7 +105,7 @@ function main(argv: readonly string[]): number {
   const failed: string[] = [];
   const missing: string[] = [];
   for (const gate of selected) {
-    if (gate.needs !== undefined && !onPath(gate.needs)) {
+    if (gate.needs !== undefined && !installed(gate.needs)) {
       missing.push(`${gate.name} (needs ${gate.needs})`);
       process.stdout.write(`SKIP  ${gate.name.padEnd(9)} ${gate.needs} is not installed\n`);
       continue;

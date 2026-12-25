@@ -39,7 +39,7 @@ const spec = (status: string) =>
 describe("gates", () => {
   it("AC-002-01 lists its gates by name", () => {
     const names = gates("--list").lines.map((line) => line.split(/\s+/)[0]);
-    expect(names).toEqual(["types", "lint", "unit", "specs", "content", "okf", "docs", "stack"]);
+    expect(names).toEqual(["types", "lint", "unit", "specs", "content", "okf", "docs", "stack", "screens"]);
   });
 
   it("AC-002-01 ends a full run in one verdict line", () => {

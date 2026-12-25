@@ -16,7 +16,7 @@ explores. It runs on a laptop with Node only. The repository is public.
 | Check the content | `pnpm content:validate` |
 | Render the figures | `node scripts/render-diagrams.ts --fix` |
 
-`pnpm gates` ends in one line: `ALL 8 GATES PASSED`, `FAILED: <names>` or
+`pnpm gates` ends in one line: `ALL 9 GATES PASSED`, `FAILED: <names>` or
 `INCOMPLETE: <reason>`. Quote that line when you report. Do not say that work is
 done on `INCOMPLETE`.
 

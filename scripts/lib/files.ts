@@ -43,3 +43,15 @@ export function onPath(program: string): boolean {
     .split(delimiter)
     .some((directory) => extensions.some((extension) => existsSync(join(directory, program + extension))));
 }
+
+/** True when Google Chrome is installed where Playwright looks for its "chrome" channel. */
+export function hasChrome(): boolean {
+  const places: Record<string, string[]> = {
+    darwin: ["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"],
+    linux: ["/opt/google/chrome/chrome"],
+    win32: [process.env.LOCALAPPDATA, process.env.PROGRAMFILES, process.env["PROGRAMFILES(X86)"]]
+      .filter((directory) => directory !== undefined)
+      .map((directory) => join(directory, "Google", "Chrome", "Application", "chrome.exe")),
+  };
+  return (places[process.platform] ?? []).some((file) => existsSync(file));
+}

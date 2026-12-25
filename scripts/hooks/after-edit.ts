@@ -45,7 +45,7 @@ interface Check {
 export function checksFor(path: string): Check[] {
   if (/^(spikes|node_modules|third_party)\//.test(path)) return [];
   if (/\.(ts|tsx|mts|js|mjs|jsx)$/.test(path)) {
-    const own = /^(apps\/[^/]+|prototypes)\//.exec(path)?.[1]; // a browser project has its own tsconfig
+    const own = /^(apps\/[^/]+|prototypes|e2e)\//.exec(path)?.[1]; // a browser project has its own tsconfig
     const project = own !== undefined ? `${own}/tsconfig.json` : "tsconfig.json";
     return [
       { name: "lint", command: [`${BIN}/biome`, "lint", "--diagnostic-level=error", path] },

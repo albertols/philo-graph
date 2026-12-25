@@ -1,7 +1,7 @@
 ---
 id: "006"
 title: Explorer and reading
-status: planned
+status: accepted
 milestone: M1
 adr: ["0008", "0009", "0016"]
 ---
