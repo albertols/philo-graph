@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Karl Popper"
-description: "Filósofo austriaco"
+description: "Filósofo austrobritánico"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:11:22Z" }
 x-philo-translation-of: { sha256: "651bf6d2e7a83a27afd0f472034a02ebc8ace4c6ac6d604aa9206f7db2ce8452" }
