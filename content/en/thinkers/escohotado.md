@@ -28,9 +28,9 @@ sources:
   - { id: wiki-es-traducciones, resource: "https://es.wikipedia.org/wiki/Antonio_Escohotado#Traducciones", title: "Antonio Escohotado (Spanish Wikipedia), section \"Traducciones\"", x-philo-author: "Wikipedia contributors", x-philo-kind: wikipedia }
   - { id: wiki-es-enemigos, resource: "https://es.wikipedia.org/wiki/Antonio_Escohotado#Los_enemigos_del_comercio:_Una_historia_moral_de_la_propiedad", title: "Antonio Escohotado (Spanish Wikipedia), section \"Los enemigos del comercio\"", x-philo-author: "Wikipedia contributors", x-philo-kind: wikipedia }
   - { id: wiki-es-caos, resource: "https://es.wikipedia.org/wiki/Antonio_Escohotado#Caos_y_orden", title: "Antonio Escohotado (Spanish Wikipedia), section \"Caos y orden\"", x-philo-author: "Wikipedia contributors", x-philo-kind: wikipedia }
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:14:47Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:21:25Z" }
 verified:
-  - { by: "citation-checker/claude-opus-5-6", at: "2026-12-26T15:14:49Z" }
+  - { by: "citation-checker/claude-opus-5-6", at: "2026-12-26T15:21:35Z" }
 x-philo-wikidata: Q8201210
 x-philo-born: 1941
 x-philo-died: 2021
@@ -65,7 +65,7 @@ In his youth he was a communist; later he defended [liberalism](../schools/liber
 
 ## Life
 
-Antonio Escohotado was born in Madrid in 1941 and lived in Brazil from the age of four to fourteen.[^efe-2021] By his own account, he left a post in a state credit institute to study on his own and to live as a translator.[^self-2006] He translated some forty books,[^efe-2021] among them Hobbes's *Leviathan* and Newton's *Principia*.[^wiki-es-traducciones] From 1983 to 2013 he taught at the UNED, Spain's distance-learning university.[^efe-2021]
+Antonio Escohotado was born in Madrid in 1941 and lived in Brazil from the age of four to fourteen.[^efe-2021] By his own account, he took voluntary leave from a state credit institute to study on his own and to live as a translator.[^self-2006] He translated some forty books,[^efe-2021] among them Hobbes's *Leviathan* and Newton's *Principia*.[^wiki-es-traducciones] From 1983 to 2013 he taught at the UNED, Spain's distance-learning university.[^efe-2021]
 
 ## Hegel
 
@@ -117,7 +117,7 @@ Escohotado translated some forty titles.[^efe-2021] They include Hobbes's *Levia
 
 The [*Historia general de las drogas*](../works/historia-general-de-las-drogas.md) (*General History of Drugs*) followed in 1989.[^self-2006] It rests in part, he writes, on the library of the United Nations narcotics division in Vienna, which he could use because he worked for the United Nations as a freelance translator in the summers of 1983 and 1984.[^self-2006] In 1988 a court in Palma sentenced him to two years in prison for drug trafficking.[^efe-2021][^lanacion-2021] He writes that the court found him guilty, but cut the six years that the prosecutor had asked for to a third, because it judged the offence an "impossible attempt": those who offered to sell and those who offered to buy, he says, were police officers or their pawns, with three users in between, himself among them.[^hgd-prologue] By his own account, he wrote four fifths of the book in prison.[^hgd-prologue]
 
-One chapter distinguishes two models of sacrifice: a victim offered to a god in exchange for oneself, and a sacred meal that unites a group.[^hgd-magia] Greek has almost the same word for both sides: *pharmakós*, the scapegoat, and *phármakon*, the drug.[^hgd-magia] Almost thirty centuries later, he writes, certain drugs and their users became the new scapegoats in rites of collective purification.[^hgd-magia]
+One chapter distinguishes two models of sacrifice: a victim offered to a god in exchange for oneself, and a sacred meal that unites a group.[^hgd-magia] Greek has almost the same word for both sides: *pharmakós*, the scapegoat, and *phármakon*, the drug.[^hgd-magia] Almost thirty centuries later, he writes, certain drugs and their users became the new scapegoats in rites of collective decontamination.[^hgd-magia]
 
 In place of guesses about what would happen if the law changed, he says, the book collects cases of what did happen, and when.[^self-2006] The result, in his summary, is that almost every such substance has been seen both as a cure-all and as a hellish potion, depending on circumstances around it.[^self-2006]
 
@@ -125,7 +125,7 @@ A later essay presents prohibition as a "moral experiment" that began in the Uni
 
 ## Order without a planner
 
-*Caos y orden* ("Chaos and Order", 1999) turned to physics and mathematics.[^self-2006] Its first part draws on Ilya Prigogine and Benoit Mandelbrot; its second applies their ideas to history, finance, politics and work.[^self-2006] The guiding contrast is between a clock, which runs in isolation, and a thermostat, which keeps adapting to its surroundings.[^self-2006] More generally, he held that what made us reflective animals was not anyone's design but anonymous and largely unconscious processes, such as the syntax of each language.[^self-2006]
+*Caos y orden* ("Chaos and Order", 1999) turned to physics and mathematics.[^self-2006] Its first part draws on Ilya Prigogine and Benoit Mandelbrot; its second applies their ideas to history, finance, politics and work.[^self-2006] The guiding contrast is between a clock, which runs in isolation, and a thermostat, which keeps adapting to its surroundings.[^self-2006] More generally, he held that what made us reflective animals was not anyone's design but anonymous and above all unconscious processes, such as the syntax of each language.[^self-2006]
 
 ## The enemies of commerce
 
@@ -139,7 +139,7 @@ The introduction also explains his change of mind.[^edc-1-intro] He had believed
 
 ## What kind of liberal?
 
-He told Ernesto Castro that to be a liberal seemed to him imperative, if the word means the defence of freedom as responsibility.[^castro-2014] Francisco J. García Moreno finds him a libertarian in private life, but in public matters a progressive liberal with views close to social democracy, who thought it necessary to regulate cartels and monopolies.[^garcia-moreno-2023] Santiago Navajas describes a move from the far left to a centred liberal position that joins Hayek with Keynes.[^navajas-2023] Javier Climent Montell also notes his criticism of monopoly capitalism, beside a harsher and more frequent criticism of central planning.[^climent-2024]
+He told Ernesto Castro that to be a liberal seemed to him imperative, if the word means the defence of freedom as responsibility.[^castro-2014] Francisco J. García Moreno finds him a libertarian in private life, but in public matters a progressive liberal with views close to social democracy, who thought it necessary to regulate cartels and monopolies.[^garcia-moreno-2023] Santiago Navajas describes a move from the far left to a centrist liberal position that joins Hayek with Keynes.[^navajas-2023] Javier Climent Montell also notes his criticism of monopoly capitalism, beside a harsher and more frequent criticism of central planning.[^climent-2024]
 
 ## Debates
 
