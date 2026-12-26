@@ -1453,17 +1453,6 @@
     "timestamp": "2024-12-13T09:54:04Z"
    }
   },
-  "terms/logos": {
-   "label": "logos",
-   "description": "concepto filosófico",
-   "wikipedia": {
-    "title": "Logos",
-    "extract": "El término logos (en griego antiguo: λόγος, lógos; en latín: verbum, ratio o sermo; en eslavo eclesiástico: Слово, Slovo) es un vocablo polisémico de origen griego que designa la palabra meditada, el discurso, el razonamiento, la proporción, el principio ordenador del cosmos y el sentido inteligible de la realidad.​ Etimológicamente procede del verbo griego λέγω (légō, «reunir», «recoger», «contar», «decir»), derivado de la raíz protoindoeuropea *leǵ- («recoger junto» con un criterio de selección u orden).​​",
-    "url": "https://es.wikipedia.org/wiki/Logos",
-    "revision": "176883416",
-    "timestamp": "2026-12-24T12:06:32Z"
-   }
-  },
   "terms/monad": {
    "label": "mónada",
    "description": "concepto filosófico",
@@ -1582,8 +1571,8 @@
     "title": "Simone de Beauvoir",
     "extract": "Simone Lucie Ernestine Marie Bertrand de Beauvoir (pronunciación en francés: /simɔn də bovwaʁ/ (); París, 9 de enero de 1908-París, 14 de abril de 1986) fue una filósofa, profesora, escritora y activista feminista francesa,​ autora de novelas, ensayos, biografías y monografías sobre temas políticos, sociales y filosóficos.​​ Su pensamiento se enmarca en la corriente filosófica del existencialismo,​​ y su obra El segundo sexo ​ es considerado como un clásico ineludible en el movimiento feminista y la historia del feminismo.​​ Su pareja durante un tiempo fue el filósofo Jean-Paul Sartre y luego, entre otros, el estadounidense Nelson Algren.​",
     "url": "https://es.wikipedia.org/wiki/Simone_de_Beauvoir",
-    "revision": "176028470",
-    "timestamp": "2026-10-27T18:28:44Z"
+    "revision": "176898095",
+    "timestamp": "2026-12-25T17:37:39Z"
    }
   },
   "thinkers/camus": {
@@ -1708,8 +1697,8 @@
     "title": "Immanuel Kant",
     "extract": "Immanuel Kant (Königsberg, 22 de abril de 1724-Königsberg, 12 de febrero de 1804) fue un filósofo prusiano de la Ilustración.​​​​ Fue el primer representante del criticismo y precursor del idealismo alemán. Es uno de los pensadores más influyentes de la Europa moderna y de la filosofía universal. Además es uno de los últimos pensadores de la modernidad, anterior a la filosofía contemporánea, cuyo origen suele situarse en 1831 tras la muerte de Hegel.​​​",
     "url": "https://es.wikipedia.org/wiki/Immanuel_Kant",
-    "revision": "176571812",
-    "timestamp": "2026-12-02T23:15:06Z"
+    "revision": "176901254",
+    "timestamp": "2026-12-25T23:18:29Z"
    }
   },
   "thinkers/kierkegaard": {
@@ -1772,8 +1761,8 @@
     "title": "Friedrich Nietzsche",
     "extract": "Friedrich Wilhelm Nietzsche (AFI: [ˌfʁiːdʁɪç ˌvɪlɦɛlm ˈniːt͡ʃə] ; Röcken, 15 de octubre de 1844-Weimar, 25 de agosto de 1900) fue un filósofo, poeta, compositor musical y filólogo alemán, cuya obra ha ejercido una profunda influencia en el pensamiento mundial contemporáneo y en la cultura occidental.​",
     "url": "https://es.wikipedia.org/wiki/Friedrich_Nietzsche",
-    "revision": "176842086",
-    "timestamp": "2026-12-21T09:39:54Z"
+    "revision": "176898041",
+    "timestamp": "2026-12-25T17:31:57Z"
    }
   },
   "thinkers/ortega-y-gasset": {

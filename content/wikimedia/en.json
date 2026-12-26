@@ -97,8 +97,8 @@
     "title": "Eichmann in Jerusalem",
     "extract": "Eichmann in Jerusalem: A Report on the Banality of Evil is a 1963 book by the philosopher and political thinker Hannah Arendt. A Jew who fled Germany during Adolf Hitler's rise to power, Arendt reported for The New Yorker on the trial of Adolf Eichmann, one of the key organizers of the Holocaust. A revised and enlarged edition was published in 1964.",
     "url": "https://en.wikipedia.org/wiki/Eichmann_in_Jerusalem",
-    "revision": "1389439685",
-    "timestamp": "2026-12-03T18:55:38Z"
+    "revision": "1393374572",
+    "timestamp": "2026-12-26T11:10:07Z"
    }
   },
   "concepts/base-and-superstructure": {
@@ -317,8 +317,8 @@
     "title": "Evolution",
     "extract": "Evolution is the change in the heritable characteristics of biological populations over successive generations. It happens when individuals in a population vary in their genetic characteristics and in the numbers of their surviving offspring. Mutation introduces new genetic variation, and processes such as genetic drift, gene flow, and natural selection result in some genetic variants becoming more or less common over time. Evolution is often defined as a change in the frequency of alleles (the variants of a gene found at a specific locus) in a population.",
     "url": "https://en.wikipedia.org/wiki/Evolution",
-    "revision": "1391609904",
-    "timestamp": "2026-12-15T06:06:32Z"
+    "revision": "1393263130",
+    "timestamp": "2026-12-25T12:51:09Z"
    }
   },
   "concepts/existence-precedes-essence": {
@@ -405,8 +405,8 @@
     "title": "Generative grammar",
     "extract": "Generative grammar is a research tradition in linguistics that aims to explain the cognitive basis of language by formulating and testing explicit models of humans' subconscious grammatical knowledge. Generative linguists, or generativists (), tend to share certain working assumptions such as the competence–performance distinction and the notion that some domain-specific aspects of grammar are partly innate in humans. These assumptions are often rejected in non-generative approaches such as usage-based models of language. Generative linguistics includes work in core areas such as syntax, semantics, phonology, psycholinguistics, and language acquisition, with additional extensions to topics including biolinguistics and music cognition.",
     "url": "https://en.wikipedia.org/wiki/Generative_grammar",
-    "revision": "1388304815",
-    "timestamp": "2026-11-27T14:10:32Z"
+    "revision": "1393287566",
+    "timestamp": "2026-12-25T18:19:06Z"
    }
   },
   "concepts/god-is-dead": {
@@ -1021,8 +1021,8 @@
     "title": "Totalitarianism",
     "extract": "Totalitarianism is a political system and a form of government that completely controls the public sphere and the private sphere of society. It is characterized by its prohibition of opposing political parties and its extreme suppression of opposition to the state.",
     "url": "https://en.wikipedia.org/wiki/Totalitarianism",
-    "revision": "1392988530",
-    "timestamp": "2026-12-23T13:58:29Z"
+    "revision": "1393216108",
+    "timestamp": "2026-12-25T02:41:43Z"
    }
   },
   "concepts/transcendental-idealism": {
@@ -1362,8 +1362,8 @@
     "title": "Phenomenology (philosophy)",
     "extract": "Phenomenology is a philosophical study and movement largely associated with the early 20th century that seeks to objectively investigate the nature of subjective, conscious experience. It attempts to describe the universal features of consciousness while avoiding assumptions about the external world, aiming to describe phenomena as they appear, and to explore the meaning and significance of lived experience.",
     "url": "https://en.wikipedia.org/wiki/Phenomenology_(philosophy)",
-    "revision": "1388674701",
-    "timestamp": "2026-11-29T10:26:21Z"
+    "revision": "1393279161",
+    "timestamp": "2026-12-25T16:34:47Z"
    }
   },
   "schools/philosophical-skepticism": {
@@ -1439,8 +1439,8 @@
     "title": "Rationalism",
     "extract": "In philosophy, rationalism is the epistemological view that \"regards reason as the chief source and test of knowledge\" or \"the position that reason has precedence over other ways of acquiring knowledge\", often in contrast to other possible sources of knowledge such as faith,  tradition, or sensory experience. More formally, rationalism is defined as a methodology or a theory \"in which the criterion of truth is not sensory but intellectual and deductive\".",
     "url": "https://en.wikipedia.org/wiki/Rationalism",
-    "revision": "1390247671",
-    "timestamp": "2026-12-08T09:07:54Z"
+    "revision": "1393308036",
+    "timestamp": "2026-12-25T21:59:36Z"
    }
   },
   "schools/stoicism": {
@@ -1450,8 +1450,8 @@
     "title": "Stoicism",
     "extract": "Stoicism is a philosophical movement and practical guide to living, emphasizing daily self-discipline and moral improvement, which originated in the Hellenistic period of ancient Greece and continued well into the Roman Imperial period. The ancient Stoics believed that the universe operated according to reason, or logos, providing a unified account of the world, constructed from ideals of rational discourse, monistic physics, and naturalistic ethics. These ideals constitute virtue, which is necessary for the Stoic goal of \"living a well-reasoned life\".",
     "url": "https://en.wikipedia.org/wiki/Stoicism",
-    "revision": "1392559354",
-    "timestamp": "2026-12-20T19:27:04Z"
+    "revision": "1393315708",
+    "timestamp": "2026-12-25T23:33:26Z"
    }
   },
   "schools/structuralism": {
@@ -1461,8 +1461,8 @@
     "title": "Structuralism",
     "extract": "Structuralism is an intellectual current and methodological approach, primarily in the social sciences, that interprets elements of human culture by way of their relationship to a broader system. It works to uncover the structural patterns that underlie all things that humans do, think, perceive, and feel.",
     "url": "https://en.wikipedia.org/wiki/Structuralism",
-    "revision": "1390736928",
-    "timestamp": "2026-12-10T18:33:37Z"
+    "revision": "1393337860",
+    "timestamp": "2026-12-26T03:58:08Z"
    }
   },
   "schools/utilitarianism": {
@@ -1641,17 +1641,6 @@
     "timestamp": "2026-09-02T08:29:05Z"
    }
   },
-  "terms/logos": {
-   "label": "logos",
-   "description": "term in Western philosophy, psychology, rhetoric, and religion",
-   "wikipedia": {
-    "title": "Logos",
-    "extract": "Logos (UK: , US: ; Ancient Greek: λόγος, romanized: lógos, lit. 'word, discourse, or reason') is a term used in Western philosophy, psychology and rhetoric, as well as religion (notably Christianity), that most broadly means reason, logic, order, or understanding. Among its connotations is that of a rational form of discourse that relies on inductive and deductive reasoning.",
-    "url": "https://en.wikipedia.org/wiki/Logos",
-    "revision": "1387905859",
-    "timestamp": "2026-11-25T23:26:09Z"
-   }
-  },
   "terms/monad": {
    "label": "monad",
    "description": "philosophical concept",
@@ -1682,8 +1671,8 @@
     "title": "Ressentiment",
     "extract": "mɑ̃] ) is one of the forms of resentment or hostility. The concept was of particular interest to some 19th-century thinkers, most notably Friedrich Nietzsche. According to his use, ressentiment is a sense of hostility directed toward an object that one identifies as the cause of one's frustration, that is, an assignment of blame for one's frustration.  The sense of weakness or inferiority complex and perhaps even jealousy in the face of the \"cause\" generates a rejecting/justifying value system, or morality, which attacks or denies the perceived source of one's frustration.",
     "url": "https://en.wikipedia.org/wiki/Ressentiment",
-    "revision": "1391237502",
-    "timestamp": "2026-12-13T04:51:24Z"
+    "revision": "1393215751",
+    "timestamp": "2026-12-25T02:38:41Z"
    }
   },
   "terms/tabula-rasa": {
@@ -1736,8 +1725,8 @@
     "title": "Theodor W. Adorno",
     "extract": "Theodor W. Adorno (; German: [ˈteːodoːɐ̯ aˈdɔʁno] ; born Theodor Ludwig Wiesengrund; 11 September 1903 – 6 August 1969) was a German philosopher, cultural theorist, and music critic. He was a leading member of the Frankfurt School of critical theory, whose work has come to be associated with thinkers such as Ernst Bloch, Walter Benjamin, Max Horkheimer, Erich Fromm, and Herbert Marcuse, for whom the works of Sigmund Freud, Karl Marx, and G. W. F. Hegel were essential to a critique of modern society.",
     "url": "https://en.wikipedia.org/wiki/Theodor_W._Adorno",
-    "revision": "1392941070",
-    "timestamp": "2026-12-23T03:44:26Z"
+    "revision": "1393318951",
+    "timestamp": "2026-12-26T00:11:50Z"
    }
   },
   "thinkers/arendt": {
@@ -1791,8 +1780,8 @@
     "title": "Noam Chomsky",
     "extract": "Avram Noam Chomsky (born December 7, 1928) is an American linguist, cognitive scientist, philosopher, political activist, and social critic. Sometimes called \"the father of modern linguistics\", Chomsky is also a major figure in analytic philosophy and one of the founders of the field of cognitive science. He is a laureate professor of linguistics at the University of Arizona and an institute professor emeritus at the Massachusetts Institute of Technology (MIT).",
     "url": "https://en.wikipedia.org/wiki/Noam_Chomsky",
-    "revision": "1393141858",
-    "timestamp": "2026-12-24T14:50:16Z"
+    "revision": "1393354253",
+    "timestamp": "2026-12-26T07:27:58Z"
    }
   },
   "thinkers/darwin": {
@@ -1834,8 +1823,8 @@
     "title": "Michel Foucault",
     "extract": "Paul-Michel Foucault, known as Michel Foucault, (UK:  FOO-koh, US:  foo-KOH; French: [pɔl miʃɛl fuko]; 15 October 1926 – 25 June 1984) was a French philosopher, literary critic, and historian of ideas who analyzed the relationships between power, knowledge, and liberty, and how they are used as a form of social control through institutions. Sometimes called a structuralist or postmodernist, he rejected these labels and sought to critique authority without limiting himself. His thought has influenced academics in many areas of study, including anthropology, communication studies, criminology, cultural studies, feminism, literary theory, psychology, and sociology.",
     "url": "https://en.wikipedia.org/wiki/Michel_Foucault",
-    "revision": "1389943628",
-    "timestamp": "2026-12-06T17:07:12Z"
+    "revision": "1393309614",
+    "timestamp": "2026-12-25T22:14:29Z"
    }
   },
   "thinkers/freud": {
@@ -1889,8 +1878,8 @@
     "title": "Edmund Husserl",
     "extract": "Edmund Gustav Albrecht Husserl (Austrian German: [ˈɛdmʊnd ˈhʊsɐl]; 8 April 1859 – 27 April 1938) was an Austrian and German philosopher and mathematician who established the school of phenomenology.",
     "url": "https://en.wikipedia.org/wiki/Edmund_Husserl",
-    "revision": "1391829579",
-    "timestamp": "2026-12-16T05:41:58Z"
+    "revision": "1393290073",
+    "timestamp": "2026-12-25T18:50:19Z"
    }
   },
   "thinkers/kant": {
@@ -2075,8 +2064,8 @@
     "title": "Ludwig Wittgenstein",
     "extract": "Ludwig Josef Johann Wittgenstein ( VIT-gən-s(h)tyne; Austrian German: [ˈluːdvɪɡ ˈjoːsɛf ˈjoːhan ˈvɪtɡənʃtaɪn]; 26 April 1889 – 29 April 1951) was an Austrian-British philosopher who worked in logic, philosophy of mathematics, philosophy of mind, and philosophy of language.",
     "url": "https://en.wikipedia.org/wiki/Ludwig_Wittgenstein",
-    "revision": "1392911823",
-    "timestamp": "2026-12-22T23:27:53Z"
+    "revision": "1393310764",
+    "timestamp": "2026-12-25T22:26:20Z"
    }
   },
   "works/a-critique-of-pure-tolerance": {
@@ -2130,8 +2119,8 @@
     "title": "Aesthetic Theory",
     "extract": "Aesthetic Theory (German: Ästhetische Theorie) is a book by the German philosopher Theodor Adorno, which was culled from drafts written between 1956 and 1969 and ultimately published posthumously in 1970.  Although anchored by the philosophical study of art, the book is interdisciplinary and incorporates elements of political philosophy, sociology, metaphysics and other philosophical pursuits in keeping with Adorno's boundary-shunning methodology.",
     "url": "https://en.wikipedia.org/wiki/Aesthetic_Theory",
-    "revision": "1388717391",
-    "timestamp": "2026-11-29T18:23:06Z"
+    "revision": "1393318265",
+    "timestamp": "2026-12-26T00:05:07Z"
    }
   },
   "works/an-enquiry-concerning-human-understanding": {
@@ -2306,8 +2295,8 @@
     "title": "Critique of Judgment",
     "extract": "The Critique of Judgment (German: Kritik der Urteilskraft), also translated as the Critique of the Power of Judgment, is a 1790 book by the German philosopher Immanuel Kant. Sometimes referred to as the \"third critique\", the Critique of Judgment follows the Critique of Pure Reason (1781) and the Critique of Practical Reason (1788).",
     "url": "https://en.wikipedia.org/wiki/Critique_of_Judgment",
-    "revision": "1386400833",
-    "timestamp": "2026-11-18T09:01:18Z"
+    "revision": "1393326439",
+    "timestamp": "2026-12-26T01:41:11Z"
    }
   },
   "works/critique-of-practical-reason": {
@@ -2405,8 +2394,8 @@
     "title": "Eichmann in Jerusalem",
     "extract": "Eichmann in Jerusalem: A Report on the Banality of Evil is a 1963 book by the philosopher and political thinker Hannah Arendt. A Jew who fled Germany during Adolf Hitler's rise to power, Arendt reported for The New Yorker on the trial of Adolf Eichmann, one of the key organizers of the Holocaust. A revised and enlarged edition was published in 1964.",
     "url": "https://en.wikipedia.org/wiki/Eichmann_in_Jerusalem",
-    "revision": "1389439685",
-    "timestamp": "2026-12-03T18:55:38Z"
+    "revision": "1393374572",
+    "timestamp": "2026-12-26T11:10:07Z"
    }
   },
   "works/either-or": {
@@ -3146,8 +3135,8 @@
     "title": "The Rebel (book)",
     "extract": "The Rebel (French: L'Homme révolté) is a 1951 book-length essay by Albert Camus, which treats both the metaphysical and the historical development of rebellion and revolution in societies, especially Western Europe.",
     "url": "https://en.wikipedia.org/wiki/The_Rebel_(book)",
-    "revision": "1384797823",
-    "timestamp": "2026-11-10T03:16:27Z"
+    "revision": "1393278719",
+    "timestamp": "2026-12-25T16:30:16Z"
    }
   },
   "works/the-republic": {
@@ -3223,8 +3212,8 @@
     "title": "The World as Will and Representation",
     "extract": "The World as Will and Representation (WWR; German: Die Welt als Wille und Vorstellung), sometimes translated as The World as Will and Idea, is the central work of the German philosopher Arthur Schopenhauer. The first edition was published in late 1818, with the date 1819 on the title page. A second, two-volume edition appeared in 1844: volume one was an edited version of the 1818 edition, while volume two consisted of commentary on the ideas expounded in volume one. A third expanded edition was published in 1859, the year before Schopenhauer's death. In 1948, an abridged version was edited by Thomas Mann.",
     "url": "https://en.wikipedia.org/wiki/The_World_as_Will_and_Representation",
-    "revision": "1386075924",
-    "timestamp": "2026-11-16T19:55:36Z"
+    "revision": "1393314290",
+    "timestamp": "2026-12-25T23:14:21Z"
    }
   },
   "works/theodicy": {

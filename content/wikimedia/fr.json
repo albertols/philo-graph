@@ -83,7 +83,7 @@
   },
   "concepts/best-of-all-possible-worlds": {
    "label": "Meilleur des mondes possibles",
-   "description": "Formule de philosophe",
+   "description": "formule de philosophe",
    "wikipedia": {
     "title": "Meilleur des mondes possibles",
     "extract": "Le « meilleur des mondes possibles » (allemand : Die beste aller möglichen Welten) est une formule du philosophe et mathématicien allemand Gottfried Wilhelm Leibniz tirée de son ouvrage Essais de Théodicée publié en 1710. L'affirmation que le monde réel est le meilleur de tous les mondes possibles est l'argument central de la théodicée de Leibniz, ou sa tentative de résoudre le problème du mal.",
@@ -1415,16 +1415,6 @@
     "timestamp": "2026-10-11T03:45:08Z"
    }
   },
-  "terms/logos": {
-   "label": "Logos",
-   "wikipedia": {
-    "title": "Logos",
-    "extract": "Dans la pensée grecque antique, le logos (en grec ancien : λόγος / lógos, « parole, discours, raison, relation ») est au départ le discours parlé ou écrit. Par extension, ce mot désigne également la raison, forme de pensée dont on considère qu'elle découle de la capacité à utiliser une langue (γλῶσσα / glôssa ou γλῶττα / glôtta) ou des mots (λόγια / lógia).",
-    "url": "https://fr.wikipedia.org/wiki/Logos",
-    "revision": "241351479",
-    "timestamp": "2026-11-14T22:12:56Z"
-   }
-  },
   "terms/monad": {
    "label": "monade",
    "description": "concept philosophique ; l'unité parfaite, le principe d'existence de toute chose ; peut désigner soit le tout hors duquel rien d'autre n'existe, soit l'unité minimale en dessous de laquelle rien de tangible ou intelligible n'existe non plus",
@@ -1751,8 +1741,8 @@
     "title": "Platon",
     "extract": "tɔːn/), dont le nom de naissance serait Aristoclès, né en 428 / 427 av. -C. et mort en 348 / 347 av. -C. à Athènes, est un philosophe antique de la Grèce classique, contemporain de la démocratie athénienne et des sophistes qu'il critiqua vigoureusement. Il reprit le travail philosophique de certains de ses prédécesseurs, notamment Socrate dont il fut l'élève, ainsi que Parménide, Héraclite et Pythagore, afin d'élaborer sa propre pensée. Celle-ci explore la plupart des champs importants, c'est-à-dire la métaphysique, l'éthique, l'esthétique et la politique. Il fonda une Académie à Athènes, où naquit le Moyen-platonisme et où Aristote fut élève puis enseignant pendant plus de vingt ans.",
     "url": "https://fr.wikipedia.org/wiki/Platon",
-    "revision": "242288984",
-    "timestamp": "2026-12-14T05:13:59Z"
+    "revision": "242695560",
+    "timestamp": "2026-12-26T05:07:14Z"
    }
   },
   "thinkers/popper": {
@@ -2237,7 +2227,8 @@
     "url": "https://fr.wikipedia.org/wiki/Lettre_sur_l'humanisme",
     "revision": "239735564",
     "timestamp": "2026-09-22T20:54:38Z"
-   }
+   },
+   "description": "texte de Martin Heidegger"
   },
   "works/logical-investigations": {
    "label": "Recherches logiques",
