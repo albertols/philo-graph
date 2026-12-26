@@ -27,6 +27,7 @@ committed in `content/wikimedia/`, so a start needs no network.
 - **AC-004-10** `philo ingest <content>` stores, for each entity with a Wikidata id and each language, the label, the description and the Wikipedia summary with its page, revision and licence. An entity that fails keeps what was stored before.
 - **AC-004-11** The dataset has a version: a hash of the content, the Wikimedia files and the builder. `pnpm start` builds a new database only when no database of that version exists.
 - **AC-004-12** An image of an entity is stored with its type, author, licence and source.
+- **AC-004-13** In a French text the space before `:`, `;`, `?`, `!` and `»`, and the space after `«`, never breaks a line.
 
 ## Out of scope
 

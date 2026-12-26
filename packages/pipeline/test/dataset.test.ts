@@ -120,6 +120,17 @@ describe("the dataset", () => {
     expect(rendered.notes[0]?.html).toBe("A &lt;b&gt;note&lt;/b&gt;.");
   });
 
+  it("AC-004-13 keeps the spaces of French punctuation on the line", () => {
+    const text = "Kant demande : « que puis-je *savoir* ? »[^w] Voici ; oui !";
+    const context = { path: "/thinkers/kant.md", anchor: "intro", exists: () => false };
+    const definitions = new Map([["w", "Voir : Kant."]]);
+    const french = renderDepth(text, { ...context, language: "fr", definitions });
+    expect(french.html).toContain("demande\u00a0: «\u00a0que puis-je <em>savoir</em>\u00a0?\u00a0»<sup");
+    expect(french.html).toContain("Voici\u00a0; oui\u00a0!");
+    expect(french.notes[0]?.html).toBe("Voir\u00a0: Kant.");
+    expect(renderDepth(text, { ...context, language: "en", definitions }).html).not.toContain("\u00a0");
+  });
+
   it("AC-004-04 turns a link to a concept into a link to the entity in the language of the text", () => {
     const english = entity("en", "thinkers/kant").texts.medium?.html;
     expect(english).toContain('<a href="/en/thinkers/hume" data-entity="thinkers/hume">Hume</a>');

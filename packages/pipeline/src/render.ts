@@ -40,9 +40,18 @@ function rewriteLinks(html: string, context: RenderContext): string {
   });
 }
 
+/**
+ * French sets a space before « : ; ? ! » and inside the quotation marks. A space that does not
+ * break keeps the mark on the line of its word. Other languages are returned as they are.
+ */
+export function keepFrenchSpaces(text: string, language: Language): string {
+  if (language !== "fr") return text;
+  return text.replace(/(\S) (?=[:;?!»](?!-))/g, "$1\u00a0").replace(/« /g, "«\u00a0");
+}
+
 /** One line of Markdown as HTML, without the paragraph around it. */
 function inline(markdown: string, context: RenderContext): string {
-  const html = micromark(markdown).trim();
+  const html = micromark(keepFrenchSpaces(markdown, context.language)).trim();
   return rewriteLinks(html.replace(/^<p>/, "").replace(/<\/p>$/, ""), context);
 }
 
@@ -66,12 +75,15 @@ export function renderDepth(markdown: string, context: RenderContext): DepthDocu
     return `@@cite@${numbers.get(label)}@@`;
   });
 
-  const html = rewriteLinks(micromark(prose), context).replace(/@@cite@(\d+)@@/g, (_, number: string) => {
-    const use = (uses.get(number) ?? 0) + 1;
-    uses.set(number, use);
-    const anchor = `${context.anchor}-${number}`;
-    return `<sup class="cite"><a href="#note-${anchor}" id="cite-${anchor}-${use}" data-note="${number}">${number}</a></sup>`;
-  });
+  const html = rewriteLinks(micromark(keepFrenchSpaces(prose, context.language)), context).replace(
+    /@@cite@(\d+)@@/g,
+    (_, number: string) => {
+      const use = (uses.get(number) ?? 0) + 1;
+      uses.set(number, use);
+      const anchor = `${context.anchor}-${number}`;
+      return `<sup class="cite"><a href="#note-${anchor}" id="cite-${anchor}-${use}" data-note="${number}">${number}</a></sup>`;
+    },
+  );
 
   const notes: NoteDocument[] = [...numbers].map(([label, number]) => ({
     number,
