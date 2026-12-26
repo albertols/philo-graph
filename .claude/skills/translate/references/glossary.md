@@ -122,6 +122,49 @@ this table differ, the table wins.
 | misplaced concreteness | concreción fuera de lugar | concret mal placé |
 | presentational immediacy | inmediatez presentativa | immédiateté de présentation |
 | logical positivists | empiristas lógicos | empiristes logiques |
+| common descent (Darwin) | antepasado común | descendance à partir d'ancêtres communs |
+| survival of the fittest | supervivencia del más apto | survie du plus apte |
+| natural kinds | clases naturales | genres naturels |
+| acquaintance (Russell) | conocimiento directo | connaissance directe |
+| sense-data | datos de los sentidos | données des sens |
+| denoting phrase | frase denotativa | expression dénotante |
+| neutral monism | monismo neutral | monisme neutre |
+| ready-to-hand, present-at-hand | a la mano, ante los ojos | à-portée-de-la-main, sous-la-main |
+| unconcealment (Heidegger) | desocultamiento | dévoilement |
+| stock, standing reserve (*Bestand*) | existencias | fonds |
+| in-itself, for-itself | en-sí, para-sí | en-soi, pour-soi |
+| practico-inert | práctico-inerte | pratico-inerte |
+| scarcity (Sartre) | escasez | rareté |
+| power-knowledge | poder-saber | pouvoir-savoir |
+| panopticism | panoptismo | panoptisme |
+| normalising judgement | sanción normalizadora | sanction normalisatrice |
+| care of the self | inquietud de sí | souci de soi |
+| governmentality | gubernamentalidad | gouvernementalité |
+| labour, work, action (Arendt) | labor, trabajo, acción | travail, œuvre, action |
+| thoughtlessness (Arendt) | irreflexión | absence de pensée |
+| space of appearance | espacio de aparición | espace de l'apparence |
+| the Other (Beauvoir) | lo Otro | l'Autre |
+| serious man (Beauvoir) | hombre serio | homme sérieux |
+| sub-man (Beauvoir) | subhombre | sous-homme |
+| the absurd, absurdism (Camus) | lo absurdo, filosofía del absurdo | l'absurde, philosophie de l'absurde |
+| revolt, rebel (Camus) | rebelión, rebelde | révolte, révolté |
+| measure (Camus) | mesura | mesure |
+| to falsify, falsification (Popper) | falsar, falsación | réfuter, réfutation |
+| testable (Popper) | contrastable | testable |
+| demarcation problem | problema de la demarcación | problème de la démarcation |
+| basic statement (Popper) | enunciado básico | énoncé de base |
+| piecemeal social engineering | ingeniería social fragmentaria | ingénierie sociale au coup par coup |
+| picture theory (Wittgenstein) | teoría figurativa | théorie de l'image |
+| nonsense, senseless (*Tractatus*) | sinsentido, sin sentido | non-sens, vide de sens |
+| family resemblance | parecido de familia | ressemblance de famille |
+| hinge (*On Certainty*) | bisagra | gond |
+| performance principle (Marcuse) | principio de actuación | principe de rendement |
+| repressive desublimation | desublimación represiva | désublimation répressive |
+| Great Refusal | Gran Rechazo | Grand Refus |
+| the nonidentical (Adorno) | lo no idéntico | le non-identique |
+| identity thinking (Adorno) | pensamiento identificador | pensée identifiante |
+| priority of the object | primacía del objeto | primat de l'objet |
+| enlightenment (*Dialectic of Enlightenment*) | ilustración, in lower case | *Aufklärung* |
 
 **Names of people** follow the language: Platón and Platon, Aristóteles and Aristote,
 Sócrates and Socrate, Immanuel Kant and Emmanuel Kant.
