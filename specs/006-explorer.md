@@ -27,6 +27,8 @@ is a link that a student can send to another.
 - **AC-006-12** Each side pane collapses and opens again.
 - **AC-006-13** On a screen 390 px wide no page scrolls sideways. The explorer stacks its panes, with the list of entities folded until the reader opens it.
 - **AC-006-14** A translated text says that it is translated from the English, and that its quotations may be translations too, to check before a reader cites them. An English text does not say so.
+- **AC-006-15** At rest no name on the graph covers another name or the portrait of another thinker, or leaves the stage. The chosen entity always shows its name.
+- **AC-006-16** Choosing an entity moves the camera so that the entity and everything it links to are in view.
 
 ## Out of scope
 

@@ -37,7 +37,8 @@ The pipeline computes one position for each entity when it builds the database.
 - The axis lets a reader see who could have read whom.
 - New content moves the neighbours of the new node. A change of a constant in
   `layout.ts` moves every node, so `BUILDER_VERSION` must change with it.
-- The vertical position carries no meaning. The legend must not suggest one.
+- The vertical position carries no meaning. The legend must not suggest one. The
+  explorer draws it 1.5 times higher, to fill the stage.
 
 ## Alternatives
 

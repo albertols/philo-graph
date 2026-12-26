@@ -8,7 +8,9 @@ import type { EdgeType, EntityType, GraphDocument, GraphNode } from "@philo-grap
 import type GraphologyGraph from "graphology";
 import { useEffect, useRef, useState } from "react";
 import type Sigma from "sigma";
+import type { FragmentLayer } from "sigma/rendering";
 import type { Strings } from "../i18n.ts";
+import { type Candidate, frame, placeNames, type Side } from "../lib/stage.ts";
 import type { Theme } from "../lib/theme.ts";
 
 interface GraphCanvasProps {
@@ -26,6 +28,8 @@ type Attributes = Record<string, unknown>;
 interface NodeFlags {
   isActive: boolean;
   isChosen: boolean;
+  /** Where the name of the node stands. A node whose name has no room shows none. */
+  name: Side | "none";
 }
 interface EdgeFlags {
   isActive: boolean;
@@ -42,7 +46,12 @@ interface Live {
   readonly graph: GraphologyGraph;
   active: { nodes: string[]; edges: string[] };
   hovered: string | undefined;
+  /** The names on the stage. */
+  names: Map<string, Side>;
+  /** The view that choosing an entity gave. The reader has not moved the camera while it is this one. */
+  framed: View | undefined;
 }
+type View = { x: number; y: number; ratio: number };
 
 const SHAPES: Partial<Record<EntityType, string>> = {
   School: "diamond",
@@ -50,8 +59,35 @@ const SHAPES: Partial<Record<EntityType, string>> = {
   Term: "triangle",
 };
 
+/**
+ * The baked layout is much wider than high, because time runs across it. The stage is not, so the
+ * drawing takes more height: the nodes stand further apart and more names have room.
+ */
+const STRETCH = 1.5;
+
+/** On a narrow stage, such as a phone, the nodes are smaller, so that the faces do not overlap. */
+const NARROW = { below: 600, scale: 0.65 };
+
 /** Below this many pixels for one unit of the layout, the works and their links are not drawn. */
 const FAR_BELOW = 0.3;
+
+const NAME_FONT = '"Inter Variable", system-ui, sans-serif';
+const nameSize = (isChosen: boolean): number => (isChosen ? 14 : 12);
+/** Without a focus, only a thinker and a node of at least this many pixels show a name. */
+const NAMED_FROM = 8;
+
+/** A ring in the colour of the node over the edge of its portrait, so that the picture is round. */
+const portraitRing: FragmentLayer = {
+  name: "ring",
+  uniforms: [],
+  // 5121 is UNSIGNED_BYTE: the colour comes as four bytes.
+  attributes: [{ name: "ringColor", size: 4, type: 5121, normalized: true, source: "color" }],
+  glsl: `
+vec4 layer_ring(vec4 v_ringColor) {
+  return vec4(v_ringColor.rgb, v_ringColor.a * smoothstep(0.83, 0.88, length(context.uv)));
+}
+`,
+};
 
 const FLOW: ReadonlySet<EdgeType> = new Set(["influenced_by", "student_of"]);
 const CLASH: ReadonlySet<EdgeType> = new Set(["criticised", "opposes"]);
@@ -101,6 +137,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
     let cancelled = false;
     let renderer: Renderer | undefined;
     let observer: ResizeObserver | undefined;
+    let rest: ReturnType<typeof setTimeout> | undefined;
     const camera = live.current?.renderer.getCamera().getState();
 
     void (async () => {
@@ -114,12 +151,13 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
 
       const colour = palette();
       const data = new MultiDirectedGraph();
+      const scale = element.clientWidth < NARROW.below ? NARROW.scale : 1;
       for (const node of graph.nodes) {
         if (hidden.has(node.type)) continue;
         data.addNode(node.id, {
           x: node.x,
-          y: -node.y,
-          size: nodeSize(node),
+          y: -node.y * STRETCH,
+          size: nodeSize(node) * scale,
           label: node.label,
           color: nodeColour(node, colour),
           shape: SHAPES[node.type] ?? "circle",
@@ -145,7 +183,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
       try {
         // The type of the drawing is read from these options: the states and the variable `image`.
         const drawing = new SigmaClass(data, element, {
-          customNodeState: { isActive: false, isChosen: false },
+          customNodeState: { isActive: false, isChosen: false, name: "none" as NodeFlags["name"] },
           customEdgeState: { isActive: false },
           customGraphState: { hasFocus: false, isFar: false },
           primitives: {
@@ -158,7 +196,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
                 rendering.sdfSquare(),
                 rendering.sdfTriangle(),
               ],
-              layers: [rendering.layerFill(), layerImage({ padding: 0.1 })],
+              layers: [rendering.layerFill(), layerImage(), portraitRing],
             },
             edges: {
               paths: [rendering.pathLine()],
@@ -171,8 +209,6 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
             // close view has room for the labels.
             itemSizesReference: "screen",
             zoomToSizeRatioFunction: (ratio: number) => ratio ** 0.5,
-            labelRenderedSizeThreshold: 8,
-            labelDensity: 0.9,
             stagePadding: 56,
             minCameraRatio: 0.04,
             maxCameraRatio: 2,
@@ -188,15 +224,13 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
               color: (node, own, stage) => (stage.hasFocus && !own.isActive ? dim : String(node.color)),
               opacity: (_node, own, stage) => (stage.hasFocus && !own.isActive ? 0.35 : 1),
               label: (node, own, stage) => (stage.hasFocus && !own.isActive ? "" : String(node.label)),
-              // The chosen node and the one under the pointer always show their name; the others
-              // show it where there is room.
-              labelVisibility: (_node, own) => (own.isChosen || own.isHovered ? "visible" : "auto"),
-              labelSize: (_node, own) => (own.isChosen ? 14 : 12),
+              // `nameNodes` finds the names that have room, and the side of the node they stand on.
+              labelVisibility: (_node, own) => (own.name === "none" ? "hidden" : "visible"),
+              labelPosition: (_node, own) => (own.name === "none" ? "below" : own.name),
+              labelSize: (_node, own) => nameSize(own.isChosen),
               labelColor: colour("--graph-label"),
-              labelFont: "Inter Variable, system-ui, sans-serif",
-              // A name sits under its node, on a ground of its own: a line or another name that
-              // crosses it stays behind it.
-              labelPosition: "below",
+              labelFont: NAME_FONT,
+              // A name has a ground of its own: a line that crosses it stays behind it.
               labelBackgroundColor: colour("--graph-label-ground"),
               labelBackgroundPadding: 2,
               depth: (_node, own) => (own.isActive ? "topNodes" : "nodes"),
@@ -223,7 +257,14 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
         return;
       }
 
-      const state: Live = { renderer, graph: data, active: { nodes: [], edges: [] }, hovered: undefined };
+      const state: Live = {
+        renderer,
+        graph: data,
+        active: { nodes: [], edges: [] },
+        hovered: undefined,
+        names: new Map(),
+        framed: undefined,
+      };
       live.current = state;
       if (camera !== undefined) renderer.getCamera().setState(camera);
 
@@ -242,8 +283,26 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
       focus(state, chosen.current, chosen.current);
       if (camera === undefined) centre(state, chosen.current, 0);
 
+      // The names are placed again when the camera comes to rest.
+      renderer.getCamera().on("updated", () => {
+        clearTimeout(rest);
+        rest = setTimeout(() => nameNodes(state, chosen.current), 80);
+      });
+      // A name is measured with its own font.
+      void document.fonts.ready.then(() => {
+        if (!cancelled) nameNodes(state, chosen.current);
+      });
+
       // A pane that opens or closes changes the room of the stage without a resize of the window.
-      observer = new ResizeObserver(() => renderer?.resize().scheduleRender());
+      observer = new ResizeObserver(() => {
+        state.renderer.resize().scheduleRender();
+        const now = state.renderer.getCamera().getState();
+        const { framed } = state;
+        const isUntouched =
+          framed !== undefined && framed.x === now.x && framed.y === now.y && framed.ratio === now.ratio;
+        if (isUntouched) centre(state, chosen.current, 0);
+        nameNodes(state, chosen.current);
+      });
       observer.observe(element);
 
       element.dataset.nodes = String(data.order);
@@ -256,11 +315,13 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
           const at = renderer?.getNodeDisplayData(id);
           return at === undefined ? undefined : renderer?.framedGraphToViewport(at);
         },
+        names: () => [...state.names.keys()],
       };
     })();
 
     return () => {
       cancelled = true;
+      clearTimeout(rest);
       observer?.disconnect();
       delete element.dataset.ready;
       renderer?.kill();
@@ -338,24 +399,77 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
   );
 }
 
-/** Brings a node to the middle of the stage, close enough to read the names around it. */
+/** Moves the camera so that a node and everything it links to are in view. */
 function centre(state: Live, id: string | undefined, duration: number): void {
   if (id === undefined || !state.graph.hasNode(id)) return;
-  const at = state.renderer.getNodeDisplayData(id);
-  if (at === undefined) return;
-  const camera = state.renderer.getCamera();
-  const target = { x: at.x, y: at.y, ratio: Math.min(camera.ratio, 0.5) };
+  const { renderer, graph } = state;
+  // The reading pane may have just opened and taken a part of the stage.
+  renderer.resize();
+  const stage = renderer.getDimensions();
+  const whole = { cameraState: { x: 0.5, y: 0.5, ratio: 1, angle: 0 } };
+  const from = renderer.viewportToFramedGraph({ x: 0, y: 0 }, whole);
+  const to = renderer.viewportToFramedGraph({ x: stage.width, y: stage.height }, whole);
+  const points = [id, ...graph.neighbors(id)].flatMap((node) => renderer.getNodeDisplayData(node) ?? []);
+  if (points.length === 0) return;
+  const target = frame(points, { width: Math.abs(to.x - from.x), height: Math.abs(to.y - from.y) }, stage);
+  state.framed = target;
+  const camera = renderer.getCamera();
   if (duration === 0) camera.setState(target);
   else void camera.animate(target, { duration });
+  // The names of the view that comes, so that they do not change when it is there.
+  nameNodes(state, id, target);
 }
 
-/**
- * Sigma makes a new picking texture for each frame, binds it to the texture unit that happens to
- * be active and leaves it there. A layer that samples that unit and has no texture of its own (the
- * image layer, until the first portrait has loaded) then reads the texture that the frame draws
- * into. WebGL refuses such a draw, and no node answers a click. So a spare unit is made active
- * before each frame: the picking texture lands where no layer reads.
- */
+let ruler: CanvasRenderingContext2D | null | undefined;
+
+/** Shows the names that have room: of the active nodes, or without a focus of the large ones. */
+function nameNodes(state: Live, chosen: string | undefined, view?: View): void {
+  const { renderer, graph } = state;
+  const camera = { ...renderer.getCamera().getState(), ...view };
+  const hasFocus = state.active.nodes.length > 0;
+  ruler ??= document.createElement("canvas").getContext("2d");
+
+  const candidates: Candidate[] = [];
+  const portraits: { left: number; right: number; top: number; bottom: number }[] = [];
+  for (const id of hasFocus ? state.active.nodes : graph.nodes()) {
+    const at = renderer.getNodeDisplayData(id);
+    if (at === undefined) continue;
+    const { x, y } = renderer.framedGraphToViewport(at, { cameraState: camera });
+    const size = Number(graph.getNodeAttribute(id, "size"));
+    const radius = renderer.scaleSize(size, camera.ratio);
+    const isThinker = graph.getNodeAttribute(id, "kind") === "Thinker";
+    if (isThinker)
+      portraits.push({ left: x - radius, right: x + radius, top: y - radius, bottom: y + radius });
+    if (!hasFocus && !isThinker && radius < NAMED_FROM) continue;
+    const pixels = nameSize(id === chosen);
+    if (ruler) ruler.font = `${pixels}px ${NAME_FONT}`;
+    const label = String(graph.getNodeAttribute(id, "label"));
+    candidates.push({
+      id,
+      x,
+      y,
+      radius,
+      width: ruler?.measureText(label).width ?? label.length * 7,
+      height: pixels * 1.25,
+      rank: (isThinker ? 100 : 0) + size,
+      forced: id === chosen || id === state.hovered,
+    });
+  }
+
+  const names = placeNames(candidates, portraits, renderer.getDimensions());
+  const gone = [...state.names.keys()].filter((id) => !names.has(id) && graph.hasNode(id));
+  if (gone.length > 0) renderer.setNodesState(gone, { name: "none" });
+  for (const side of ["below", "above", "right", "left"] as const) {
+    const moved = [...names].filter(([id, at]) => at === side && state.names.get(id) !== side);
+    if (moved.length > 0)
+      renderer.setNodesState(
+        moved.map(([id]) => id),
+        { name: side },
+      );
+  }
+  state.names = names;
+}
+
 /** Tells the stage when the view becomes far or near, at each move of the camera and each resize. */
 function watchDistance(renderer: Renderer): void {
   let far = false;
@@ -370,6 +484,13 @@ function watchDistance(renderer: Renderer): void {
   look();
 }
 
+/**
+ * Sigma makes a new picking texture for each frame, binds it to the texture unit that happens to
+ * be active and leaves it there. A layer that samples that unit and has no texture of its own (the
+ * image layer, until the first portrait has loaded) then reads the texture that the frame draws
+ * into. WebGL refuses such a draw, and no node answers a click. So a spare unit is made active
+ * before each frame: the picking texture lands where no layer reads.
+ */
 function keepPickingApart(renderer: Renderer, element: HTMLElement): void {
   const gl = element.querySelector("canvas")?.getContext("webgl2");
   if (!gl) return;
@@ -386,6 +507,7 @@ function focus(state: Live, id: string | undefined, chosen: string | undefined):
   if (id === undefined || !graph.hasNode(id)) {
     state.active = { nodes: [], edges: [] };
     renderer.setGraphState({ hasFocus: false });
+    nameNodes(state, chosen);
     return;
   }
   state.active = { nodes: [id, ...graph.neighbors(id)], edges: graph.edges(id) };
@@ -396,4 +518,5 @@ function focus(state: Live, id: string | undefined, chosen: string | undefined):
     renderer.setNodeState(chosen, { isChosen: true });
   }
   renderer.setGraphState({ hasFocus: true });
+  nameNodes(state, chosen);
 }

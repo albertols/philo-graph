@@ -95,6 +95,30 @@ describe("the explorer and the reading pane", () => {
     expect(search().get("node")).toBe("thinkers/hume");
   });
 
+  it("AC-006-16 brings a chosen entity and all that it links to into view, with its name", async () => {
+    await open("/en/explore");
+    await page.locator('[data-testid="entity-list"] a', { hasText: "Immanuel Kant" }).click();
+    await reading("thinkers/kant").waitFor();
+    await page.waitForTimeout(900); // the move of the camera
+    const view = await page.evaluate(() => {
+      type At = { x: number; y: number };
+      const { philoGraph: graph } = window as unknown as {
+        philoGraph: { position(id: string): At; names(): string[] };
+      };
+      const stage = (document.querySelector('[data-testid="graph"]') as HTMLElement).getBoundingClientRect();
+      const linked = ["thinkers/kant", "thinkers/hume", "works/critique-of-pure-reason"];
+      return {
+        names: graph.names(),
+        inside: linked.map((id) => {
+          const { x, y } = graph.position(id);
+          return x > 0 && y > 0 && x < stage.width && y < stage.height;
+        }),
+      };
+    });
+    expect(view.inside).toEqual([true, true, true]);
+    expect(view.names).toContain("thinkers/kant");
+  });
+
   it("AC-006-03 switches the depth, keeps it in the address and names a missing depth", async () => {
     await open("/en/explore?node=thinkers%2Fkant");
     await page.locator('a.depth[data-depth="medium"]').click();

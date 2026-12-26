@@ -253,7 +253,7 @@ const es: Strings = {
 };
 
 const fr: Strings = {
-  tagline: "Une carte ouverte de la philosophie : penseurs, idées, écoles et les liens entre eux.",
+  tagline: "Une carte ouverte de la philosophie\u00a0: penseurs, idées, écoles et les liens entre eux.",
   home: "Accueil",
   explore: "Explorer",
   language: "Langue",
@@ -263,7 +263,7 @@ const fr: Strings = {
 
   heroTitle: "La philosophie comme une carte à parcourir",
   heroLead:
-    "Choisissez un penseur et suivez les lignes : qui a formé qui, quelle idée répond à laquelle, où commence une école. Lisez chacun en une minute, en dix, ou en profondeur.",
+    "Choisissez un penseur et suivez les lignes\u00a0: qui a formé qui, quelle idée répond à laquelle, où commence une école. Lisez chacun en une minute, en dix, ou en profondeur.",
   openGraph: "Ouvrir le graphe",
   startWith: "Commencer par",
   countThinkers: "penseurs",
@@ -280,7 +280,7 @@ const fr: Strings = {
   languagesBody: "Changez à tout moment et restez sur le même penseur, à la même profondeur.",
   thinkersTitle: "Penseurs sur la carte",
   noDataset:
-    "Il n’y a pas encore de base de données. Lancez la plateforme avec « pnpm start » : elle en construit une à partir de content/.",
+    "Il n’y a pas encore de base de données. Lancez la plateforme avec «\u00a0pnpm start\u00a0»\u00a0: elle en construit une à partir de content/.",
   status: "État",
   version: "Version",
   store: "Stockage",
@@ -322,7 +322,7 @@ const fr: Strings = {
   fallback: "Ce texte n’est pas encore traduit. Il est affiché en anglais.",
   stale: "Le texte anglais a changé après cette traduction. Des détails peuvent différer.",
   translatedQuotes:
-    "Texte traduit de l’anglais. Ses citations peuvent l’être aussi : vérifiez la source avant de les reprendre.",
+    "Texte traduit de l’anglais. Ses citations peuvent l’être aussi\u00a0: vérifiez la source avant de les reprendre.",
   notes: "Notes",
   sources: "Sources",
   copy: "Copier le lien",
