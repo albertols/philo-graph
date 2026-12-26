@@ -161,10 +161,10 @@ describe("the explorer and the reading pane", () => {
     expect(await page.getByTestId("fallback").count()).toBe(0);
   });
 
-  it("AC-006-14 says that the quotations of a translated text are translated too", async () => {
+  it("AC-006-14 says that a translated text may hold translated quotations", async () => {
     await open("/es/explore?node=thinkers%2Fhume");
     expect(await page.getByTestId("translated").textContent()).toBe(
-      "Las citas están traducidas del texto inglés. No proceden de una edición publicada.",
+      "Texto traducido del inglés. Sus citas también pueden ser traducciones: comprueba la fuente antes de citarlas.",
     );
     // An English text, and an English text that stands in for a missing translation, say nothing.
     await open("/en/explore?node=thinkers%2Fhume");

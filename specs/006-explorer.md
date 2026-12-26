@@ -26,7 +26,7 @@ is a link that a student can send to another.
 - **AC-006-11** A button switches between the light and the dark theme, and the choice lasts across visits.
 - **AC-006-12** Each side pane collapses and opens again.
 - **AC-006-13** On a screen 390 px wide no page scrolls sideways. The explorer stacks its panes, with the list of entities folded until the reader opens it.
-- **AC-006-14** A translated text says that its quotations are translated from the English text, and are not taken from a published edition. An English text does not say so.
+- **AC-006-14** A translated text says that it is translated from the English, and that its quotations may be translations too, to check before a reader cites them. An English text does not say so.
 
 ## Out of scope
 

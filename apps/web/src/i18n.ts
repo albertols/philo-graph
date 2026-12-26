@@ -75,7 +75,8 @@ const en = {
   writtenBy: "Written by",
   fallback: "This text is not translated yet. It is shown in English.",
   stale: "The English text changed after this translation was made. Details may differ.",
-  translatedQuotes: "Quotations are translated from the English text. They are not from a published edition.",
+  translatedQuotes:
+    "Translated from the English. Its quotations may be translations too: check the source before you cite them.",
   notes: "Notes",
   sources: "Sources",
   copy: "Copy the link",
@@ -198,7 +199,8 @@ const es: Strings = {
   writtenBy: "Escrito por",
   fallback: "Este texto aún no está traducido. Se muestra en inglés.",
   stale: "El texto inglés cambió después de esta traducción. Puede haber diferencias.",
-  translatedQuotes: "Las citas están traducidas del texto inglés. No proceden de una edición publicada.",
+  translatedQuotes:
+    "Texto traducido del inglés. Sus citas también pueden ser traducciones: comprueba la fuente antes de citarlas.",
   notes: "Notas",
   sources: "Fuentes",
   copy: "Copiar el enlace",
@@ -320,7 +322,7 @@ const fr: Strings = {
   fallback: "Ce texte n’est pas encore traduit. Il est affiché en anglais.",
   stale: "Le texte anglais a changé après cette traduction. Des détails peuvent différer.",
   translatedQuotes:
-    "Les citations sont traduites du texte anglais. Elles ne proviennent pas d’une édition publiée.",
+    "Texte traduit de l’anglais. Ses citations peuvent l’être aussi : vérifiez la source avant de les reprendre.",
   notes: "Notes",
   sources: "Sources",
   copy: "Copier le lien",
