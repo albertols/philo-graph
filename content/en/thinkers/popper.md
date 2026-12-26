@@ -52,7 +52,9 @@ sources:
   - { id: three-worlds-1, resource: "https://tannerlectures.org/documents/three-worlds/", title: "Three Worlds, the Tanner Lecture on Human Values, University of Michigan, 1978, section I (Tanner Lectures)", x-philo-author: "Karl Popper", x-philo-kind: primary }
   - { id: three-worlds-9, resource: "https://tannerlectures.org/documents/three-worlds/", title: "Three Worlds, the Tanner Lecture on Human Values, University of Michigan, 1978, section IX (Tanner Lectures)", x-philo-author: "Karl Popper", x-philo-kind: primary }
   - { id: three-worlds-14, resource: "https://tannerlectures.org/documents/three-worlds/", title: "Three Worlds, the Tanner Lecture on Human Values, University of Michigan, 1978, section XIV (Tanner Lectures)", x-philo-author: "Karl Popper", x-philo-kind: primary }
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:59:29Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:08:15Z" }
+verified:
+  - { by: "citation-checker/claude-opus-5-6", at: "2026-12-26T15:08:40Z" }
 x-philo-wikidata: Q81244
 x-philo-born: 1902
 x-philo-died: 1994
@@ -68,14 +70,6 @@ x-philo-edges:
   - { type: authored, target: /works/the-open-society-and-its-enemies.md, sources: [wikidata, sep-popper-1] }
   - { type: authored, target: /works/conjectures-and-refutations.md, sources: [wikidata, iep-popper-science-1] }
   - { type: authored, target: /works/the-poverty-of-historicism.md, sources: [wikidata, iep-popper-science-1] }
-  - type: influenced_by
-    target: /thinkers/hume.md
-    sources: [sep-popper-3, sep-popper-5, iep-popper-science-2d]
-    note: Popper accepts Hume's criticism of induction and builds his account of science on it, while he rejects Hume's appeal to habit.
-  - type: influenced_by
-    target: /thinkers/kant.md
-    sources: [sep-popper-12]
-    note: The source says that Popper follows Kant in rejecting the view that observation statements are beyond correction.
   - type: founded
     target: /schools/critical-rationalism.md
     sources: [iep-critical-rationalism-2]
@@ -104,7 +98,7 @@ x-philo-edges:
   - type: develops
     target: /concepts/paradox-of-tolerance.md
     sources: [rijpkema-2012]
-    note: The paradox is described in a note to chapter 7 of The Open Society and Its Enemies.
+    note: The source names it as one of three paradoxes that Popper discusses, with those of democracy and of freedom.
   - type: criticised
     target: /schools/logical-positivism.md
     sources: [iep-popper-science-1, iep-popper-science-2]
@@ -120,7 +114,7 @@ x-philo-edges:
   - type: criticised
     target: /thinkers/hegel.md
     sources: [iep-popper-1c, sep-hegel-social-1-1, sep-dialectics-4]
-    note: He called Hegel the father of modern historicism and totalitarianism.
+    note: He called Hegel "the father of modern historicism and totalitarianism".
   - type: criticised
     target: /thinkers/marx.md
     sources: [iep-popper-1c]
@@ -142,7 +136,7 @@ x-philo-edges:
     note: He argued that to accept contradictions, as Hegel's dialectic seems to do, would mean the breakdown of science.
   - type: criticised
     target: /concepts/totalitarianism.md
-    sources: [sep-popper-1, iep-popper-1]
+    sources: [sep-popper-1]
 x-philo-resources:
   - { title: "Karl Popper (Wikipedia)", url: "https://en.wikipedia.org/wiki/Karl_Popper", kind: wikipedia, lang: en }
   - { title: "Karl Popper (Wikipedia)", url: "https://es.wikipedia.org/wiki/Karl_Popper", kind: wikipedia, lang: es }
@@ -159,13 +153,13 @@ x-philo-resources:
 
 # Intro
 
-Karl Popper (1902–1994) was a philosopher of science and politics, born in Vienna, who spent most of his career in London.[^sep-popper-1] He asked what makes a theory scientific. His answer: it must take a risk.[^iep-popper-science-2] You can never prove that all swans are white, however many white swans you count, but one black swan shows that the claim is false.[^iep-popper-science-2d] A theory that no possible observation could contradict is not science, though it may still be useful.[^iep-popper-science-2] He carried the same spirit into politics. In an [open society](../concepts/open-society.md) people are free to criticise what the government does, and voters can remove bad rulers without violence.[^sep-popper-8][^iep-popper-2a]
+Karl Popper (1902–1994) was a philosopher of science and politics, born in Vienna, who spent most of his career in London.[^sep-popper-1] He asked what makes a theory scientific. His answer: it must take a risk.[^iep-popper-science-2] You can never prove that all swans are white, however many white swans you count, but one black swan shows that the claim is false.[^iep-popper-science-2d] A theory that no possible observation could contradict is not science, though it may still be useful.[^iep-popper-science-2] He carried the same spirit into politics: in an [open society](../concepts/open-society.md) people are free to criticise what the government does, and voters can remove bad rulers without violence.[^sep-popper-8][^iep-popper-2a]
 
 # Medium
 
 ## Life and writings
 
-Popper was born in Vienna to parents of Jewish origin.[^sep-popper-1] In 1919 he was for a short time a Marxist; in those years he also met the theories of [Freud](freud.md) and Adler and heard Einstein lecture.[^sep-popper-1] His first major book appeared in 1935 and in English in 1959, as [*The Logic of Scientific Discovery*](../works/the-logic-of-scientific-discovery.md).[^iep-popper-science-1] He moved to New Zealand in 1937, published [*The Open Society and Its Enemies*](../works/the-open-society-and-its-enemies.md) in 1945, and then taught at the London School of Economics until 1969.[^sep-popper-1]
+Popper was born in Vienna to parents of Jewish origin.[^sep-popper-1] In 1919 he was for a short time a Marxist; in those years he also met the theories of [Freud](freud.md) and Adler and heard Einstein lecture.[^sep-popper-1] His first major book appeared in 1935 and in English in 1959, as [*The Logic of Scientific Discovery*](../works/the-logic-of-scientific-discovery.md).[^iep-popper-science-1] He moved to New Zealand in 1937, published [*The Open Society and Its Enemies*](../works/the-open-society-and-its-enemies.md) in 1945, and then taught at the London School of Economics until 1969.[^sep-popper-1][^iep-popper-science-1]
 
 ## What makes a theory scientific
 
@@ -195,11 +189,11 @@ Popper was born in Vienna in 1902 and took his doctorate there in 1928 under the
 
 ## The demarcation problem
 
-In 1933 Popper gave the [demarcation problem](../concepts/demarcation-problem.md) its name: the request for a criterion that separates the statements of empirical science from others.[^sep-pseudo-science-4-2] He called it the "key to most of the fundamental problems in the philosophy of science" (*Conjectures and Refutations*, p. 42).[^sep-pseudo-science-4-3] He raised three objections to the criterion of the [logical positivists](../schools/logical-positivism.md), verifiability.[^iep-popper-science-2] It admits claims such as "unicorns exist", which no failed search can refute; it excludes universal claims such as "all swans are white", which are common in science; and it cannot itself be verified.[^iep-popper-science-2]
+In 1933 Popper gave the [demarcation problem](../concepts/demarcation-problem.md) its name: the request for a criterion that separates the statements of empirical science from metaphysical ones.[^sep-pseudo-science-4-2] He called it the "key to most of the fundamental problems in the philosophy of science" (*Conjectures and Refutations*, 1962 edition, p. 42).[^sep-pseudo-science-4-3] He raised three objections to the criterion of the [logical positivists](../schools/logical-positivism.md), verifiability.[^iep-popper-science-2] It admits claims such as "unicorns exist", which no failed search can refute; it excludes universal claims such as "all swans are white", which are common in science; and it cannot itself be verified.[^iep-popper-science-2]
 
-His own criterion, [falsifiability](../concepts/falsifiability.md), asks that statements be "capable of conflicting with possible, or conceivable observations" (*Conjectures and Refutations*, p. 39).[^sep-pseudo-science-4-3] It rests on a logical asymmetry: experience cannot verify a universal statement, but one genuine counter-instance falsifies it.[^sep-popper-3] A law is therefore a prohibition: the conservation of energy says that there is no perpetual motion machine.[^sep-popper-3] The theories of [Freud](freud.md) and Adler prohibit nothing; they were "simply non-testable, irrefutable" (*Conjectures and Refutations*, p. 37).[^sep-popper-2] Popper did not call unfalsifiable claims meaningless, and he allowed that a theory may become testable later, as that of Copernicus did.[^iep-popper-science-2][^iep-popper-science-2a]
+His own criterion, [falsifiability](../concepts/falsifiability.md), asks that statements be "capable of conflicting with possible, or conceivable observations" (*Conjectures and Refutations*, 1962 edition, p. 39).[^sep-pseudo-science-4-3] It rests on a logical asymmetry: experience cannot verify a universal statement, but one genuine counter-instance falsifies it.[^sep-popper-3] A law is therefore a prohibition: the conservation of energy says that there is no perpetual motion machine.[^sep-popper-3] The theories of [Freud](freud.md) and Adler prohibit nothing; they were "simply non-testable, irrefutable" (*Conjectures and Refutations*, 1963 edition, p. 37).[^sep-popper-2] Popper did not call unfalsifiable claims meaningless, and he allowed that a theory may become testable later, as that of Copernicus did.[^iep-popper-science-2][^iep-popper-science-2a]
 
-Logic alone is not enough, because an assumption can always be added to save a theory.[^sep-scientific-method-3-3] Popper therefore judges how scientists respond to a failed prediction.[^iep-popper-science-2b] When Uranus strayed from its expected orbit, astronomers kept Newton's laws and supposed an unseen planet; that yielded a new prediction, and Neptune was discovered in 1846.[^iep-popper-science-2b] [Marxism](../schools/marxism.md), by contrast, had made definite predictions, but on his account its defenders met their failure with excuses that predicted nothing new.[^iep-popper-science-2b] It "broke the methodological rule that we must accept falsification" ("Replies to My Critics", 1974, p. 985).[^iep-popper-science-2b]
+Logic alone is not enough, because it is easy to save a theory by adding an assumption.[^sep-scientific-method-3-3] Popper therefore judges how scientists respond to a failed prediction.[^iep-popper-science-2b] When Uranus strayed from its expected orbit, astronomers kept Newton's laws and supposed an unseen planet; that yielded a new prediction, and Neptune was discovered in 1846.[^iep-popper-science-2b] [Marxism](../schools/marxism.md), by contrast, had made definite predictions, but on his account its defenders met their failure with excuses that predicted nothing new.[^iep-popper-science-2b] It "broke the methodological rule that we must accept falsification" ("Replies to My Critics", 1974, p. 985).[^iep-popper-science-2b]
 
 ## Basic statements
 
@@ -207,29 +201,29 @@ What contradicts a theory is a *basic statement*: a singular claim that somethin
 
 ## Induction, corroboration and truth
 
-Popper divides the [problem of induction](../concepts/problem-of-induction.md) in two.[^iep-popper-science-2d] On the logical problem he sides with [Hume](hume.md): instances never justify a law, and our theories "remain forever guesses, conjectures, [and] hypotheses" ("Replies", p. 1019).[^iep-popper-science-2d] On the psychological problem, why we nevertheless expect laws to hold, he rejects Hume's appeal to habit, since it would make our belief in laws irrational.[^iep-popper-science-2d] His way out is that science does not use induction: a hypothesis entails a prediction, and a false prediction refutes the hypothesis by *modus tollens*, a deductive step.[^sep-induction-6]
+Popper divides the [problem of induction](../concepts/problem-of-induction.md) in two.[^iep-popper-science-2d] On the logical problem he sides with [Hume](hume.md): instances never justify a law, and our theories "remain forever guesses, conjectures, [and] hypotheses" ("Replies", p. 1019).[^iep-popper-science-2d] On the psychological problem, why we nevertheless expect laws to hold, he rejects Hume's appeal to habit, since it would make our belief in laws irrational.[^iep-popper-science-2d] His way out is that science does not use induction: a prediction is deduced from a hypothesis, and when it turns out false the hypothesis falls by *modus tollens*, a deductive step.[^sep-induction-6]
 
 Theories are then compared by content and by tests.[^iep-popper-science-2d] The more a theory says, the less probable it is and the better it can be tested, so science should want bold theories, not probable ones.[^sep-popper-6] A theory that passes a severe test is *corroborated*, and for Popper this is no evidence that it is true.[^iep-popper-science-2d]
 
-At first he avoided calling corroborated theories true; later he accepted Tarski's version of the correspondence theory of truth.[^sep-popper-6] In [*Conjectures and Refutations*](../works/conjectures-and-refutations.md) (1963) he proposed that one theory is closer to the truth than another if it has more true consequences without more false ones, or fewer false ones without fewer true ones.[^sep-truthlikeness-1-2] In 1974 Pavel Tichý and David Miller proved independently that on this definition no false theory is closer to the truth than any other.[^sep-truthlikeness-1-2][^sep-popper-6] Popper admitted the defect and kept the idea as a guide in appraising theories.[^sep-popper-6]
+At first he avoided calling corroborated theories true; later he accepted Tarski's version of the correspondence theory of truth.[^sep-popper-6] In [*Conjectures and Refutations*](../works/conjectures-and-refutations.md) (1963) he proposed that one theory is closer to the truth than another if it has more true consequences without more false ones, or fewer false ones without fewer true ones.[^sep-truthlikeness-1-2] In 1974 Pavel Tichý and David Miller proved independently that, on this definition, one false theory can never be nearer to the truth than another.[^sep-truthlikeness-1-2][^sep-popper-6] Popper admitted the defect and kept the idea as a guide in appraising theories.[^sep-popper-6]
 
 His later work describes the growth of knowledge as evolution: a problem, a tentative theory, the elimination of errors, new problems.[^sep-popper-7] Theories belong to "world 3", "the world of the products of the human mind", beside the physical world 1 and the mental world 2.[^three-worlds-1] They are real, he argues, because science has changed the physical world, although they act on it only through minds that grasp them.[^three-worlds-9][^three-worlds-14]
 
 ## Against historicism
 
-Historicism is "an approach to the social sciences which assumes that historical prediction is their principal aim" (*Poverty*, p. 3), an aim to be reached by finding the laws or trends of history.[^iep-popper-science-5] Popper has several arguments against it.
+Historicism is "an approach to the social sciences which assumes that historical prediction is their principal aim" (*Poverty*, p. 3), an aim to be reached by finding the laws or trends of history.[^iep-popper-science-5] Three of Popper's arguments against it follow.
 
-- **Knowledge.** The growth of knowledge influences history, and no society can predict scientifically what it will come to know; so the future course of history cannot be predicted.[^sep-popper-10]
+- **Knowledge.** The growth of knowledge influences history, and no society can predict scientifically what it will come to know; so nobody can foretell where history will go.[^sep-popper-10]
 - **Laws and trends.** A law is universal; a trend depends on conditions and may end when they change, so it cannot support a prophecy.[^sep-popper-10][^iep-popper-1c]
-- **Eclipses.** Long-range forecasts work only for isolated, stationary and recurrent systems such as the solar system: "The fact that we predict eclipses does not, therefore, provide a valid reason for expecting that we can predict revolutions" (*Conjectures and Refutations*, p. 340).[^sep-popper-9]
+- **Eclipses.** Long-range forecasts work only for isolated, stationary and recurrent systems such as the solar system: "The fact that we predict eclipses does not, therefore, provide a valid reason for expecting that we can predict revolutions" (*Conjectures and Refutations*, 1963 edition, p. 340).[^sep-popper-9]
 
-*The Open Society* looks for the roots of [totalitarianism](../concepts/totalitarianism.md) in Greece.[^iep-popper-1a] Athens in the fifth century BCE began to examine its own customs and became the first [open society](../concepts/open-society.md); the unease that followed, the "strain of civilization", made others long for the closed society of tribe, rank and unquestioned authority.[^iep-popper-1a] Popper makes [Plato](plato.md) the champion of that return, and says that he betrayed the critical spirit of his teacher [Socrates](socrates.md).[^iep-popper-1a] Three ideas serve it: holism, which ranks the group above its members; essentialism, the search for the hidden nature of things; and historicism.[^iep-popper-1b] In [Aristotle](aristotle.md) he finds the link to [Hegel](hegel.md) and [Marx](marx.md), whom he charges with helping modern closed societies to emerge.[^iep-popper-1b]
+*The Open Society* looks for the roots of [totalitarianism](../concepts/totalitarianism.md) in Greece.[^iep-popper-1a] On his account, Athens in the fifth century BCE began to examine its own customs and became the first [open society](../concepts/open-society.md); the unease that followed, the "strain of civilization", made others long for the closed society of tribe, rank and unquestioned authority.[^iep-popper-1a] Popper makes [Plato](plato.md) the champion of that return, and says that he betrayed the critical spirit of his teacher [Socrates](socrates.md).[^iep-popper-1a] Three ideas serve it: holism, which ranks the group above its members; essentialism, the search for the hidden nature of things; and historicism.[^iep-popper-1b] In [Aristotle](aristotle.md) he finds the link to [Hegel](hegel.md) and [Marx](marx.md), whom he charges with helping modern closed societies to emerge.[^iep-popper-1b]
 
 ## The open society
 
 Popper replaces the question "Who should rule?" with another: "How can we so organize political institutions that bad or incompetent rulers can be prevented from doing too much damage?" (*Open Society* I, p. 121).[^iep-popper-2a] Democracy answers it best because voters can change the government without bloodshed, not because the majority is always right.[^iep-popper-2a]
 
-Reform should be *piecemeal*: small in scale, aimed at concrete problems, and adjusted in the light of its effects.[^iep-popper-2b] *Utopian engineering*, which remodels the whole of society on a blueprint, has consequences that nobody can foresee, and it concentrates power in a few hands.[^iep-popper-1d] Because it changes everything at once, its planners cannot find out what went wrong.[^iep-popper-science-5] Politics should aim to reduce suffering, not to increase happiness, a view called negative utilitarianism.[^iep-popper-2c] Popper adds that the state must protect the economically weak from the economically strong.[^iep-popper-2d] A note to chapter 7 of *The Open Society* adds the [paradox of tolerance](../concepts/paradox-of-tolerance.md): unlimited tolerance leads to the disappearance of tolerance.[^rijpkema-2012]
+He wants reform to be *piecemeal*: small in scale, aimed at concrete problems, and adjusted in the light of its effects.[^iep-popper-2b] *Utopian engineering*, which remodels the whole of society on a blueprint, has in his view consequences that nobody can foresee, and it concentrates power in a few hands.[^iep-popper-1d] Because it changes everything at once, its planners cannot find out what went wrong.[^iep-popper-science-5] The main aim of politics, he holds, is to reduce suffering, not to increase happiness; he calls this negative utilitarianism.[^iep-popper-2c] He adds that the state must protect the economically weak from the economically strong.[^iep-popper-2d] He also names a [paradox of tolerance](../concepts/paradox-of-tolerance.md): tolerance without limits destroys itself.[^rijpkema-2012]
 
 ## Debates
 
@@ -237,17 +231,17 @@ Reform should be *piecemeal*: small in scale, aimed at concrete problems, and ad
 
 **What exactly is refuted?** A prediction usually depends on many assumptions besides the theory, and the fault may lie in any of them (the Duhem–Quine thesis).[^iep-popper-science-2b] Popper allows such assumptions to be changed if the change brings new testable predictions.[^iep-popper-science-2b] Thornton sees a major alteration of his position here, and some critics conclude that falsificationism fares no better than verificationism.[^sep-popper-12] Lakatos adds that if basic statements are accepted by convention, a "falsified" theory may still be true.[^sep-popper-12]
 
-**Has induction really gone?** Wesley Salmon objects that corroboration concerns past performance and gives no reason to expect more accurate predictions.[^iep-popper-science-3] Lakatos asked Popper for a "whiff of 'inductivism'", a principle to link success in tests with nearness to the truth.[^sep-lakatos-3-6] David Miller has defended a critical rationalism in Popper's style.[^iep-popper-science-3]
+**Has induction really gone?** Wesley Salmon objects that corroboration concerns past performance and gives no reason to expect more accurate predictions.[^iep-popper-science-3] Lakatos asked Popper for a "whiff of 'inductivism'", a principle to link success in tests with nearness to the truth.[^sep-lakatos-3-6] David Miller has defended a [critical rationalism](../schools/critical-rationalism.md) in Popper's style.[^iep-popper-science-3]
 
-**Is the line in the right place?** Critics reply that most pseudosciences, such as astrology, have been tested and refuted, and are not untestable.[^sep-pseudo-science-4-3] Popper answered that a doctrine loses its scientific status when its promoters will not accept falsification.[^sep-pseudo-science-4-3] Adolf Grünbaum argued that Freud's theory is falsifiable and that Popper overlooked what Freud wrote.[^sep-popper-12] On [natural selection](../concepts/natural-selection.md) Popper changed his mind: he had called Darwinism untestable, and in 1977 he withdrew the charge that the theory is a tautology.[^sep-pseudo-science-4-3]
+**Is the line in the right place?** Critics reply that most pseudosciences, such as astrology, have been tested and refuted, and are not untestable.[^sep-pseudo-science-4-3] Popper answered that a doctrine ceases to be scientific when those who promote it refuse to accept falsification.[^sep-pseudo-science-4-3] Adolf Grünbaum argued that Freud's theory is falsifiable and that Popper overlooked what Freud wrote.[^sep-popper-12] On [natural selection](../concepts/natural-selection.md) Popper changed his mind: he had called Darwinism untestable, and in 1977 he withdrew the charge that the theory is a tautology.[^sep-pseudo-science-4-3]
 
-**Is he fair to Plato, Hegel and Marx?** Classicists charged him with an unhistorical reading and tendentious translations, and exposed errors in his scholarship.[^iep-popper-1b] Brown finds clearly totalitarian features in Plato's ideal city, but not obviously totalitarian aims.[^sep-republic-4-4] Brooks reports that most commentators today think Popper wrong about Hegel's authoritarianism.[^sep-hegel-social-1-1] Hudelson argues that Marx did not hold many of the tenets that Popper calls historicist, and did not confuse trends with laws.[^sep-popper-12]
+**Is he fair to Plato, Hegel and Marx?** Classicists charged him with an unhistorical reading and tendentious translations, and exposed errors in his scholarship.[^iep-popper-1b] Brown finds clearly totalitarian features in Plato's ideal city, but not obviously totalitarian aims.[^sep-republic-4-4] Brooks reports that most commentators today think Popper wrong about Hegel's authoritarianism.[^sep-hegel-social-1-1] Hudelson argues that many views that Popper calls historicist were not Marx's, and that Marx did not mix up trends and laws as Popper says.[^sep-popper-12]
 
 **Left or right?** Libertarians, conservatives and socialists have all claimed him.[^iep-popper-2d] Shearmur and Radnitzky pull his theory towards Hayek and free markets; Hacohen and Agassi find in it a basis for active social reform.[^iep-critical-rationalism-11]
 
 ## Open problems
 
-[Critical rationalism](../schools/critical-rationalism.md) raises a question about itself: why choose reason? Wettersten holds that Popper had no answer in *The Open Society* beyond sympathy for others.[^iep-critical-rationalism-2] Popper's definition of closeness to the truth failed, and one simple repair fails too: if only true consequences count, adding any arbitrary claim to a false theory brings it closer to the truth.[^sep-truthlikeness-1-2] And if social science explains as natural science does, as Popper held, it is unclear why it must explain through individuals.[^sep-methodological-individualism-3]
+What makes the choice of an open society a rational one? Wettersten holds that Popper had no answer, and that he only traced the acceptance of reason to sympathy for others.[^iep-critical-rationalism-2] Popper's definition of closeness to the truth failed, and one simple repair fails too: if only true consequences count, adding any arbitrary claim to a false theory brings it closer to the truth.[^sep-truthlikeness-1-2] And if social science explains as natural science does, as Popper held, it is unclear why it must explain through individuals.[^sep-methodological-individualism-3]
 
 [^sep-popper-1]: Thornton, "Karl Popper", SEP, section 1.
 [^sep-popper-2]: Thornton, "Karl Popper", SEP, section 2.
@@ -291,7 +285,7 @@ Reform should be *piecemeal*: small in scale, aimed at concrete problems, and ad
 [^sep-republic-4-4]: Brown, "Plato's Ethics and Politics in The Republic", SEP, section 4.4.
 [^sep-hegel-social-1-1]: Brooks, "Hegel's Social and Political Philosophy", SEP, section 1.1.
 [^sep-methodological-individualism-3]: Heath, "Methodological Individualism", SEP, section 3.
-[^rijpkema-2012]: Rijpkema, "Popper's Paradox of Democracy", Think 11 (32), 2012, extract; the note is on pp. 602–603 of the 1995 Routledge edition of The Open Society and Its Enemies.
+[^rijpkema-2012]: Rijpkema, "Popper's Paradox of Democracy", Think 11 (32), 2012, published extract. It cites The Open Society and Its Enemies, note to chapter 7, pp. 602–603 of the 1995 Routledge edition, for the paradox of democracy.
 [^three-worlds-1]: Popper, "Three Worlds", Tanner Lecture, 1978, section I.
 [^three-worlds-9]: Popper, "Three Worlds", Tanner Lecture, 1978, section IX.
 [^three-worlds-14]: Popper, "Three Worlds", Tanner Lecture, 1978, section XIV.
