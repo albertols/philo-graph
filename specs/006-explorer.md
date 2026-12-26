@@ -29,6 +29,7 @@ is a link that a student can send to another.
 - **AC-006-14** A translated text says that it is translated from the English, and that its quotations may be translations too, to check before a reader cites them. An English text does not say so.
 - **AC-006-15** At rest no name on the graph covers another name or the portrait of another thinker, or leaves the stage. The chosen entity always shows its name.
 - **AC-006-16** Choosing an entity moves the camera so that the entity and everything it links to are in view.
+- **AC-006-17** A link to another entity shows the beginning of its text, also when the reader had scrolled down.
 
 ## Out of scope
 

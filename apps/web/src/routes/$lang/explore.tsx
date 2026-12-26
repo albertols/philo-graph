@@ -12,7 +12,7 @@ import {
   type Language,
 } from "@philo-graph/schema";
 import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { GraphCanvas } from "../../components/GraphCanvas.tsx";
 import { Reading, type ReadingLinks } from "../../components/Reading.tsx";
 import { STRINGS, type Strings } from "../../i18n.ts";
@@ -89,6 +89,17 @@ function Explore() {
     readingChoice !== undefined && readingChoice.node === search.node
       ? readingChoice.open
       : search.node !== undefined;
+
+  // Another entity starts at its beginning. Beside the graph the pane scrolls; on a phone the page
+  // does, and it moves only when the beginning is above the screen.
+  const reader = useRef<HTMLElement>(null);
+  const read = useRef(entity?.id);
+  useEffect(() => {
+    if (read.current === entity?.id) return;
+    read.current = entity?.id;
+    reader.current?.querySelector(".pane-body")?.scrollTo(0, 0);
+    if ((reader.current?.getBoundingClientRect().top ?? 0) < 0) reader.current?.scrollIntoView();
+  }, [entity?.id]);
 
   const hidden = useMemo(() => new Set(hiddenKinds(search.hide)), [search.hide]);
   const shown = useMemo(() => {
@@ -219,7 +230,7 @@ function Explore() {
         <Legend graph={graph} t={t} />
       </section>
 
-      <aside className="pane reader" aria-label={t.openReading}>
+      <aside ref={reader} className="pane reader" aria-label={t.openReading}>
         <PaneToggle
           open={readingOpen}
           side="right"

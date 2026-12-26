@@ -119,6 +119,25 @@ describe("the explorer and the reading pane", () => {
     expect(view.names).toContain("thinkers/kant");
   });
 
+  it.each([
+    ["in the pane", { width: 1440, height: 420 }],
+    ["on a phone", { width: 390, height: 600 }],
+  ])("AC-006-17 shows the beginning of the text behind a link, %s", async (_where, viewport) => {
+    await page.setViewportSize(viewport);
+    await open("/en/explore?node=thinkers%2Fkant");
+    const link = page.locator('[data-testid="connections"] a', { hasText: "David Hume" }).first();
+    await link.scrollIntoViewIfNeeded();
+    await link.click();
+    await reading("thinkers/hume").waitFor();
+    await page.waitForTimeout(100);
+    const top = await reading("thinkers/hume")
+      .locator("h2")
+      .first()
+      .evaluate((heading) => heading.getBoundingClientRect().top);
+    expect(top).toBeGreaterThanOrEqual(0);
+    expect(top).toBeLessThan(viewport.height);
+  });
+
   it("AC-006-03 switches the depth, keeps it in the address and names a missing depth", async () => {
     await open("/en/explore?node=thinkers%2Fkant");
     await page.locator('a.depth[data-depth="medium"]').click();
