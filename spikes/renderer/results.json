@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-24T22:01:46.041Z",
+ "generatedAt": "2026-12-26T15:04:48.705Z",
  "measuredBetween": [
   "2026-12-24T19:19:58.876Z",
-  "2026-12-24T22:01:46.011Z"
+  "2026-12-26T15:04:48.667Z"
  ],
  "environment": {
   "cpu": "Apple M6",
@@ -41,6 +41,7 @@
  },
  "versions": {
   "sigma": "4.1.4",
+  "@sigma/node-image": "4.0.3",
   "graphology": "0.26.0",
   "cytoscape": "3.35.1",
   "reagraph": "4.32.0",
@@ -59,6 +60,7 @@
   "camera": "5 s scripted move through the library camera API, set every requestAnimationFrame: 2.5 s zoom from fit to 4x on one cluster, then 2.5 s pan to another cluster; frame time = delta of consecutive rAF timestamps",
   "hover": "5 s at the fit view; every 100 ms a seeded random non-isolated node is emphasised with its neighbours and incident edges and the rest is dimmed; frame time as above; updateCost = synchronous JS time of the highlight call",
   "mainThreadBusyPct": "renderer main-thread task time during the run / wall time (CDP Performance.getMetrics TaskDuration); GPU time is not included",
+  "contentDrawnMs": "portrait candidates only: from just before adapter.mount() to the end of the frame that drew every picture, after a GPU sync; longestFrameUntilContentMs is the longest gap between two animation frames on the way there; atlasMB is the RGBA size of the atlas textures without mipmaps",
   "heapAfterLoadMB": "performance.memory.usedJSHeapSize 1.5 s after the first frame, after two gc() calls (--expose-gc, --enable-precise-memory-info); the baseline candidate is the same page with the data only",
   "labels": "node labels on screen at the fit view and at the 4x stop of the camera script, counted through each library (see notes.labels of each candidate)",
   "passes": "labels = labels on (primary); nolabels = same page with labels off (camera and hover only matter)",
@@ -287,7 +289,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:28:38.079Z",
      "loadavgAtStart": [2.08, 3.33, 4.64],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.1, 4.2, 4.2, 4.2, 4.2],
      "firstFrameMs": {
@@ -430,7 +434,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:27:52.475Z",
      "loadavgAtStart": [1.37, 3.43, 4.75],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.3, 4.2, 4.1, 4.2, 4.2],
      "firstFrameMs": {
@@ -556,7 +562,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:22:54.680Z",
      "loadavgAtStart": [5, 4.99, 5.55],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [38.8, 39.5, 37.7, 39.1, 46.3],
      "firstFrameMs": null,
@@ -583,7 +591,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:22:43.754Z",
      "loadavgAtStart": [3.84, 4.78, 5.49],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [5.4, 5.6, 5.4, 6, 4.7],
      "firstFrameMs": null,
@@ -633,7 +643,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:26:27.529Z",
      "loadavgAtStart": [2.89, 4.37, 5.22],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [37.7, 34.1, 35.3, 33.5, 33.4],
      "firstFrameMs": {
@@ -824,7 +836,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:27:06.870Z",
      "loadavgAtStart": [1.96, 3.78, 4.92],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [33.5, 34.1, 33.3],
      "firstFrameMs": {
@@ -1007,7 +1021,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:24:35.287Z",
      "loadavgAtStart": [4.38, 4.79, 5.45],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.6, 4.6, 4.7, 4.7, 4.6],
      "firstFrameMs": {
@@ -1198,7 +1214,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:25:14.471Z",
      "loadavgAtStart": [4.42, 4.79, 5.4],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.5, 4.5, 4.4],
      "firstFrameMs": {
@@ -1420,7 +1438,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:32:48.626Z",
      "loadavgAtStart": [1.88, 2.63, 4.07],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [34, 34.2, 34.9, 35.1, 35.4],
      "firstFrameMs": {
@@ -1611,7 +1631,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:43:12.274Z",
      "loadavgAtStart": [1.51, 1.3, 1.3],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [103, 102.9, 104],
      "firstFrameMs": {
@@ -1794,7 +1816,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:30:30.133Z",
      "loadavgAtStart": [2.11, 3.1, 4.43],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.8, 4.4, 5.2, 4.6, 4.6],
      "firstFrameMs": {
@@ -1985,7 +2009,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:31:10.079Z",
      "loadavgAtStart": [1.59, 2.72, 4.17],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.7, 5.4, 4.5],
      "firstFrameMs": {
@@ -2214,7 +2240,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:48:01.063Z",
      "loadavgAtStart": [2.6, 1.94, 1.57],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [104.8, 109.1, 103.1, 101.8, 102.6],
      "firstFrameMs": {
@@ -2405,7 +2433,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:49:08.754Z",
      "loadavgAtStart": [3.78, 2.63, 1.91],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [101.8, 101.3, 103.8],
      "firstFrameMs": {
@@ -2588,7 +2618,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:44:38.603Z",
      "loadavgAtStart": [2.2, 1.57, 1.4],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [14.1, 13.7, 13.9, 13.7, 13.7],
      "firstFrameMs": {
@@ -2779,7 +2811,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:45:21.980Z",
      "loadavgAtStart": [2.72, 1.89, 1.54],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [13.6, 15.4, 13.5],
      "firstFrameMs": {
@@ -2985,7 +3019,9 @@
      ],
      "measuredAt": "2026-12-24T21:58:20.762Z",
      "loadavgAtStart": [5.2, 3.78, 2.63],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": []
     },
@@ -3007,7 +3043,9 @@
      ],
      "measuredAt": "2026-12-24T22:01:46.011Z",
      "loadavgAtStart": [8.93, 11, 6.65],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": []
     }
@@ -3031,7 +3069,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:52:14.874Z",
      "loadavgAtStart": [3.93, 2.97, 2.09],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [11.7, 11.5, 11.9, 11.9, 11.5],
      "firstFrameMs": {
@@ -3290,7 +3330,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T21:53:19.660Z",
      "loadavgAtStart": [5.05, 3.49, 2.45],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [11.8, 11.8, 11.8],
      "firstFrameMs": {
@@ -3466,6 +3508,1609 @@
     }
    }
   },
+  "sigma-arrows": {
+   "kind": "2d",
+   "notes": {
+    "renderer": "WebGL2 (sigma has no other renderer)",
+    "labels": "built in, GPU SDF text, density grid LOD (labelDensity 1 and labelGridCellSize 100: defaults; labelRenderedSizeThreshold = shared label rule, default 6)",
+    "sizes": "itemSizesReference \"positions\" + linear zoomToSizeRatioFunction, so sizes are world units like the other candidates",
+    "edgePaths": "only pathLine registered (sigma performance guide: unused paths cost vertices)",
+    "edgeHeads": "extremityArrow() with its defaults (5 edge widths long, 4 wide) and defaultHead \"arrow\": every edge has a head at its target",
+    "portraits": "none",
+    "pickingApart": false,
+    "highlight": "custom node/edge state isActive + graph state hasActiveSubgraph, conditional style rules (the pattern in the v4 hover guide); only changed elements get setNodesState/setEdgesState",
+    "camera": "camera.setState({x, y, ratio}) every frame"
+   },
+   "contexts": [
+    "webgl2"
+   ],
+   "canvases": [
+    {
+     "width": 2880,
+     "height": 1800,
+     "cssWidth": 1440,
+     "cssHeight": 900
+    }
+   ],
+   "large": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T14:59:34.663Z",
+     "loadavgAtStart": [4.61, 4.25, 3.22],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [113.9, 103.5, 108.7, 106, 105],
+     "firstFrameMs": {
+      "median": 895.2,
+      "min": 885.3,
+      "max": 932,
+      "runs": [932, 889.6, 909, 885.3, 895.2]
+     },
+     "commitMs": {
+      "median": 876.2,
+      "min": 864.8,
+      "max": 909.9,
+      "runs": [909.9, 869, 889.3, 864.8, 876.2]
+     },
+     "mountMs": {
+      "median": 873,
+      "min": 861.1,
+      "max": 905.9,
+      "runs": [905.9, 865.8, 885.4, 861.1, 873]
+     },
+     "contentDrawnMs": null,
+     "longestFrameUntilContentMs": null,
+     "atlasMB": null,
+     "picturesDrawn": null,
+     "heapAfterLoadMB": {
+      "median": 98,
+      "min": 98,
+      "max": 98,
+      "runs": [98, 98, 98, 98, 98]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.7, 16.8, 16.8, 16.7]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 8.3,
+       "min": 7.7,
+       "max": 8.8,
+       "runs": [8.5, 7.7, 8.3, 7.8, 8.8]
+      },
+      "scriptPct": {
+       "median": 7.1,
+       "min": 6.7,
+       "max": 7.6,
+       "runs": [7.3, 6.7, 7.1, 6.8, 7.6]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.3, 0.2, 0.3, 0.2, 0.2]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.8,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.8, 16.75, 16.8, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 183.3,
+       "min": 166.6,
+       "max": 200,
+       "runs": [183.3, 183.3, 166.6, 183.4, 200]
+      },
+      "fps": {
+       "median": 58.01,
+       "min": 57.81,
+       "max": 58.21,
+       "runs": [58.01, 58.01, 58.21, 58.01, 57.81]
+      },
+      "frames": {
+       "median": 291,
+       "min": 290,
+       "max": 292,
+       "runs": [291, 291, 292, 291, 290]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 9.8,
+       "min": 9.2,
+       "max": 10,
+       "runs": [10, 9.8, 9.7, 9.2, 10]
+      },
+      "scriptPct": {
+       "median": 8.9,
+       "min": 8.2,
+       "max": 9,
+       "runs": [8.9, 8.9, 8.7, 8.2, 9]
+      },
+      "updateCostP50Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.2,
+       "runs": [0.2, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostP95Ms": {
+       "median": 0.3,
+       "min": 0.2,
+       "max": 0.46,
+       "runs": [0.46, 0.25, 0.3, 0.2, 0.3]
+      },
+      "updateCostMaxMs": {
+       "median": 1,
+       "min": 0.8,
+       "max": 1.3,
+       "runs": [1, 1.3, 1, 0.8, 1]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 61,
+      "min": 61,
+      "max": 61,
+      "runs": [61, 61, 61, 61, 61]
+     },
+     "labelsAtZoom4x": {
+      "median": 178,
+      "min": 178,
+      "max": 178,
+      "runs": [178, 178, 178, 178, 178]
+     }
+    }
+   },
+   "small": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T14:58:13.411Z",
+     "loadavgAtStart": [6.17, 4.32, 3.15],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [12.6, 13.1, 13.4, 13.1, 13.1],
+     "firstFrameMs": {
+      "median": 270,
+      "min": 262.2,
+      "max": 273.3,
+      "runs": [273.3, 263.5, 271.5, 262.2, 270]
+     },
+     "commitMs": {
+      "median": 254.2,
+      "min": 247.8,
+      "max": 257.6,
+      "runs": [257.6, 247.8, 256.1, 251.5, 254.2]
+     },
+     "mountMs": {
+      "median": 253.2,
+      "min": 246.9,
+      "max": 256.7,
+      "runs": [256.7, 246.9, 255.2, 250.5, 253.2]
+     },
+     "contentDrawnMs": null,
+     "longestFrameUntilContentMs": null,
+     "atlasMB": null,
+     "picturesDrawn": null,
+     "heapAfterLoadMB": {
+      "median": 15.8,
+      "min": 15.8,
+      "max": 15.9,
+      "runs": [15.8, 15.8, 15.8, 15.8, 15.9]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.8,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.7, 16.7]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 8,
+       "min": 7.1,
+       "max": 9.3,
+       "runs": [9.3, 7.1, 8, 7.9, 8.9]
+      },
+      "scriptPct": {
+       "median": 6.7,
+       "min": 6,
+       "max": 8,
+       "runs": [8, 6, 6.7, 6.6, 7.5]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.2, 0.2, 0.3, 0.2, 0.2]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.7, 16.7, 16.8, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 2.6,
+       "min": 2.6,
+       "max": 3.4,
+       "runs": [3.3, 2.6, 2.6, 2.6, 3.4]
+      },
+      "scriptPct": {
+       "median": 1.8,
+       "min": 1.7,
+       "max": 2.3,
+       "runs": [2.3, 1.8, 1.8, 1.7, 2.2]
+      },
+      "updateCostP50Ms": {
+       "median": 0.2,
+       "min": 0.1,
+       "max": 0.2,
+       "runs": [0.2, 0.2, 0.1, 0.1, 0.2]
+      },
+      "updateCostP95Ms": {
+       "median": 0.3,
+       "min": 0.25,
+       "max": 0.3,
+       "runs": [0.3, 0.3, 0.3, 0.25, 0.3]
+      },
+      "updateCostMaxMs": {
+       "median": 0.9,
+       "min": 0.7,
+       "max": 1.6,
+       "runs": [1.6, 0.7, 1, 0.8, 0.9]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 11,
+      "min": 11,
+      "max": 11,
+      "runs": [11, 11, 11, 11, 11]
+     },
+     "labelsAtZoom4x": {
+      "median": 172,
+      "min": 172,
+      "max": 172,
+      "runs": [172, 172, 172, 172, 172]
+     }
+    }
+   }
+  },
+  "sigma-plain": {
+   "kind": "2d",
+   "notes": {
+    "renderer": "WebGL2 (sigma has no other renderer)",
+    "labels": "built in, GPU SDF text, density grid LOD (labelDensity 1 and labelGridCellSize 100: defaults; labelRenderedSizeThreshold = shared label rule, default 6)",
+    "sizes": "itemSizesReference \"positions\" + linear zoomToSizeRatioFunction, so sizes are world units like the other candidates",
+    "edgePaths": "only pathLine registered (sigma performance guide: unused paths cost vertices)",
+    "edgeHeads": "none",
+    "portraits": "none",
+    "pickingApart": false,
+    "highlight": "custom node/edge state isActive + graph state hasActiveSubgraph, conditional style rules (the pattern in the v4 hover guide); only changed elements get setNodesState/setEdgesState",
+    "camera": "camera.setState({x, y, ratio}) every frame"
+   },
+   "contexts": [
+    "webgl2"
+   ],
+   "canvases": [
+    {
+     "width": 2880,
+     "height": 1800,
+     "cssWidth": 1440,
+     "cssHeight": 900
+    }
+   ],
+   "large": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T14:56:56.218Z",
+     "loadavgAtStart": [4.19, 3.48, 2.76],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [104, 108.4, 103.4, 108.4, 106.7],
+     "firstFrameMs": {
+      "median": 902.4,
+      "min": 879.3,
+      "max": 908.3,
+      "runs": [879.3, 906, 902.4, 908.3, 888.1]
+     },
+     "commitMs": {
+      "median": 882.5,
+      "min": 859.3,
+      "max": 888.2,
+      "runs": [859.3, 886.5, 882.5, 888.2, 867.3]
+     },
+     "mountMs": {
+      "median": 879.3,
+      "min": 855.6,
+      "max": 884.4,
+      "runs": [855.6, 882.9, 879.3, 884.4, 863.7]
+     },
+     "contentDrawnMs": null,
+     "longestFrameUntilContentMs": null,
+     "atlasMB": null,
+     "picturesDrawn": null,
+     "heapAfterLoadMB": {
+      "median": 98,
+      "min": 98,
+      "max": 98,
+      "runs": [98, 98, 98, 98, 98]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.7, 16.7, 16.8, 16.7]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 8.3,
+       "min": 7.8,
+       "max": 9.2,
+       "runs": [7.8, 8.1, 9, 9.2, 8.3]
+      },
+      "scriptPct": {
+       "median": 7.2,
+       "min": 6.8,
+       "max": 7.8,
+       "runs": [6.8, 7, 7.7, 7.8, 7.2]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.2, 0.3, 0.2, 0.2, 0.2]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.8,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.8, 16.75, 16.8, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 183.3,
+       "min": 183.3,
+       "max": 200.1,
+       "runs": [183.3, 183.3, 200.1, 183.3, 183.3]
+      },
+      "fps": {
+       "median": 58.01,
+       "min": 57.81,
+       "max": 58.01,
+       "runs": [58.01, 58.01, 57.81, 58.01, 58.01]
+      },
+      "frames": {
+       "median": 291,
+       "min": 290,
+       "max": 291,
+       "runs": [291, 291, 290, 291, 291]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 9.7,
+       "min": 9.5,
+       "max": 9.9,
+       "runs": [9.5, 9.9, 9.8, 9.5, 9.7]
+      },
+      "scriptPct": {
+       "median": 8.6,
+       "min": 8.5,
+       "max": 9,
+       "runs": [8.6, 9, 8.7, 8.5, 8.6]
+      },
+      "updateCostP50Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.15,
+       "runs": [0.1, 0.15, 0.1, 0.1, 0.1]
+      },
+      "updateCostP95Ms": {
+       "median": 0.2,
+       "min": 0.2,
+       "max": 0.25,
+       "runs": [0.25, 0.2, 0.2, 0.2, 0.2]
+      },
+      "updateCostMaxMs": {
+       "median": 0.9,
+       "min": 0.8,
+       "max": 1.1,
+       "runs": [0.9, 0.9, 0.8, 0.9, 1.1]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 61,
+      "min": 61,
+      "max": 61,
+      "runs": [61, 61, 61, 61, 61]
+     },
+     "labelsAtZoom4x": {
+      "median": 178,
+      "min": 178,
+      "max": 178,
+      "runs": [178, 178, 178, 178, 178]
+     }
+    }
+   },
+   "small": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T14:55:34.937Z",
+     "loadavgAtStart": [3.69, 3.2, 2.61],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [12.7, 14.1, 12.7, 12.9, 12.9],
+     "firstFrameMs": {
+      "median": 262.9,
+      "min": 261.3,
+      "max": 270.1,
+      "runs": [270.1, 261.6, 266.7, 261.3, 262.9]
+     },
+     "commitMs": {
+      "median": 251,
+      "min": 246.8,
+      "max": 255.4,
+      "runs": [255.4, 246.9, 251, 246.8, 252.6]
+     },
+     "mountMs": {
+      "median": 249.9,
+      "min": 245.9,
+      "max": 254.6,
+      "runs": [254.6, 246.1, 249.9, 245.9, 251.6]
+     },
+     "contentDrawnMs": null,
+     "longestFrameUntilContentMs": null,
+     "atlasMB": null,
+     "picturesDrawn": null,
+     "heapAfterLoadMB": {
+      "median": 15.8,
+      "min": 15.8,
+      "max": 15.8,
+      "runs": [15.8, 15.8, 15.8, 15.8, 15.8]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 7.9,
+       "min": 7.7,
+       "max": 8.1,
+       "runs": [7.7, 8, 7.8, 8.1, 7.9]
+      },
+      "scriptPct": {
+       "median": 6.6,
+       "min": 6.4,
+       "max": 6.8,
+       "runs": [6.4, 6.7, 6.5, 6.8, 6.6]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.1,
+       "max": 0.2,
+       "runs": [0.1, 0.2, 0.2, 0.2, 0.2]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.8,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.8, 16.8, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 2.6,
+       "min": 2.5,
+       "max": 2.9,
+       "runs": [2.8, 2.9, 2.6, 2.5, 2.5]
+      },
+      "scriptPct": {
+       "median": 1.8,
+       "min": 1.6,
+       "max": 1.9,
+       "runs": [1.8, 1.9, 1.7, 1.6, 1.8]
+      },
+      "updateCostP50Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.2,
+       "runs": [0.1, 0.2, 0.1, 0.1, 0.1]
+      },
+      "updateCostP95Ms": {
+       "median": 0.3,
+       "min": 0.25,
+       "max": 0.41,
+       "runs": [0.3, 0.41, 0.3, 0.25, 0.3]
+      },
+      "updateCostMaxMs": {
+       "median": 0.9,
+       "min": 0.8,
+       "max": 1.4,
+       "runs": [0.9, 0.9, 0.8, 0.8, 1.4]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 11,
+      "min": 11,
+      "max": 11,
+      "runs": [11, 11, 11, 11, 11]
+     },
+     "labelsAtZoom4x": {
+      "median": 172,
+      "min": 172,
+      "max": 172,
+      "runs": [172, 172, 172, 172, 172]
+     }
+    }
+   }
+  },
+  "sigma-portraits-128": {
+   "kind": "2d",
+   "notes": {
+    "renderer": "WebGL2 (sigma has no other renderer)",
+    "labels": "built in, GPU SDF text, density grid LOD (labelDensity 1 and labelGridCellSize 100: defaults; labelRenderedSizeThreshold = shared label rule, default 6)",
+    "sizes": "itemSizesReference \"positions\" + linear zoomToSizeRatioFunction, so sizes are world units like the other candidates",
+    "edgePaths": "only pathLine registered (sigma performance guide: unused paths cost vertices)",
+    "edgeHeads": "extremityArrow() with its defaults (5 edge widths long, 4 wide) and defaultHead \"arrow\": every edge has a head at its target",
+    "portraits": "layerImage({ padding: 0.1 }) over layerFill(), the layers of the explorer; a node whose index is a multiple of 10 has a picture, each under its own address, so sigma loads and stores each one; TextureManager: a picture takes at most 128 px in an atlas texture of at most 4096 px, new atlas at most every 500 ms (defaults)",
+    "pickingApart": true,
+    "highlight": "custom node/edge state isActive + graph state hasActiveSubgraph, conditional style rules (the pattern in the v4 hover guide); only changed elements get setNodesState/setEdgesState",
+    "camera": "camera.setState({x, y, ratio}) every frame"
+   },
+   "contexts": [
+    "webgl2"
+   ],
+   "canvases": [
+    {
+     "width": 2880,
+     "height": 1800,
+     "cssWidth": 1440,
+     "cssHeight": 900
+    }
+   ],
+   "large": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T15:04:48.667Z",
+     "loadavgAtStart": [3.13, 3.83, 3.32],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [108.6, 106.4, 110.7, 104.6, 104.5],
+     "firstFrameMs": {
+      "median": 1092.5,
+      "min": 1077.7,
+      "max": 1099.2,
+      "runs": [1088, 1077.7, 1092.5, 1099.1, 1099.2]
+     },
+     "commitMs": {
+      "median": 1086.3,
+      "min": 1072,
+      "max": 1094.3,
+      "runs": [1082.6, 1072, 1086.3, 1093.7, 1094.3]
+     },
+     "mountMs": {
+      "median": 1022,
+      "min": 1006.5,
+      "max": 1033.3,
+      "runs": [1014.3, 1006.5, 1027.9, 1033.3, 1022]
+     },
+     "contentDrawnMs": {
+      "median": 9349.4,
+      "min": 8546.4,
+      "max": 9366.6,
+      "runs": [9366.6, 9340, 9354.2, 9349.4, 8546.4]
+     },
+     "longestFrameUntilContentMs": {
+      "median": 3933.2,
+      "min": 3899.9,
+      "max": 3999.8,
+      "runs": [3933.2, 3933.2, 3949.9, 3999.8, 3899.9]
+     },
+     "atlasMB": {
+      "median": 190.89,
+      "min": 190.89,
+      "max": 190.89,
+      "runs": [190.88549423217773, 190.88549423217773, 190.88549423217773, 190.88549423217773, 190.88549423217773]
+     },
+     "picturesDrawn": {
+      "median": 3000,
+      "min": 3000,
+      "max": 3000,
+      "runs": [3000, 3000, 3000, 3000, 3000]
+     },
+     "heapAfterLoadMB": {
+      "median": 292,
+      "min": 292,
+      "max": 292,
+      "runs": [292, 292, 292, 292, 292]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.8, 16.7, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 8.3,
+       "min": 8.1,
+       "max": 10.2,
+       "runs": [8.8, 8.1, 8.1, 8.3, 10.2]
+      },
+      "scriptPct": {
+       "median": 7.2,
+       "min": 7,
+       "max": 8.8,
+       "runs": [7.6, 7, 7, 7.2, 8.8]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.2,
+       "max": 0.2,
+       "runs": [0.2, 0.2, 0.2, 0.2, 0.2]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.8,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.8, 16.7, 16.8, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 199.9,
+       "min": 183.3,
+       "max": 200,
+       "runs": [200, 199.9, 183.3, 199.9, 183.3]
+      },
+      "fps": {
+       "median": 57.81,
+       "min": 57.81,
+       "max": 58.01,
+       "runs": [57.81, 57.81, 58.01, 57.81, 57.81]
+      },
+      "frames": {
+       "median": 290,
+       "min": 290,
+       "max": 291,
+       "runs": [290, 290, 291, 290, 290]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 10.3,
+       "min": 10.1,
+       "max": 10.8,
+       "runs": [10.8, 10.5, 10.3, 10.1, 10.3]
+      },
+      "scriptPct": {
+       "median": 9.4,
+       "min": 9.2,
+       "max": 9.9,
+       "runs": [9.9, 9.6, 9.4, 9.2, 9.3]
+      },
+      "updateCostP50Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.15,
+       "runs": [0.1, 0.15, 0.1, 0.1, 0.1]
+      },
+      "updateCostP95Ms": {
+       "median": 0.3,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.2, 0.3, 0.3, 0.25, 0.3]
+      },
+      "updateCostMaxMs": {
+       "median": 0.9,
+       "min": 0.7,
+       "max": 1,
+       "runs": [0.8, 0.7, 0.9, 0.9, 1]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 61,
+      "min": 61,
+      "max": 61,
+      "runs": [61, 61, 61, 61, 61]
+     },
+     "labelsAtZoom4x": {
+      "median": 178,
+      "min": 178,
+      "max": 178,
+      "runs": [178, 178, 178, 178, 178]
+     }
+    }
+   },
+   "small": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T15:02:45.628Z",
+     "loadavgAtStart": [4.37, 4.16, 3.37],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [13.9, 13.3, 12.9, 12.8, 13.5],
+     "firstFrameMs": {
+      "median": 291.1,
+      "min": 285.9,
+      "max": 292.1,
+      "runs": [291.9, 287.9, 292.1, 285.9, 291.1]
+     },
+     "commitMs": {
+      "median": 280.4,
+      "min": 276.7,
+      "max": 282.1,
+      "runs": [280.4, 277, 282.1, 276.7, 282.1]
+     },
+     "mountMs": {
+      "median": 274,
+      "min": 270.2,
+      "max": 274.9,
+      "runs": [274, 271.2, 274.8, 270.2, 274.9]
+     },
+     "contentDrawnMs": {
+      "median": 1414,
+      "min": 1403.4,
+      "max": 1418.3,
+      "runs": [1418.3, 1403.4, 1405.1, 1414, 1415.1]
+     },
+     "longestFrameUntilContentMs": {
+      "median": 600.1,
+      "min": 583.3,
+      "max": 616.6,
+      "runs": [600.1, 600, 583.3, 616.6, 600.1]
+     },
+     "atlasMB": {
+      "median": 19.68,
+      "min": 19.68,
+      "max": 19.68,
+      "runs": [19.678916931152344, 19.678916931152344, 19.678916931152344, 19.678916931152344, 19.678916931152344]
+     },
+     "picturesDrawn": {
+      "median": 300,
+      "min": 300,
+      "max": 300,
+      "runs": [300, 300, 300, 300, 300]
+     },
+     "heapAfterLoadMB": {
+      "median": 36.1,
+      "min": 36.1,
+      "max": 36.1,
+      "runs": [36.1, 36.1, 36.1, 36.1, 36.1]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.8, 16.7, 16.7, 16.8]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 8.1,
+       "min": 7.8,
+       "max": 9.9,
+       "runs": [8.4, 8.1, 8, 9.9, 7.8]
+      },
+      "scriptPct": {
+       "median": 6.9,
+       "min": 6.6,
+       "max": 8.5,
+       "runs": [7, 6.9, 6.7, 8.5, 6.6]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.1,
+       "max": 0.3,
+       "runs": [0.3, 0.2, 0.2, 0.2, 0.1]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.7, 16.7, 16.8, 16.7]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 2.7,
+       "min": 2.6,
+       "max": 3.5,
+       "runs": [2.6, 2.8, 2.6, 3.5, 2.7]
+      },
+      "scriptPct": {
+       "median": 1.9,
+       "min": 1.8,
+       "max": 2.4,
+       "runs": [1.8, 1.9, 1.8, 2.4, 1.9]
+      },
+      "updateCostP50Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.2,
+       "runs": [0.1, 0.1, 0.1, 0.2, 0.1]
+      },
+      "updateCostP95Ms": {
+       "median": 0.3,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.2, 0.3, 0.3, 0.3, 0.3]
+      },
+      "updateCostMaxMs": {
+       "median": 0.8,
+       "min": 0.7,
+       "max": 0.9,
+       "runs": [0.7, 0.8, 0.9, 0.8, 0.9]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 11,
+      "min": 11,
+      "max": 11,
+      "runs": [11, 11, 11, 11, 11]
+     },
+     "labelsAtZoom4x": {
+      "median": 172,
+      "min": 172,
+      "max": 172,
+      "runs": [172, 172, 172, 172, 172]
+     }
+    }
+   }
+  },
+  "sigma-portraits": {
+   "kind": "2d",
+   "notes": {
+    "renderer": "WebGL2 (sigma has no other renderer)",
+    "labels": "built in, GPU SDF text, density grid LOD (labelDensity 1 and labelGridCellSize 100: defaults; labelRenderedSizeThreshold = shared label rule, default 6)",
+    "sizes": "itemSizesReference \"positions\" + linear zoomToSizeRatioFunction, so sizes are world units like the other candidates",
+    "edgePaths": "only pathLine registered (sigma performance guide: unused paths cost vertices)",
+    "edgeHeads": "extremityArrow() with its defaults (5 edge widths long, 4 wide) and defaultHead \"arrow\": every edge has a head at its target",
+    "portraits": "layerImage({ padding: 0.1 }) over layerFill(), the layers of the explorer; a node whose index is a multiple of 10 has a picture, each under its own address, so sigma loads and stores each one; TextureManager: a picture takes at most 512 px (default) in an atlas texture of at most 4096 px, new atlas at most every 500 ms (defaults)",
+    "pickingApart": true,
+    "highlight": "custom node/edge state isActive + graph state hasActiveSubgraph, conditional style rules (the pattern in the v4 hover guide); only changed elements get setNodesState/setEdgesState",
+    "camera": "camera.setState({x, y, ratio}) every frame"
+   },
+   "large": {
+    "labels": {
+     "status": "failed",
+     "runsOk": 0,
+     "runsFailed": 2,
+     "errors": [
+      {
+       "phase": "load",
+       "message": "page.evaluate: Error: Uncaught Error: loadProgram: error while linking the program: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+       "afterMs": 11072
+      },
+      {
+       "phase": "load",
+       "message": "page.evaluate: Error: Uncaught Error: loadProgram: error while linking the program: FRAGMENT shader texture image units count exceeds MAX_TEXTURE_IMAGE_UNITS(16)",
+       "afterMs": 11033
+      }
+     ],
+     "measuredAt": "2026-12-26T15:01:22.404Z",
+     "loadavgAtStart": [3.67, 4.02, 3.3],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": []
+    }
+   },
+   "contexts": [
+    "webgl2"
+   ],
+   "canvases": [
+    {
+     "width": 2880,
+     "height": 1800,
+     "cssWidth": 1440,
+     "cssHeight": 900
+    }
+   ],
+   "small": {
+    "labels": {
+     "status": "ok",
+     "runsOk": 5,
+     "runsFailed": 0,
+     "errors": [],
+     "measuredAt": "2026-12-26T15:00:58.823Z",
+     "loadavgAtStart": [3.29, 3.94, 3.19],
+     "power": {
+      "lowPowerMode": 1,
+      "source": "Battery Power"
+     },
+     "consoleErrors": [],
+     "consoleWarnings": [],
+     "externalRequests": [],
+     "genMs": [13.7, 12.7, 13.4, 12.8, 12.9],
+     "firstFrameMs": {
+      "median": 289.8,
+      "min": 284.5,
+      "max": 306,
+      "runs": [306, 290.1, 289.8, 284.5, 288.6]
+     },
+     "commitMs": {
+      "median": 278.7,
+      "min": 274.4,
+      "max": 295.3,
+      "runs": [295.3, 278.7, 279.4, 274.4, 278.3]
+     },
+     "mountMs": {
+      "median": 272.2,
+      "min": 267.4,
+      "max": 288.6,
+      "runs": [288.6, 272.2, 272.4, 267.4, 271.1]
+     },
+     "contentDrawnMs": {
+      "median": 1611.3,
+      "min": 1599,
+      "max": 1620.2,
+      "runs": [1611.3, 1601.5, 1599, 1616.5, 1620.2]
+     },
+     "longestFrameUntilContentMs": {
+      "median": 766.7,
+      "min": 750,
+      "max": 783.3,
+      "runs": [750, 766.7, 766.7, 783.3, 783.3]
+     },
+     "atlasMB": {
+      "median": 124.59,
+      "min": 124.59,
+      "max": 124.59,
+      "runs": [124.59344863891602, 124.59344863891602, 124.59344863891602, 124.59344863891602, 124.59344863891602]
+     },
+     "picturesDrawn": {
+      "median": 300,
+      "min": 300,
+      "max": 300,
+      "runs": [300, 300, 300, 300, 300]
+     },
+     "heapAfterLoadMB": {
+      "median": 141,
+      "min": 141,
+      "max": 141,
+      "runs": [141, 141, 141, 141, 141]
+     },
+     "camera": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.8, 16.7, 16.8, 16.7, 16.7]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 300,
+       "min": 300,
+       "max": 300,
+       "runs": [300, 300, 300, 300, 300]
+      },
+      "mainThreadBusyPct": {
+       "median": 7.6,
+       "min": 7.3,
+       "max": 8.4,
+       "runs": [7.9, 7.5, 7.3, 7.6, 8.4]
+      },
+      "scriptPct": {
+       "median": 6.4,
+       "min": 6.2,
+       "max": 7,
+       "runs": [6.6, 6.4, 6.2, 6.4, 7]
+      },
+      "updateCostP50Ms": {
+       "median": 0,
+       "min": 0,
+       "max": 0,
+       "runs": [0, 0, 0, 0, 0]
+      },
+      "updateCostP95Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.1,
+       "runs": [0.1, 0.1, 0.1, 0.1, 0.1]
+      },
+      "updateCostMaxMs": {
+       "median": 0.2,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.2, 0.3, 0.3, 0.2, 0.2]
+      },
+      "picks": null
+     },
+     "hover": {
+      "frameP50Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.7,
+       "runs": [16.7, 16.7, 16.7, 16.7, 16.7]
+      },
+      "frameP95Ms": {
+       "median": 16.7,
+       "min": 16.7,
+       "max": 16.8,
+       "runs": [16.7, 16.8, 16.7, 16.7, 16.7]
+      },
+      "frameMaxMs": {
+       "median": 16.8,
+       "min": 16.8,
+       "max": 16.8,
+       "runs": [16.8, 16.8, 16.8, 16.8, 16.8]
+      },
+      "fps": {
+       "median": 60,
+       "min": 60,
+       "max": 60,
+       "runs": [60, 60, 60, 60, 60]
+      },
+      "frames": {
+       "median": 301,
+       "min": 301,
+       "max": 301,
+       "runs": [301, 301, 301, 301, 301]
+      },
+      "framesWithDraws": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      },
+      "mainThreadBusyPct": {
+       "median": 3,
+       "min": 2.6,
+       "max": 3,
+       "runs": [3, 2.6, 2.7, 3, 3]
+      },
+      "scriptPct": {
+       "median": 2,
+       "min": 1.7,
+       "max": 2.1,
+       "runs": [2.1, 1.7, 1.8, 2, 2]
+      },
+      "updateCostP50Ms": {
+       "median": 0.1,
+       "min": 0.1,
+       "max": 0.15,
+       "runs": [0.1, 0.1, 0.1, 0.15, 0.15]
+      },
+      "updateCostP95Ms": {
+       "median": 0.25,
+       "min": 0.2,
+       "max": 0.3,
+       "runs": [0.25, 0.2, 0.2, 0.3, 0.3]
+      },
+      "updateCostMaxMs": {
+       "median": 0.9,
+       "min": 0.7,
+       "max": 1,
+       "runs": [0.7, 0.7, 0.9, 0.9, 1]
+      },
+      "picks": {
+       "median": 50,
+       "min": 50,
+       "max": 50,
+       "runs": [50, 50, 50, 50, 50]
+      }
+     },
+     "cameraAfterLabelRefresh": null,
+     "labelsAtFit": {
+      "median": 11,
+      "min": 11,
+      "max": 11,
+      "runs": [11, 11, 11, 11, 11]
+     },
+     "labelsAtZoom4x": {
+      "median": 172,
+      "min": 172,
+      "max": 172,
+      "runs": [172, 172, 172, 172, 172]
+     }
+    }
+   }
+  },
   "sigma": {
    "kind": "2d",
    "notes": {
@@ -3495,7 +5140,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:21:52.774Z",
      "loadavgAtStart": [3.42, 4.97, 5.64],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [39.1, 39.7, 41.1, 37.6, 41.9],
      "firstFrameMs": {
@@ -3686,7 +5333,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:22:33.160Z",
      "loadavgAtStart": [4.28, 4.97, 5.58],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [44.7, 39.5, 39.5],
      "firstFrameMs": {
@@ -3869,7 +5518,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:19:58.876Z",
      "loadavgAtStart": [5.09, 5.71, 5.96],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.2, 4.5, 4.6, 4.9, 4.3],
      "firstFrameMs": {
@@ -4060,7 +5711,9 @@
      "errors": [],
      "measuredAt": "2026-12-24T19:20:38.206Z",
      "loadavgAtStart": [4.55, 5.37, 5.81],
+     "power": null,
      "consoleErrors": [],
+     "consoleWarnings": [],
      "externalRequests": [],
      "genMs": [4.5, 4.6, 4.5],
      "firstFrameMs": {

@@ -1,0 +1,16 @@
+{
+  "name": "@philo-graph/graph",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The graph in memory: one graphology model for the pipeline, the API and the browser.",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@philo-graph/schema": "workspace:*",
+    "graphology": "0.26.0",
+    "graphology-types": "0.24.8"
+  }
+}

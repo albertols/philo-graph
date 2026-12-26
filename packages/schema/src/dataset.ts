@@ -1,0 +1,200 @@
+// The dataset: what the pipeline builds from the content, what the store keeps and what the API
+// returns. One definition of each shape, for the builder, the store, the API contract and the screens.
+// Spec: specs/004-dataset.md and specs/005-api.md
+
+import { z } from "zod";
+import { SOURCE_KINDS } from "./frontmatter.ts";
+import { DEPTHS, EDGE_TYPE_IDS, ENTITY_TYPES, LANGUAGES } from "./ontology.ts";
+import { TRUST_TIERS } from "./trust.ts";
+
+/** The id of an entity: its bundle path without the slashes at the ends, "thinkers/kant". */
+export const ENTITY_ID = /^[a-z]+\/[a-z0-9][a-z0-9-]*$/;
+const entityId = z.string().regex(ENTITY_ID);
+const language = z.enum(LANGUAGES);
+
+/** Words a minute of a careful reader of philosophy. */
+export const READING_SPEED = 220;
+
+export const graphNode = z.object({
+  id: entityId,
+  type: z.enum(ENTITY_TYPES),
+  label: z.string(),
+  x: z.number(),
+  y: z.number(),
+  /** The number of links, which gives the size of the node. */
+  degree: z.int().nonnegative(),
+  /** The id of the era, for a thinker and a work with a year. */
+  era: entityId.optional(),
+  /** The year that places the entity in time: birth, publication or the start of an era. */
+  year: z.int().optional(),
+  /** The path of the portrait under /api/assets. */
+  image: z.string().optional(),
+  stub: z.boolean(),
+});
+export type GraphNode = z.infer<typeof graphNode>;
+
+export const graphEdge = z.object({
+  id: z.string(),
+  type: z.enum(EDGE_TYPE_IDS),
+  /** The idea travels from `source` to `target`. */
+  source: entityId,
+  target: entityId,
+  /** True when Wikidata is the only source. */
+  unverified: z.boolean(),
+});
+export type GraphEdge = z.infer<typeof graphEdge>;
+
+export const graphEra = z.object({ id: entityId, label: z.string(), from: z.int(), to: z.int().optional() });
+export type GraphEra = z.infer<typeof graphEra>;
+
+export const graphDocument = z.object({
+  version: z.string(),
+  language,
+  nodes: z.array(graphNode),
+  edges: z.array(graphEdge),
+  eras: z.array(graphEra),
+});
+export type GraphDocument = z.infer<typeof graphDocument>;
+
+export const sourceDocument = z.object({
+  id: z.string(),
+  resource: z.string(),
+  title: z.string().optional(),
+  author: z.string().optional(),
+  kind: z.enum(SOURCE_KINDS).optional(),
+});
+export type SourceDocument = z.infer<typeof sourceDocument>;
+
+export const noteDocument = z.object({
+  /** The number that the text shows. */
+  number: z.int().positive(),
+  /** The id of the source in `sources`. */
+  source: z.string(),
+  /** Where in the source the claim stands, as HTML. */
+  html: z.string(),
+});
+export type NoteDocument = z.infer<typeof noteDocument>;
+
+export const depthDocument = z.object({
+  html: z.string(),
+  notes: z.array(noteDocument),
+  words: z.int().nonnegative(),
+  minutes: z.int().positive(),
+});
+export type DepthDocument = z.infer<typeof depthDocument>;
+
+export const trustDocument = z.object({
+  tier: z.enum(TRUST_TIERS),
+  /** True when a person wrote the text. */
+  humanAuthored: z.boolean(),
+  generatedBy: z.string().optional(),
+  generatedAt: z.string().optional(),
+  /** The actors of the verifications that still count. */
+  verifiedBy: z.array(z.string()),
+});
+export type TrustDocument = z.infer<typeof trustDocument>;
+
+const yearDocument = z.object({ year: z.int(), circa: z.boolean().optional() });
+
+export const linkDocument = z.object({
+  relation: z.enum(EDGE_TYPE_IDS),
+  /** "out" when this entity is the subject of the relation: "Kant influenced_by Hume" is "out" for Kant. */
+  direction: z.enum(["out", "in"]),
+  entity: z.object({ id: entityId, type: z.enum(ENTITY_TYPES), label: z.string() }),
+  unverified: z.boolean(),
+  contested: z.boolean().optional(),
+  note: z.string().optional(),
+  sources: z.array(sourceDocument),
+});
+export type LinkDocument = z.infer<typeof linkDocument>;
+
+export const wikipediaDocument = z.object({
+  language,
+  title: z.string(),
+  extract: z.string(),
+  url: z.string(),
+  revision: z.string(),
+  timestamp: z.string().optional(),
+  licence: z.string(),
+});
+export type WikipediaDocument = z.infer<typeof wikipediaDocument>;
+
+export const entityDocument = z.object({
+  id: entityId,
+  type: z.enum(ENTITY_TYPES),
+  /** The language that was asked for. */
+  language,
+  /** The language of the texts. It is English when there is no translation. */
+  textLanguage: language,
+  fallback: z.boolean(),
+  /** True when the English text changed after this translation was made. */
+  stale: z.boolean(),
+  title: z.string(),
+  description: z.string(),
+  stub: z.boolean(),
+  wikidata: z.string().optional(),
+  born: yearDocument.optional(),
+  died: yearDocument.optional(),
+  living: z.boolean().optional(),
+  year: yearDocument.optional(),
+  era: z.object({ id: entityId, label: z.string() }).optional(),
+  image: z
+    .object({ path: z.string(), author: z.string(), licence: z.string(), source: z.string() })
+    .optional(),
+  texts: z.object({
+    intro: depthDocument.optional(),
+    medium: depthDocument.optional(),
+    deep: depthDocument.optional(),
+  }),
+  trust: trustDocument,
+  sources: z.array(sourceDocument),
+  resources: z.array(
+    z.object({ title: z.string(), url: z.string(), kind: z.enum(SOURCE_KINDS), lang: z.string().optional() }),
+  ),
+  links: z.array(linkDocument),
+  wikipedia: wikipediaDocument.optional(),
+});
+export type EntityDocument = z.infer<typeof entityDocument>;
+
+/** A file of the bundle that a screen shows, such as a portrait. */
+export interface AssetDocument {
+  readonly path: string;
+  readonly mediaType: string;
+  readonly bytes: Uint8Array;
+}
+
+/** Everything a database is built from. */
+export interface Dataset {
+  /** A hash of the inputs and of the builder. */
+  readonly version: string;
+  readonly graphs: Readonly<Record<(typeof LANGUAGES)[number], GraphDocument>>;
+  /** Entity documents by language, then by id. */
+  readonly entities: Readonly<Record<(typeof LANGUAGES)[number], readonly EntityDocument[]>>;
+  readonly assets: readonly AssetDocument[];
+}
+
+export const DEPTH_IDS = DEPTHS;
+
+/** What Wikidata and Wikipedia say about one entity in one language. Kept in content/wikimedia/. */
+export const wikimediaEntry = z.object({
+  label: z.string().optional(),
+  description: z.string().optional(),
+  wikipedia: z
+    .object({
+      title: z.string(),
+      extract: z.string(),
+      url: z.string(),
+      revision: z.string(),
+      timestamp: z.string().optional(),
+    })
+    .optional(),
+});
+export type WikimediaEntry = z.infer<typeof wikimediaEntry>;
+
+export const wikimediaFile = z.object({
+  language,
+  /** The licence of the Wikipedia extracts. Labels and descriptions are CC0. */
+  licence: z.literal("CC BY-SA 4.0"),
+  entities: z.record(entityId, wikimediaEntry),
+});
+export type WikimediaFile = z.infer<typeof wikimediaFile>;

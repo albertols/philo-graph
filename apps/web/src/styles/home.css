@@ -1,0 +1,213 @@
+/* The landing page. */
+
+.home {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: center;
+  padding: 64px 0 48px;
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-family: var(--font-reading);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.55;
+}
+
+.hero-actions {
+  margin: 0 0 30px;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+  margin: 0;
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.figures dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.figures dd {
+  margin: 0;
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.map-picture {
+  width: 100%;
+  max-height: 460px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--stage);
+  box-shadow: var(--shadow);
+}
+
+.map-links line {
+  stroke: var(--edge-flow);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-picture circle {
+  fill: var(--dot, var(--node-other));
+  stroke: var(--bg);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding: 8px 0 40px;
+}
+
+.pillars article {
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.pillars h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+
+.pillars p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.thinkers h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.thinkers ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.thinkers a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  padding: 16px 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+}
+
+.thinkers a:hover {
+  border-color: var(--dot, var(--accent));
+  box-shadow: var(--shadow);
+}
+
+.face {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: var(--sunken);
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--dot, var(--line-strong));
+}
+
+.face.monogram {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-family: var(--font-reading);
+  font-size: 26px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.foot p {
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 0;
+}
+
+.status dt::after {
+  content: ":";
+}
+
+.status dd {
+  margin: 0 12px 0 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 36px;
+  }
+
+  .pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "note": "The curated selection of milestone M1. Thinkers, their dates, portraits and Wikidata links come from spikes/seed-data/seed.json. Everything named here by a Wikipedia title is resolved to its Wikidata item when from-seed.mjs runs. Choosing what to include is editorial; every fact is fetched. works.titles gives the usual English title where the Wikidata label is the original one; works.noYear leaves out a publication year that Wikidata states and that is known to be an edition, not the first.",
+  "schools": {
+    "fromSeed": [
+      "existentialism",
+      "phenomenology",
+      "marxism",
+      "continental-philosophy",
+      "platonism",
+      "liberalism",
+      "empiricism",
+      "philosophical-skepticism",
+      "age-of-enlightenment",
+      "post-structuralism",
+      "german-idealism",
+      "hegelianism",
+      "frankfurt-school",
+      "peripatetic-school",
+      "rationalism",
+      "analytic-philosophy",
+      "feminism",
+      "anarcho-syndicalism",
+      "naturalism",
+      "lebensphilosophie"
+    ],
+    "byTitle": {
+      "psychoanalysis": "Psychoanalysis",
+      "process-philosophy": "Process philosophy",
+      "critical-rationalism": "Critical rationalism",
+      "absurdism": "Absurdism",
+      "darwinism": "Darwinism",
+      "logical-positivism": "Logical positivism",
+      "structuralism": "Structuralism",
+      "stoicism": "Stoicism",
+      "utilitarianism": "Utilitarianism",
+      "pragmatism": "Pragmatism",
+      "idealism": "Idealism",
+      "materialism": "Materialism",
+      "nihilism": "Nihilism",
+      "pantheism": "Pantheism"
+    }
+  },
+  "works": {
+    "fromSeed": {
+      "adorno": ["negative-dialectics", "aesthetic-theory", "dialectic-of-enlightenment", "minima-moralia"],
+      "arendt": [
+        "the-origins-of-totalitarianism",
+        "the-human-condition",
+        "eichmann-in-jerusalem",
+        "on-revolution"
+      ],
+      "aristotle": ["nicomachean-ethics", "metaphysics", "politics", "organon"],
+      "beauvoir": ["the-second-sex", "pyrrhus-and-cineas", "she-came-to-stay", "the-mandarins"],
+      "camus": ["the-myth-of-sisyphus", "the-stranger", "the-plague", "lhomme-revolte"],
+      "chomsky": [
+        "syntactic-structures",
+        "aspects-of-the-theory-of-syntax",
+        "manufacturing-consent",
+        "cartesian-linguistics"
+      ],
+      "darwin": [
+        "on-the-origin-of-species",
+        "the-descent-of-man-and-selection-in-relation-to-sex",
+        "the-voyage-of-the-beagle",
+        "the-expression-of-the-emotions-in-man-and-animals"
+      ],
+      "descartes": ["discourse-on-the-method"],
+      "escohotado": ["historia-general-de-las-drogas"],
+      "foucault": [
+        "discipline-and-punish",
+        "the-order-of-things",
+        "the-history-of-sexuality",
+        "madness-and-civilization"
+      ],
+      "freud": [
+        "the-interpretation-of-dreams",
+        "civilization-and-its-discontents",
+        "totem-and-taboo",
+        "the-ego-and-the-id"
+      ],
+      "hegel": [
+        "the-phenomenology-of-spirit",
+        "science-of-logic",
+        "elements-of-the-philosophy-of-right",
+        "encyclopedia-of-the-philosophical-sciences"
+      ],
+      "heidegger": ["being-and-time", "letter-on-humanism", "introduction-to-metaphysics", "black-notebooks"],
+      "hume": [
+        "a-treatise-of-human-nature",
+        "philosophical-essays-concerning-human-understanding",
+        "an-enquiry-concerning-the-principles-of-morals"
+      ],
+      "husserl": ["logical-investigations"],
+      "kant": [
+        "critique-of-pure-reason",
+        "critique-of-practical-reason",
+        "critique-of-judgment",
+        "groundwork-of-the-metaphysic-of-morals"
+      ],
+      "kierkegaard": ["either-or", "fear-and-trembling", "the-sickness-unto-death", "the-concept-of-anxiety"],
+      "leibniz": ["monadology", "discourse-on-metaphysics", "theodicee", "new-essays-on-human-understanding"],
+      "locke": [
+        "an-essay-concerning-human-understanding",
+        "two-treatises-of-government",
+        "a-letter-concerning-toleration"
+      ],
+      "marcuse": ["one-dimensional-man", "eros-and-civilization", "a-critique-of-pure-tolerance"],
+      "marx": [
+        "capital-a-critique-of-political-economy",
+        "the-communist-manifesto",
+        "the-german-ideology",
+        "economic-and-philosophic-manuscripts-of-1844"
+      ],
+      "nietzsche": ["thus-spoke-zarathustra", "the-birth-of-tragedy"],
+      "plato": ["the-republic", "symposium", "phaedo", "apology"],
+      "popper": [
+        "the-logic-of-scientific-discovery",
+        "the-open-society-and-its-enemies",
+        "conjectures-and-refutations",
+        "the-poverty-of-historicism"
+      ],
+      "russell": [
+        "principia-mathematica",
+        "the-problems-of-philosophy",
+        "a-history-of-western-philosophy",
+        "the-principles-of-mathematics"
+      ],
+      "schopenhauer": ["the-world-as-will-and-representation", "parerga-and-paralipomena"],
+      "spinoza": ["ethics"],
+      "whitehead": [
+        "principia-mathematica",
+        "process-and-reality",
+        "science-and-the-modern-world-alfred-north-whitehead",
+        "the-concept-of-nature"
+      ],
+      "wittgenstein": ["tractatus-logico-philosophicus", "philosophical-investigations"]
+    },
+    "rename": {
+      "ethics": "ethics-spinoza",
+      "science-and-the-modern-world-alfred-north-whitehead": "science-and-the-modern-world",
+      "philosophical-essays-concerning-human-understanding": "an-enquiry-concerning-human-understanding",
+      "capital-a-critique-of-political-economy": "capital",
+      "lhomme-revolte": "the-rebel",
+      "theodicee": "theodicy",
+      "the-descent-of-man-and-selection-in-relation-to-sex": "the-descent-of-man",
+      "metaphysics": "metaphysics-aristotle",
+      "politics": "politics-aristotle",
+      "symposium": "symposium-plato",
+      "apology": "apology-plato"
+    },
+    "byTitle": {
+      "sartre": {
+        "being-and-nothingness": "Being and Nothingness",
+        "existentialism-is-a-humanism": "Existentialism Is a Humanism",
+        "nausea": "Nausea (novel)",
+        "critique-of-dialectical-reason": "Critique of Dialectical Reason"
+      },
+      "ortega-y-gasset": {
+        "the-revolt-of-the-masses": "The Revolt of the Masses"
+      },
+      "descartes": {
+        "meditations-on-first-philosophy": "Meditations on First Philosophy",
+        "principles-of-philosophy": "Principles of Philosophy"
+      },
+      "nietzsche": {
+        "beyond-good-and-evil": "Beyond Good and Evil",
+        "on-the-genealogy-of-morality": "On the Genealogy of Morality",
+        "the-gay-science": "The Gay Science"
+      },
+      "spinoza": {
+        "theologico-political-treatise": "Tractatus Theologico-Politicus"
+      },
+      "husserl": {
+        "cartesian-meditations": "Cartesian Meditations",
+        "the-crisis-of-european-sciences": "The Crisis of European Sciences and Transcendental Phenomenology"
+      },
+      "wittgenstein": {
+        "on-certainty": "On Certainty"
+      },
+      "schopenhauer": {
+        "on-the-fourfold-root": "On the Fourfold Root of the Principle of Sufficient Reason"
+      },
+      "beauvoir": {
+        "the-ethics-of-ambiguity": "The Ethics of Ambiguity"
+      },
+      "marcuse": {
+        "reason-and-revolution": "Reason and Revolution"
+      },
+      "locke": {
+        "some-thoughts-concerning-education": "Some Thoughts Concerning Education"
+      },
+      "hume": {
+        "dialogues-concerning-natural-religion": "Dialogues Concerning Natural Religion"
+      }
+    },
+    "titles": {
+      "an-enquiry-concerning-human-understanding": "An Enquiry Concerning Human Understanding",
+      "the-rebel": "The Rebel",
+      "theodicy": "Theodicy",
+      "science-and-the-modern-world": "Science and the Modern World",
+      "the-gay-science": "The Gay Science",
+      "existentialism-is-a-humanism": "Existentialism Is a Humanism",
+      "the-descent-of-man": "The Descent of Man"
+    },
+    "noYear": ["principia-mathematica"]
+  },
+  "concepts": {
+    "socratic-method": "Socratic method",
+    "i-know-that-i-know-nothing": "I know that I know nothing",
+    "theory-of-forms": "Theory of forms",
+    "allegory-of-the-cave": "Allegory of the cave",
+    "philosopher-king": "Philosopher king",
+    "four-causes": "Four causes",
+    "hylomorphism": "Hylomorphism",
+    "virtue-ethics": "Virtue ethics",
+    "golden-mean": "Golden mean (philosophy)",
+    "syllogism": "Syllogism",
+    "potentiality-and-actuality": "Potentiality and actuality",
+    "unmoved-mover": "Unmoved mover",
+    "cogito": "Cogito, ergo sum",
+    "mind-body-dualism": "Mind–body dualism",
+    "cartesian-doubt": "Cartesian doubt",
+    "evil-demon": "Evil demon",
+    "social-contract": "Social contract",
+    "state-of-nature": "State of nature",
+    "primary-and-secondary-qualities": "Primary–secondary quality distinction",
+    "natural-rights": "Natural rights and legal rights",
+    "personal-identity": "Personal identity",
+    "monism": "Monism",
+    "principle-of-sufficient-reason": "Principle of sufficient reason",
+    "best-of-all-possible-worlds": "Best of all possible worlds",
+    "identity-of-indiscernibles": "Identity of indiscernibles",
+    "pre-established-harmony": "Pre-established harmony",
+    "problem-of-induction": "Problem of induction",
+    "is-ought-problem": "Is–ought problem",
+    "humes-fork": "Hume's fork",
+    "bundle-theory": "Bundle theory",
+    "categorical-imperative": "Categorical imperative",
+    "transcendental-idealism": "Transcendental idealism",
+    "thing-in-itself": "Thing-in-itself",
+    "analytic-synthetic-distinction": "Analytic–synthetic distinction",
+    "noumenon": "Noumenon",
+    "kingdom-of-ends": "Kingdom of Ends",
+    "dialectic": "Dialectic",
+    "master-slave-dialectic": "Lord–bondsman dialectic",
+    "absolute-idealism": "Absolute idealism",
+    "will-to-live": "Will to live",
+    "philosophical-pessimism": "Philosophical pessimism",
+    "natural-selection": "Natural selection",
+    "evolution": "Evolution",
+    "sexual-selection": "Sexual selection",
+    "common-descent": "Common descent",
+    "leap-of-faith": "Leap of faith",
+    "knight-of-faith": "Knight of faith",
+    "historical-materialism": "Historical materialism",
+    "alienation": "Marx's theory of alienation",
+    "class-struggle": "Class conflict",
+    "surplus-value": "Surplus value",
+    "commodity-fetishism": "Commodity fetishism",
+    "base-and-superstructure": "Base and superstructure",
+    "dialectical-materialism": "Dialectical materialism",
+    "will-to-power": "Will to power",
+    "eternal-return": "Eternal return",
+    "master-slave-morality": "Master–slave morality",
+    "god-is-dead": "God is dead",
+    "perspectivism": "Perspectivism",
+    "apollonian-and-dionysian": "Apollonian and Dionysian",
+    "unconscious": "Unconscious mind",
+    "id-ego-and-superego": "Id, ego and superego",
+    "oedipus-complex": "Oedipus complex",
+    "repression": "Repression (psychoanalysis)",
+    "death-drive": "Death drive",
+    "intentionality": "Intentionality",
+    "bracketing": "Bracketing (phenomenology)",
+    "theory-of-descriptions": "Theory of descriptions",
+    "russells-paradox": "Russell's paradox",
+    "logical-atomism": "Logical atomism",
+    "logicism": "Logicism",
+    "fundamental-ontology": "Ontological difference",
+    "language-game": "Language game (philosophy)",
+    "private-language-argument": "Private language argument",
+    "picture-theory-of-language": "Picture theory of language",
+    "family-resemblance": "Family resemblance",
+    "repressive-desublimation": "Repressive desublimation",
+    "falsifiability": "Falsifiability",
+    "open-society": "Open society",
+    "demarcation-problem": "Demarcation problem",
+    "paradox-of-tolerance": "Paradox of tolerance",
+    "culture-industry": "Culture industry",
+    "authoritarian-personality": "Authoritarian personality",
+    "bad-faith": "Bad faith (existentialism)",
+    "existence-precedes-essence": "Existence precedes essence",
+    "facticity": "Facticity",
+    "banality-of-evil": "Banality of evil",
+    "totalitarianism": "Totalitarianism",
+    "the-other": "Other (philosophy)",
+    "power-knowledge": "Power-knowledge",
+    "biopower": "Biopower",
+    "panopticism": "Panopticism",
+    "discourse": "Discourse",
+    "governmentality": "Governmentality",
+    "universal-grammar": "Universal grammar",
+    "generative-grammar": "Generative grammar",
+    "propaganda-model": "Propaganda model",
+    "poverty-of-the-stimulus": "Poverty of the stimulus",
+    "free-will": "Free will",
+    "actual-entity": "Actual entity"
+  },
+  "terms": {
+    "anamnesis": "Anamnesis (philosophy)",
+    "eudaimonia": "Eudaimonia",
+    "tabula-rasa": "Tabula rasa",
+    "conatus": "Conatus",
+    "monad": "Monad (philosophy)",
+    "a-priori-and-a-posteriori": "A priori and a posteriori",
+    "geist": "Geist",
+    "aufheben": "Aufheben",
+    "zeitgeist": "Zeitgeist",
+    "angst": "Angst",
+    "ubermensch": "Übermensch",
+    "amor-fati": "Amor fati",
+    "ressentiment": "Ressentiment",
+    "epoche": "Epoché",
+    "lifeworld": "Lifeworld",
+    "dasein": "Dasein",
+    "aletheia": "Aletheia",
+    "thrownness": "Thrownness",
+    "gestell": "Gestell",
+    "episteme": "Episteme",
+    "libido": "Libido",
+    "logos": "Logos",
+    "praxis": "Praxis (process)",
+    "razon-vital": "es:Raciovitalismo"
+  }
+}

@@ -1,69 +1,44 @@
 // Spec 003: one process, one port, Node only. These tests start the built web server
-// (apps/web/.output) on a free port with an empty data directory and talk to it over HTTP.
+// on a free port with an empty data directory and talk to it over HTTP.
+// The screens on a database with content are in screens.test.ts.
 
-import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
-import { createServer } from "node:net";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { basename, join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-
-const SERVER = resolve(import.meta.dirname, "../apps/web/.output/server/index.mjs");
-
-function freePort(): Promise<number> {
-  return new Promise((done, fail) => {
-    const probe = createServer();
-    probe.once("error", fail);
-    probe.listen(0, "127.0.0.1", () => {
-      const address = probe.address();
-      probe.close(() =>
-        typeof address === "object" && address ? done(address.port) : fail(new Error("no port")),
-      );
-    });
-  });
-}
+import { BUILD, type Running, startServer } from "./lib/server.ts";
 
 describe("the stack", () => {
-  let server: ChildProcess;
+  let server: Running | undefined;
   let origin: string;
   let data: string;
-  let log = "";
 
   beforeAll(async () => {
-    if (!existsSync(SERVER)) throw new Error(`No build at ${SERVER}. Run "pnpm build" first.`);
-    const port = await freePort();
-    origin = `http://127.0.0.1:${port}`;
     data = mkdtempSync(join(tmpdir(), "philo-stack-"));
-    server = spawn(process.execPath, [SERVER], {
-      env: { ...process.env, PORT: String(port), HOST: "127.0.0.1", PHILO_DATA: join(data, "db") },
-      stdio: ["ignore", "pipe", "pipe"],
-    });
-    server.stdout?.on("data", (chunk) => {
-      log += chunk;
-    });
-    server.stderr?.on("data", (chunk) => {
-      log += chunk;
-    });
-    const deadline = Date.now() + 30_000;
-    while (Date.now() < deadline) {
-      if (server.exitCode !== null) throw new Error(`The server stopped at once:\n${log}`);
-      const up = await fetch(`${origin}/api/health`).then(
-        (response) => response.ok,
-        () => false,
-      );
-      if (up) return;
-      await new Promise((wait) => setTimeout(wait, 100));
-    }
-    throw new Error(`The server did not answer in 30 s:\n${log}`);
+    server = await startServer(join(data, "db"));
+    origin = server.origin;
   });
 
   afterAll(async () => {
-    if (server && server.exitCode === null) {
-      const closed = new Promise((done) => server.once("exit", done));
-      server.kill();
-      await closed;
-    }
+    await server?.stop();
     if (data) rmSync(data, { recursive: true, force: true, maxRetries: 5 });
+  });
+
+  it("AC-003-09 runs the gates on a build of their own, beside the one of the platform", () => {
+    expect(existsSync(join(BUILD, "server/index.mjs"))).toBe(true);
+    // `pnpm gates` names the directory. A test that is run by hand uses the build of `pnpm build`.
+    if (process.env.PHILO_OUTPUT !== undefined) expect(basename(BUILD)).not.toBe(".output");
+  });
+
+  it("AC-003-10 ends on one stop signal after it has read the database", async () => {
+    const own = await startServer(join(data, "stop"));
+    expect((await fetch(`${own.origin}/api/health`)).status).toBe(200);
+    const ended = await Promise.race([
+      own.stop().then(() => true),
+      new Promise((late) => setTimeout(() => late(false), 5_000)),
+    ]);
+    if (!ended) own.kill();
+    expect(ended).toBe(true);
   });
 
   it("AC-003-05 answers /api/health on the port of the web server", async () => {

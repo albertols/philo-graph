@@ -19,3 +19,5 @@ Why this form: [ADR 0001](0001-record-decisions.md).
 | [0012](0012-harness.md) | Specs first, tests first, one verdict line | spec 002 |
 | [0013](0013-documentation.md) | Figures first, one owner per fact, no mermaid | |
 | [0014](0014-open-data-sources.md) | Open data sources and how far to trust them | spike `seed-data` |
+| [0015](0015-baked-layout.md) | The pipeline bakes the layout, with thinkers on a time axis | spike `renderer`, spec 004 |
+| [0016](0016-design-system.md) | One design system from the three prototypes: three panes, serif reading, two themes | prototypes of M0 |

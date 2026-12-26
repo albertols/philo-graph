@@ -10,6 +10,7 @@ initial_prompt.md
 node_modules/
 dist/
 .output/
+.output-test/
 .vinxi/
 .tanstack/
 .astro/

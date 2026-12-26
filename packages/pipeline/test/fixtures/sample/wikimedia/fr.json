@@ -1,0 +1,10 @@
+{
+  "language": "fr",
+  "licence": "CC BY-SA 4.0",
+  "entities": {
+    "works/critique-of-pure-reason": {
+      "label": "Critique de la raison pure",
+      "description": "œuvre d'Emmanuel Kant"
+    }
+  }
+}

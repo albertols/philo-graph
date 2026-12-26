@@ -35,7 +35,12 @@ const source = z.looseObject({
   id: z.string().regex(SOURCE_ID, "must be lower case letters, digits and hyphens"),
   resource: z.string().min(1),
   title: z.string().min(1).optional(),
-  author: z.string().min(1).optional(),
+  // OKF keeps `author` for the actor that produced the source. The name of a writer is ours.
+  author: z
+    .string()
+    .regex(ACTOR, "must be an OKF actor such as drafter/1.0; the name of a writer goes in x-philo-author")
+    .optional(),
+  "x-philo-author": z.string().min(1).optional(),
   last_modified: timestamp.optional(),
   "x-philo-kind": z.enum(SOURCE_KINDS).optional(),
 });

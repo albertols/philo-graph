@@ -144,7 +144,8 @@ highlighting.
 - One machine, one browser, headless, on a real GPU, in two power states. A 60 Hz cap hides
   any headroom above it.
 - Other programs ran during the run. `results.json` records the load average.
-- **Not measured:** portraits inside nodes, arrow heads, curved edges, picking a node under
-  the pointer, a touch screen, Firefox, Safari, and an integrated GPU of an older laptop.
+- **Not measured:** curved edges, picking a node under the pointer, a touch screen, Firefox,
+  Safari, and an integrated GPU of an older laptop.
+- [MARKS.md](MARKS.md) measures arrow heads and portraits.
 - The labels of each library follow its own rules, so the label counts differ and the frame
   times with labels are not a like-for-like test. The rows with labels off are.

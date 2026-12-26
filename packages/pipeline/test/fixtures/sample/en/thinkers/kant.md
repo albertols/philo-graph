@@ -12,7 +12,7 @@ sources:
   - id: prolegomena
     resource: https://www.gutenberg.org/ebooks/52821
     title: Prolegomena to Any Future Metaphysics
-    author: "human:immanuel-kant"
+    x-philo-author: "human:immanuel-kant"
     x-philo-kind: primary
 generated: { by: "human:fixture-author", at: "2026-12-24T12:00:00Z" }
 verified:
@@ -25,6 +25,7 @@ x-philo-edges:
     target: /thinkers/hume.md
     sources: [prolegomena]
     note: Kant wrote that Hume interrupted his dogmatic slumber.
+  - { type: authored, target: /works/critique-of-pure-reason.md, sources: [wikidata] }
 x-philo-resources:
   - { title: "Kant (Stanford Encyclopedia of Philosophy)", url: "https://plato.stanford.edu/entries/kant/", kind: encyclopedia, lang: en }
 ---
@@ -35,7 +36,12 @@ Kant asked what reason can know without experience.[^wikidata]
 
 # Medium
 
-He wrote that [Hume](hume.md) interrupted his dogmatic slumber.[^prolegomena]
+He wrote that [Hume](hume.md) interrupted his dogmatic slumber.[^prolegomena] The
+[Stanford Encyclopedia](https://plato.stanford.edu/entries/kant/) gives the context.[^wikidata]
+
+## Debates
+
+Readers disagree about how much Kant owed to Hume.[^prolegomena]
 
 [^wikidata]: Wikidata, item Q9312.
-[^prolegomena]: Kant, Prolegomena, preface.
+[^prolegomena]: Kant, *Prolegomena*, preface.

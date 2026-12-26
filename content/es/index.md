@@ -8,4 +8,13 @@ x-philo-language: es
 
 # Contenido
 
-Los primeros conceptos llegan con el hito M1.
+Este paquete contiene solo texto traducido. Los datos y las relaciones están en el
+[paquete inglés](../en/index.md).
+
+| Carpeta | Un archivo por cada |
+| :-- | :-- |
+| [thinkers/](thinkers/) | Pensador, con texto en tres niveles: Intro, Medio y Profundo |
+| [eras/](eras/) | Época de la línea del tiempo |
+
+Un texto es un borrador de IA hasta que una persona lo revisa. Cada archivo guarda
+la huella del texto inglés que traduce.

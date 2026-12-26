@@ -1,4 +1,4 @@
-# Claim: content files are the only source of truth; the database and the graph file are rebuilt from them and never edited.
+# Claim: content files are the only source of truth; the database is rebuilt from them and never edited.
 # Code: packages/pipeline/src/cli.ts
 ...@_style
 direction: down
@@ -10,23 +10,18 @@ reviewer: "Reviewer\nreads, approves" {class: actor}
 bundles: "content/ (in git)" {
   class: group
   label.near: top-left
+  wikimedia: "wikimedia: names,\nsummaries" {class: content}
   en: "en: facts, edges,\nimages, texts" {class: content}
   tr: "es, fr: translated\ntexts only" {class: content}
   en -> tr: "a hash marks\nstale text" {class: wait}
 }
 
-pipeline: "Pipeline\n1. validate: spec 001, OKF v0.3\n2. bake the layout\n3. seed" {class: pipeline}
+pipeline: "Pipeline\n1. validate: spec 001, OKF v0.3\n2. bake the layout\n3. build the database" {class: pipeline}
 
-out: "Rebuilt, not in git" {
-  class: group
-  label.near: top-left
-  db: "Database\ntexts, sources, search" {class: db}
-  graph: "Graph file\nnodes, edges, positions" {class: data}
-}
+db: "Database, not in git\ngraph with positions,\ntexts, sources" {class: db}
 
-open -> bundles.en: "identity, summaries,\nportraits (cached)" {class: wait}
+open -> bundles.wikimedia: "philo ingest" {class: wait}
 agent -> bundles.en: "drafts with\nfootnotes" {class: flow}
 reviewer -> bundles: "records\na review" {class: flow}
-bundles -> pipeline: "every commit" {class: flow}
-pipeline -> out.db: {class: flow}
-pipeline -> out.graph: {class: flow}
+bundles -> pipeline: "at start, when\nthe content changed" {class: flow}
+pipeline -> db: "a new directory\nfor each version" {class: flow}

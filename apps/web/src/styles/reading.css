@@ -1,0 +1,480 @@
+/* One entity: the head, the depth tabs, the text, the notes, the links.
+   Intro is set in the interface face. Medium and Deep get the paper and the serif. */
+
+.reading {
+  padding: 18px 24px 48px;
+  font-size: 15px;
+}
+
+.reader .reading {
+  padding-top: 46px;
+}
+
+.reading-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  align-items: start;
+  margin-bottom: 14px;
+}
+
+.reading-title {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.portrait {
+  grid-row: span 2;
+  margin: 0;
+  width: 96px;
+}
+
+.portrait img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  background: var(--sunken);
+  box-shadow:
+    0 0 0 3px var(--surface),
+    0 0 0 4px var(--line-strong);
+}
+
+.portrait figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.reading .kind {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+}
+
+.reading .era {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.reading h1,
+.reading-title h2 {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.reading h1 {
+  font-size: 40px;
+}
+
+.years {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.description {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.reading-actions {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+}
+
+.open-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.open-page:hover {
+  color: var(--accent-text);
+}
+
+.notice {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--draft);
+  border-radius: var(--radius-small);
+  background: var(--draft-soft);
+  font-size: 14px;
+}
+
+/* Depth tabs */
+
+.depths {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin: 18px 0 10px;
+  padding: 4px;
+  border-radius: var(--radius);
+  background: var(--sunken);
+}
+
+.depth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 8px;
+  border-radius: var(--radius-small);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.depth small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.depth[aria-current] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.14);
+}
+
+.depth.missing {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Where the text comes from */
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 0 0 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid currentcolor;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.draft {
+  background: var(--draft-soft);
+  color: var(--draft);
+}
+
+.badge.checked {
+  color: var(--checked);
+}
+
+.badge.reviewed {
+  color: var(--reviewed);
+}
+
+.badge.wiki {
+  background: var(--wiki-soft);
+  color: var(--wiki);
+}
+
+.badge.plain {
+  color: var(--muted);
+}
+
+.small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* The text */
+
+.text {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.text p {
+  margin: 0 0 1em;
+}
+
+.text[data-depth="medium"],
+.text[data-depth="deep"] {
+  margin: 0 -24px;
+  padding: 26px 30px 14px;
+  border-block: 1px solid var(--paper-line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-reading);
+  font-size: 18px;
+  line-height: 1.62;
+  hanging-punctuation: first;
+}
+
+.text h2,
+.text h3 {
+  margin: 1.5em 0 0.5em;
+  font-family: var(--font-reading);
+  font-size: 1.22em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.text h3 {
+  font-size: 1.05em;
+}
+
+.text a {
+  color: inherit;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1.5px;
+}
+
+.text a[data-entity] {
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+}
+
+.text blockquote {
+  margin: 1em 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+}
+
+.cite {
+  font-family: var(--font-ui);
+  font-size: 0.66em;
+  font-weight: 700;
+  line-height: 0;
+}
+
+.cite a {
+  padding: 0 2px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+/* Notes, Wikipedia, links, resources */
+
+.reading h3 {
+  margin: 26px 0 8px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text h3 {
+  color: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.notes ol {
+  margin: 0;
+  padding-left: 22px;
+  font-size: 13px;
+}
+
+.notes li {
+  margin-bottom: 8px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.notes li::marker {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.source a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.copy {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.copy:hover {
+  border-color: var(--line-strong);
+  color: var(--text);
+}
+
+.wikipedia {
+  margin-top: 24px;
+  padding: 2px 16px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--wiki-soft);
+}
+
+.wikipedia h3 {
+  margin-top: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.wikipedia p {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.no-text {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.relation h4 {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.connections ul,
+.resources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connections li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 3px 0;
+  font-size: 14px;
+}
+
+.connections li > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mark {
+  padding: 0 7px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.link-note {
+  flex-basis: 100%;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.resources li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.resources li a {
+  min-width: 0;
+  margin-right: auto;
+}
+
+/* The entity as a page of its own */
+
+.entity-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 28px 0 80px;
+}
+
+.entity-page .reading {
+  padding-inline: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.entity-page .text[data-depth="medium"],
+.entity-page .text[data-depth="deep"] {
+  margin-inline: -28px;
+  padding-inline: 56px;
+  font-size: 19px;
+}
+
+@media (max-width: 640px) {
+  .entity-page {
+    padding-top: 0;
+  }
+
+  .entity-page .reading {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .entity-page .text[data-depth="medium"],
+  .entity-page .text[data-depth="deep"] {
+    padding-inline: 28px;
+  }
+
+  .reading h1 {
+    font-size: 30px;
+  }
+}
+
+.portrait figcaption a {
+  color: inherit;
+}
+
+.notes li:target {
+  background: var(--accent-soft);
+  outline: 1px solid var(--accent);
+}
+
+.connections li > a:hover {
+  text-decoration: underline;
+}

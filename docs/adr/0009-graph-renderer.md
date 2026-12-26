@@ -2,7 +2,7 @@
 
 - **Status:** accepted, 2026-12-24
 - **Evidence:** [`spikes/renderer/RESULTS.md`](../../spikes/renderer/RESULTS.md)
-- **Code:** arrives with M1
+- **Code:** `apps/web/src/components/GraphCanvas.tsx`
 
 ## Context
 
@@ -35,9 +35,10 @@ What the spike measured, on one laptop, in headless Chrome on a real GPU:
 ## Consequences
 
 - The explorer needs WebGL2. sigma has no other renderer.
-- **Not measured: portraits inside nodes, arrow heads and curved edges.** The
-  prototypes draw all three. M1 measures them first, before it builds a screen
-  on them. If portraits cost too much, they show only above a size on screen.
+- **Portraits and arrow heads hold the cap**, measured in M1
+  ([`MARKS.md`](../../spikes/renderer/MARKS.md)). 3,000 portraits of 512 px fail,
+  and of 128 px pass: cap the picture size before the library grows. Curved
+  edges are not measured, and the explorer draws none.
 - In 3D, labels need a sprite package, and 30,000 nodes were not measured. The 3D
   view may have to show the filtered part of the graph.
 - The spike ran in one browser on one machine. The two losing candidates ran in

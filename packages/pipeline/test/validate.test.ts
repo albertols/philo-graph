@@ -115,7 +115,7 @@ describe("canonical bundle", () => {
   it("AC-001-06 reports a footnote that cites an unknown source", () => {
     const root = content({
       ...VALID,
-      "en/thinkers/hume.md": concept(SOURCED_HUME, "# Intro\n\nA claim.[^nowhere]\n"),
+      "en/thinkers/hume.md": concept(SOURCED_HUME, "# Intro\n\nA claim.[^nowhere]\n\n[^nowhere]: Nowhere.\n"),
     });
     expect(codes(root)).toEqual(["source-unknown"]);
   });
@@ -131,8 +131,49 @@ describe("canonical bundle", () => {
     ]);
   });
 
+  it("AC-001-19 reports a footnote that has no note", () => {
+    const root = content({
+      ...VALID,
+      "en/thinkers/hume.md": concept(
+        SOURCED_HUME,
+        "# Intro\n\nA claim.[^w] Another.[^v]\n\n[^w]: Wikidata.\n",
+      ),
+    });
+    expect(codes(root)).toEqual(["footnote-undefined", "source-unknown"]);
+  });
+
+  it("AC-001-21 takes the writer of a source under x-philo-author and refuses a name under author", () => {
+    const withSource = (key: string, value: string) =>
+      concept(
+        `${SOURCED_HUME.replace(" }]", `, ${key}: "${value}" }]`)}`,
+        "# Intro\n\nA claim.[^w]\n\n[^w]: Wikidata.\n",
+      );
+    const hume = (text: string) => content({ ...VALID, "en/thinkers/hume.md": text });
+    expect(codes(hume(withSource("x-philo-author", "William Edward Morris")))).toEqual([]);
+    expect(codes(hume(withSource("author", "drafter/1.0")))).toEqual([]);
+    // The file is refused whole, so the edge of Kant that leads to it finds no target either.
+    expect(codes(hume(withSource("author", "William Edward Morris")))).toContain("frontmatter-invalid");
+  });
+
+  it("AC-001-20 reports a link to a concept that does not exist", () => {
+    const linked = (target: string) =>
+      content({
+        ...VALID,
+        "en/thinkers/hume.md": concept(
+          SOURCED_HUME,
+          `# Intro\n\nSee [Kant](${target}).[^w]\n\n[^w]: Wikidata.\n`,
+        ),
+      });
+    expect(codes(linked("kant.md"))).toEqual([]);
+    expect(codes(linked("../thinkers/kant.md"))).toEqual([]);
+    expect(codes(linked("/thinkers/kant.md"))).toEqual([]);
+    expect(codes(linked("https://plato.stanford.edu/entries/kant/"))).toEqual([]);
+    expect(codes(linked("locke.md"))).toEqual(["link-target-missing"]);
+    expect(codes(linked("../../kant.md"))).toEqual(["link-target-missing"]);
+  });
+
   it("AC-001-08 reports a section that is not a depth, and depths out of order", () => {
-    const body = "# Deep\n\nLong.[^w]\n\n# Intro\n\nShort.[^w]\n\n# Biography\n\nLife.\n";
+    const body = "# Deep\n\nLong.[^w]\n\n# Intro\n\nShort.[^w]\n\n# Biography\n\nLife.\n\n[^w]: Wikidata.\n";
     const root = content({ "en/thinkers/hume.md": concept(SOURCED_HUME, body) });
     expect(codes(root)).toEqual(["section-order", "section-unknown"]);
   });
@@ -177,7 +218,7 @@ describe("canonical bundle", () => {
     const living = (extra: string) =>
       concept(
         `type: Thinker\ntitle: A Living Thinker\ndescription: Alive.\nx-philo-living: true\nsources: [{ id: w, resource: "https://example.org" }]\ngenerated: { by: drafter/claude, at: "2026-12-20" }\n${extra}`,
-        "# Intro\n\nShort.[^w]\n\n# Deep\n\nLong.[^w]\n",
+        "# Intro\n\nShort.[^w]\n\n# Deep\n\nLong.[^w]\n\n[^w]: Wikidata.\n",
       );
     expect(codes(content({ "en/thinkers/living.md": living("") }))).toEqual(["living-unreviewed"]);
     const reviewed = living('verified: [{ by: "human:ana", at: "2026-12-21" }]');
@@ -218,6 +259,18 @@ describe("translations", () => {
       translation(root).replace("type: Thinker", "type: School"),
     );
     expect(codes(root)).toEqual(["translation-facts", "translation-orphan", "translation-type"]);
+  });
+
+  it("AC-001-22 lets a translation be a quarter longer than the English limit", () => {
+    const english = concept(SOURCED_HUME, "# Intro\n\nHume was an empiricist.[^w]\n\n[^w]: A source.\n");
+    const root = content({ ...VALID, "en/thinkers/hume.md": english });
+    const intro = (words: number) =>
+      `${translation(root)}# Intro\n\n${"palabra ".repeat(words - 1)}fin.[^w]\n\n[^w]: Una fuente.\n`;
+    const file = join(mkdir(root, "es/thinkers"), "hume.md");
+    writeFileSync(file, intro(150));
+    expect(codes(root)).toEqual([]);
+    writeFileSync(file, intro(151));
+    expect(codes(root)).toEqual(["depth-too-long"]);
   });
 
   it("AC-001-10 warns that a translation is stale after the English text changed", () => {

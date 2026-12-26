@@ -37,13 +37,15 @@ interface Check {
   readonly command: readonly string[];
   /** Keeps the lines worth showing. */
   readonly keep?: (line: string) => boolean;
+  /** True when a failure with no line kept is somebody else's: the check then says nothing. */
+  readonly scoped?: boolean;
 }
 
 /** The checks for one edited path, relative to the repository root. */
 export function checksFor(path: string): Check[] {
   if (/^(spikes|node_modules|third_party)\//.test(path)) return [];
   if (/\.(ts|tsx|mts|js|mjs|jsx)$/.test(path)) {
-    const own = /^(apps\/[^/]+|prototypes)\//.exec(path)?.[1]; // a browser project has its own tsconfig
+    const own = /^(apps\/[^/]+|e2e)\//.exec(path)?.[1]; // a browser project has its own tsconfig
     const project = own !== undefined ? `${own}/tsconfig.json` : "tsconfig.json";
     return [
       { name: "lint", command: [`${BIN}/biome`, "lint", "--diagnostic-level=error", path] },
@@ -55,11 +57,15 @@ export function checksFor(path: string): Check[] {
     ];
   }
   if (/^content\//.test(path)) {
+    // "content/es/thinkers/kant.md" is the entity "/thinkers/kant.md" in every language. Only its
+    // findings are shown, so that two agents can draft two entities side by side.
+    const entity = /^content\/[a-z]+(\/.+\.md)$/.exec(path)?.[1];
     return [
       {
         name: "content",
         command: [process.execPath, "packages/pipeline/src/cli.ts", "validate", "content"],
-        keep: (line) => line.startsWith("error") || line.startsWith("CONTENT"),
+        keep: (line) => line.startsWith("error") && (entity === undefined || line.includes(`${entity}:`)),
+        scoped: true,
       },
     ];
   }
@@ -83,6 +89,7 @@ export function runChecks(path: string): string | undefined {
     const lines = `${run.stdout ?? ""}${run.stderr ?? ""}`
       .split("\n")
       .filter((line) => line.trim() !== "" && (check.keep?.(line) ?? true));
+    if (check.scoped === true && lines.length === 0) continue;
     const shown = lines.slice(0, MAX_LINES);
     if (lines.length > shown.length) shown.push(`... ${lines.length - shown.length} more lines`);
     failures.push(`${check.name} failed after the edit of ${path}:\n${shown.join("\n")}`);

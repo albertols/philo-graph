@@ -20,6 +20,7 @@ whether the work is sound. It costs no tokens when the work is sound.
 - **AC-002-05** The edit guard refuses an edit of a generated or vendored file and says what to edit instead.
 - **AC-002-06** The edit guard refuses a content edit that adds a `human:` actor to `generated` or `verified`. A `human:` author of a source is allowed.
 - **AC-002-07** The after-edit check prints nothing when the edit is sound, and prints a short reason when lint, types or content rules fail.
+- **AC-002-08** After an edit of a content file the check shows the errors of that entity only, in any language, so that two agents can draft two entities side by side.
 
 ## Out of scope
 

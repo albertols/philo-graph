@@ -1,0 +1,114 @@
+/* The design tokens. Decision: docs/adr/0016-design-system.md
+   Light is the default. The dark theme is a night sky. A screen uses these names only. */
+
+:root {
+  color-scheme: light;
+
+  --font-ui: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-reading: "Source Serif 4 Variable", "Iowan Old Style", Charter, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius: 12px;
+  --radius-small: 8px;
+  --radius-pill: 999px;
+  --top-height: 56px;
+
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --sunken: #eef0f6;
+  --top-bg: rgb(255 255 255 / 0.86);
+  --text: #0f172a;
+  --muted: #5b6478;
+  --line: #e3e6ef;
+  --line-strong: #cbd1df;
+  --accent: #4f46e5;
+  --accent-text: #4338ca;
+  --accent-soft: #eef0ff;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px rgb(15 23 42 / 0.06);
+
+  /* The reading column of the Medium and Deep texts: warm paper, dark ink. */
+  --paper: #fbf7ee;
+  --ink: #1d1a16;
+  --paper-line: rgb(29 26 22 / 0.16);
+
+  /* Where a text comes from. */
+  --draft: #b45309;
+  --draft-soft: #fff4e2;
+  --checked: #0f766e;
+  --wiki: #0369a1;
+  --wiki-soft: #e8f4fb;
+  --reviewed: #15803d;
+
+  /* The graph. A colour says when; a shape says what. */
+  --stage: radial-gradient(circle at 1px 1px, #d9deea 1px, transparent 1.5px) 0 0 / 22px 22px, #f6f7fb;
+  --era-ancient: #d97706;
+  --era-medieval: #be123c;
+  --era-early-modern: #0d9488;
+  --era-nineteenth-century: #2563eb;
+  --era-twentieth-century: #7c3aed;
+  --era-contemporary: #c026d3;
+  --node-school: #0f766e;
+  --node-work: #64748b;
+  --node-concept: #6366f1;
+  --node-term: #db2777;
+  --node-other: #94a3b8;
+  --edge: #b6bfd3;
+  --edge-flow: #7c88a6;
+  --edge-clash: #e11d48;
+  --edge-active: #4f46e5;
+  --graph-label: #1d2330;
+  --graph-label-ground: rgb(245 246 250 / 0.86);
+  --graph-dim: #e4e7f0;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #070a16;
+  --surface: #121935;
+  --sunken: rgb(255 255 255 / 0.06);
+  --top-bg: rgb(7 10 22 / 0.78);
+  --text: #e8edfa;
+  --muted: #9aa6c6;
+  --line: rgb(148 163 215 / 0.18);
+  --line-strong: rgb(148 163 215 / 0.34);
+  --accent: #7dd3fc;
+  --accent-text: #7dd3fc;
+  --accent-soft: rgb(125 211 252 / 0.12);
+  --on-accent: #06202e;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.35);
+
+  --paper: #0d1228;
+  --ink: #e6e9f5;
+  --paper-line: rgb(148 163 215 / 0.2);
+
+  --draft: #fcd34d;
+  --draft-soft: rgb(252 211 77 / 0.1);
+  --checked: #5eead4;
+  --wiki: #7dd3fc;
+  --wiki-soft: rgb(125 211 252 / 0.1);
+  --reviewed: #86efac;
+
+  --stage:
+    radial-gradient(1200px 600px at 70% -10%, rgb(56 78 160 / 0.35), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgb(104 58 160 / 0.22), transparent 60%), #070a16;
+  --era-ancient: #fbbf24;
+  --era-medieval: #fb7185;
+  --era-early-modern: #5eead4;
+  --era-nineteenth-century: #93c5fd;
+  --era-twentieth-century: #c4b5fd;
+  --era-contemporary: #f0abfc;
+  --node-school: #2dd4bf;
+  --node-work: #94a3b8;
+  --node-concept: #a5b4fc;
+  --node-term: #f9a8d4;
+  --node-other: #64748b;
+  --edge: #3a4670;
+  --edge-flow: #6e7fb5;
+  --edge-clash: #fb7185;
+  --edge-active: #fde68a;
+  --graph-label: #e8edfa;
+  --graph-label-ground: rgb(11 16 38 / 0.82);
+  --graph-dim: #1a2140;
+}

@@ -1,0 +1,361 @@
+/* The explorer: three panes that fill the window under the top bar. */
+
+.explore {
+  --left: 272px;
+  --right: 460px;
+  --rail: 46px;
+  display: grid;
+  grid-template-columns: var(--left) minmax(0, 1fr) var(--right);
+  height: calc(100dvh - var(--top-height));
+  overflow: hidden;
+}
+
+.explore[data-filters="closed"] {
+  --left: var(--rail);
+}
+
+.explore[data-reading="closed"] {
+  --right: var(--rail);
+}
+
+.pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--surface);
+}
+
+.pane.filters {
+  border-right: 1px solid var(--line);
+}
+
+.pane.reader {
+  border-left: 1px solid var(--line);
+}
+
+.pane-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pane-toggle {
+  position: absolute;
+  top: 10px;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+}
+
+.filters .pane-toggle {
+  right: 9px;
+}
+
+.reader .pane-toggle {
+  left: 9px;
+}
+
+/* Left pane */
+
+.filters .pane-body {
+  padding: 14px 14px 24px;
+}
+
+.kinds {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.kinds legend,
+.entity-list summary,
+.legend summary {
+  padding: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kinds legend {
+  margin-bottom: 6px;
+  line-height: 28px;
+}
+
+.kinds label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 6px;
+  border-radius: var(--radius-small);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.kinds label:hover {
+  background: var(--sunken);
+}
+
+.kinds input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.kinds [data-kind="Thinker"] {
+  --dot: var(--era-nineteenth-century);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.entity-list details {
+  border-top: 1px solid var(--line);
+}
+
+.entity-list summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  cursor: pointer;
+}
+
+.entity-list ul {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+
+.entity-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.entity-list a:hover {
+  background: var(--sunken);
+}
+
+.entity-list a[aria-current] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* The graph */
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--stage);
+}
+
+.graph,
+.graph-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.graph-canvas canvas {
+  outline: none;
+}
+
+.graph-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.graph-failed {
+  position: absolute;
+  inset: 40% 10% auto;
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+.counts {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.counts span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.hint {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 13px;
+  font-weight: 500;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.legend {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  max-width: 250px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
+
+.legend summary {
+  cursor: pointer;
+}
+
+.legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend p {
+  margin: 8px 0 2px;
+}
+
+.dot[data-shape="School"] {
+  border-radius: 1px;
+  transform: rotate(45deg) scale(0.85);
+}
+
+.dot[data-shape="Work"] {
+  border-radius: 1px;
+}
+
+.dot[data-shape="Term"] {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.line {
+  width: 22px;
+  height: 2px;
+  background: var(--edge-flow);
+}
+
+.line.faint {
+  opacity: 0.45;
+}
+
+/* Right pane */
+
+.pick {
+  padding: 72px 32px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.pick h2 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 18px;
+}
+
+.pick p {
+  margin: 0;
+}
+
+.explore-empty {
+  padding: 80px 24px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* A narrow window: the graph on top, the text under it, the list folded away. */
+@media (max-width: 900px) {
+  .explore {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 52dvh auto;
+    height: auto;
+    overflow: visible;
+  }
+
+  .pane.filters,
+  .pane.reader {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pane-body {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .explore[data-filters="closed"] .filters,
+  .explore[data-reading="closed"] .reader {
+    min-height: 48px;
+  }
+
+  .filters .pane-body {
+    max-height: 40dvh;
+    overflow-y: auto;
+  }
+
+  /* Until the browser has taken over, the list that will start folded is not shown. */
+  .explore[data-filters="auto"] .filters .pane-body {
+    display: none;
+  }
+
+  .hint {
+    top: 52px;
+    right: 12px;
+    left: 12px;
+    border-radius: var(--radius);
+    text-align: center;
+    transform: none;
+    white-space: normal;
+  }
+}

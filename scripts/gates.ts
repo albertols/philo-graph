@@ -7,22 +7,37 @@
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
-import { onPath } from "./lib/files.ts";
+import { hasChrome, onPath } from "./lib/files.ts";
 
 interface Gate {
   readonly name: string;
   readonly what: string;
   /** Shell command lines, run in order. They go through `pnpm exec`, so they work on Windows too. */
   readonly commands: readonly string[];
-  /** A program that must be on PATH. Without it the gate cannot run, and the verdict says so. */
+  /** A program that must be installed. Without it the gate cannot run, and the verdict says so. */
   readonly needs?: string;
+  /** Variables of the environment for the commands. */
+  readonly env?: Readonly<Record<string, string>>;
 }
 
-/** One tsconfig per runtime: the Node packages at the root, one in each app, one for the prototypes. */
+/**
+ * The gates build the web application into a directory of their own. `pnpm start` serves from
+ * `.output`, and a build that rewrites those files stops a platform that is running.
+ */
+const TEST_BUILD = { PHILO_OUTPUT: ".output-test" };
+
+/** Google Chrome is an application, not a program on PATH. */
+const CHROME = "Google Chrome";
+const installed = (program: string): boolean => (program === CHROME ? hasChrome() : onPath(program));
+
+/**
+ * One tsconfig per runtime: the Node packages at the root, one in each app, and one for the
+ * tests that run code in a browser.
+ */
 const projects = [
   "tsconfig.json",
   ...apps().map((app) => `apps/${app}/tsconfig.json`),
-  "prototypes/tsconfig.json",
+  "e2e/tsconfig.json",
 ].filter((file) => existsSync(file));
 
 const GATES: readonly Gate[] = [
@@ -57,7 +72,21 @@ const GATES: readonly Gate[] = [
   {
     name: "stack",
     what: "the built server answers over HTTP (spec 003)",
-    commands: ["pnpm --filter @philo-graph/web build", "pnpm exec vitest run --config e2e/vitest.config.ts"],
+    commands: [
+      "pnpm --filter @philo-graph/web build",
+      "pnpm exec vitest run --config e2e/vitest.config.ts stack",
+    ],
+    env: TEST_BUILD,
+  },
+  {
+    name: "screens",
+    what: "the screens in Chrome (spec 006)",
+    commands: [
+      "pnpm --filter @philo-graph/web build",
+      "pnpm exec vitest run --config e2e/vitest.config.ts screens",
+    ],
+    needs: CHROME,
+    env: TEST_BUILD,
   },
 ];
 
@@ -85,7 +114,7 @@ function main(argv: readonly string[]): number {
   const failed: string[] = [];
   const missing: string[] = [];
   for (const gate of selected) {
-    if (gate.needs !== undefined && !onPath(gate.needs)) {
+    if (gate.needs !== undefined && !installed(gate.needs)) {
       missing.push(`${gate.name} (needs ${gate.needs})`);
       process.stdout.write(`SKIP  ${gate.name.padEnd(9)} ${gate.needs} is not installed\n`);
       continue;
@@ -94,7 +123,11 @@ function main(argv: readonly string[]): number {
     let output = "";
     let passed = true;
     for (const command of gate.commands) {
-      const run = spawnSync(command, { encoding: "utf8", shell: true });
+      const run = spawnSync(command, {
+        encoding: "utf8",
+        shell: true,
+        env: { ...process.env, ...gate.env },
+      });
       output += `${run.stdout ?? ""}${run.stderr ?? ""}${run.error?.message ?? ""}`;
       if (run.status !== 0) {
         passed = false;

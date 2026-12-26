@@ -1,0 +1,2977 @@
+{
+ "language": "fr",
+ "licence": "CC BY-SA 4.0",
+ "entities": {
+  "concepts/absolute-idealism": {
+   "label": "idéalisme absolu",
+   "wikipedia": {
+    "title": "Idéalisme absolu",
+    "extract": "L'idéalisme absolu est une philosophie ontologique moniste attribué à Georg Hegel. C'est le compte rendu de Hegel de comment l'être est en fin de compte compréhensible comme un tout. Hegel affirme que pour que le sujet pensant soit capable de connaître son objet, il doit y avoir une identité entre la pensée et l'être. Autrement, le sujet n'aurait jamais accès à l'objet et nous n'aurions aucune certitude sur n'importe laquelle de nos connaissances du monde.",
+    "url": "https://fr.wikipedia.org/wiki/Id%C3%A9alisme_absolu",
+    "revision": "237504510",
+    "timestamp": "2026-07-02T08:28:18Z"
+   }
+  },
+  "concepts/actual-entity": {},
+  "concepts/alienation": {
+   "label": "théorie marxiste de l'aliénation",
+   "description": "théorie de Karl Marx",
+   "wikipedia": {
+    "title": "Aliénation (Marx)",
+    "extract": "L'aliénation (en allemand : « Entfremdung ») comme définie par Karl Marx est un concept philosophique polysémique, dont la définition a évolué au fil des écrits de l'auteur. Le dénominateur commun de ces définitions est que l'aliénation est un processus par lequel un sujet (un individu) est dessaisi de ce qui fait de lui un être humain pour le transformer en un autre, voire en quelque chose d'hostile à lui-même.",
+    "url": "https://fr.wikipedia.org/wiki/Ali%C3%A9nation_(Marx)",
+    "revision": "240688073",
+    "timestamp": "2026-10-25T02:06:52Z"
+   }
+  },
+  "concepts/allegory-of-the-cave": {
+   "label": "allégorie de la caverne",
+   "description": "allégorie exposée par Platon dans le Livre VII de La République",
+   "wikipedia": {
+    "title": "Allégorie de la caverne",
+    "extract": "L’allégorie de la caverne est une allégorie exposée par Platon dans La République. Elle expose en termes imagés les conditions inégalitaires d'accession de l'humain à la connaissance du Bien, au sens métaphysique du terme, ainsi que la transmission de cette connaissance.",
+    "url": "https://fr.wikipedia.org/wiki/All%C3%A9gorie_de_la_caverne",
+    "revision": "242487607",
+    "timestamp": "2026-12-19T23:10:51Z"
+   }
+  },
+  "concepts/analytic-synthetic-distinction": {
+   "label": "jugements synthétiques et analytiques",
+   "wikipedia": {
+    "title": "Distinction analytique-synthétique",
+    "extract": "La distinction analytique-synthétique est une distinction sémantique principalement utilisée en philosophie pour distinguer entre les propositions (en particulier, les énoncés qui sont des jugements affirmatifs sujet-prédicat) qui sont de deux types : les propositions analytiques et les propositions synthétiques. Les propositions analytiques sont vraies ou fausses seulement par la vertu de leur sens, alors que la vérité des propositions synthétiques, si elle existe, découle de la manière dont leur signification se rapporte au monde.",
+    "url": "https://fr.wikipedia.org/wiki/Distinction_analytique-synth%C3%A9tique",
+    "revision": "241251269",
+    "timestamp": "2026-11-11T18:13:22Z"
+   }
+  },
+  "concepts/apollonian-and-dionysian": {},
+  "concepts/authoritarian-personality": {
+   "label": "personnalité autoritaire",
+   "wikipedia": {
+    "title": "Personnalité autoritaire",
+    "extract": "La personnalité autoritaire est une théorie de psychologie sociale et de science politique. D'abord développée par l'École de Francfort, ainsi que dans un ouvrage collectif publié en 1950 par l'American Jewish Committee sous la direction de Theodor W. Adorno, elle est reprise par des psychologues tels que Bob Altemeyer.",
+    "url": "https://fr.wikipedia.org/wiki/Personnalit%C3%A9_autoritaire",
+    "revision": "239558561",
+    "timestamp": "2026-09-16T21:24:37Z"
+   }
+  },
+  "concepts/bad-faith": {
+   "label": "mauvaise foi"
+  },
+  "concepts/banality-of-evil": {
+   "label": "banalité du mal",
+   "description": "concept où des personnes ordinaires acceptent comme normales des choses inhumaines",
+   "wikipedia": {
+    "title": "Banalité du mal",
+    "extract": "La « banalité du mal » (en anglais : banality of evil, en allemand : Banalität des Bösen) est un concept philosophique développé par Hannah Arendt en 1963, dans son ouvrage Eichmann à Jérusalem : Rapport sur la banalité du mal. Lors de son procès, Adolf Eichmann, qu’on pense être une bête furieuse et qui devrait laisser une forte impression, montre plutôt l’image d’un petit fonctionnaire médiocre, ce qui fait dire à Arendt que le mal ne réside pas dans l’extraordinaire mais dans les petites choses, une quotidienneté à commettre les crimes les plus graves.",
+    "url": "https://fr.wikipedia.org/wiki/Banalit%C3%A9_du_mal",
+    "revision": "240147122",
+    "timestamp": "2026-10-07T04:00:52Z"
+   }
+  },
+  "concepts/base-and-superstructure": {
+   "label": "infrastructure et superstructure",
+   "description": "concept marxiste",
+   "wikipedia": {
+    "title": "Infrastructure et superstructure",
+    "extract": "L'infrastructure (ou base matérielle) et la superstructure sont une paire de concepts philosophiques clefs du marxisme dans les sciences humaines et sociales. Développés par Karl Marx et Friedrich Engels, ils permettent de décrire les interactions mutuelles entre les institutions sociales et les modes de production dans le maintien de l'ordre social. Ils permettent également d'analyser la praxis humaine comme élément important du processus historique et de son développement (c'est-à-dire les pratiques sociales et économico-culturelles des êtres humains en société).",
+    "url": "https://fr.wikipedia.org/wiki/Infrastructure_et_superstructure",
+    "revision": "241380871",
+    "timestamp": "2026-11-15T19:04:13Z"
+   }
+  },
+  "concepts/best-of-all-possible-worlds": {
+   "label": "Meilleur des mondes possibles",
+   "description": "formule de philosophe",
+   "wikipedia": {
+    "title": "Meilleur des mondes possibles",
+    "extract": "Le « meilleur des mondes possibles » (allemand : Die beste aller möglichen Welten) est une formule du philosophe et mathématicien allemand Gottfried Wilhelm Leibniz tirée de son ouvrage Essais de Théodicée publié en 1710. L'affirmation que le monde réel est le meilleur de tous les mondes possibles est l'argument central de la théodicée de Leibniz, ou sa tentative de résoudre le problème du mal.",
+    "url": "https://fr.wikipedia.org/wiki/Meilleur_des_mondes_possibles",
+    "revision": "208240746",
+    "timestamp": "2023-09-27T14:03:45Z"
+   }
+  },
+  "concepts/biopower": {
+   "label": "biopouvoir",
+   "description": "théorie",
+   "wikipedia": {
+    "title": "Biopouvoir",
+    "extract": "Le biopouvoir est un type de pouvoir qui s'exerce sur la vie : la vie des corps et celle de la population. Il désigne un ensemble de techniques et de stratégies par lesquelles le pouvoir moderne prend la vie biologique des individus et des populations comme objet d’intervention politique. Cette forme de pouvoir se développe progressivement à partir du XVIIIe siècle et se caractérise par le passage d’un pouvoir souverain centré sur le droit de donner la mort à des formes de pouvoir orientées vers l’administration et l’optimisation de la vie. Michel Foucault distingue deux dimensions principales du biopouvoir.",
+    "url": "https://fr.wikipedia.org/wiki/Biopouvoir",
+    "revision": "242647716",
+    "timestamp": "2026-12-24T09:49:10Z"
+   }
+  },
+  "concepts/bracketing": {},
+  "concepts/bundle-theory": {
+   "label": "Théorie du faisceau",
+   "wikipedia": {
+    "title": "Théorie du faisceau",
+    "extract": "La théorie du faisceau  est une théorie métaphysique relative  à la nature fondamentale des objets et des personnes selon laquelle un objet (ou une personne) est constitué uniquement d’une collection  de propriétés, relations ou tropes organisés en faisceau. Cette thèse a émergé au XVIIIe siècle avec le philosophe écossais David Hume et s’est développée comme une position rivale de la théorie du substratum. Contrairement à celle-ci, en effet, la théorie du faisceau postule qu’il n’existe pas de substance ou substratum dans laquelle résideraient les propriétés.",
+    "url": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_du_faisceau",
+    "revision": "237062962",
+    "timestamp": "2026-06-15T08:23:24Z"
+   }
+  },
+  "concepts/cartesian-doubt": {
+   "label": "doute cartésien",
+   "description": "méthode employée par Descartes afin d'arriver au cogito",
+   "wikipedia": {
+    "title": "Doute cartésien",
+    "extract": "Le doute cartésien est une composante de la philosophie de René Descartes qui se décline en plusieurs modalités au long de son œuvre. Il y a ainsi le doute concernant la vérité de nos perceptions, doute qui porte sur les sens, et qui est appuyé, dans la première Méditation métaphysique, par l'exemple des illusions d'optique. Il y a aussi le doute hyperbolique : le doute, qui ne portait alors que sur le sensible, atteint toute la sphère du réel, le monde intelligible y compris. Les vérités scientifiques elles-mêmes ne sont plus à l'abri. C'est ce procédé du doute qui permet à Descartes d'aboutir, dans les Méditations métaphysiques, au cogito.",
+    "url": "https://fr.wikipedia.org/wiki/Doute_cart%C3%A9sien",
+    "revision": "223554981",
+    "timestamp": "2025-03-04T00:32:30Z"
+   }
+  },
+  "concepts/categorical-imperative": {
+   "label": "impératif catégorique",
+   "description": "concept de philosophie",
+   "wikipedia": {
+    "title": "Impératif catégorique",
+    "extract": "L'impératif catégorique est le principe de vérité de la philosophie morale d'Emmanuel Kant. Il désigne une conduite morale, forgée par la raison d'un individu, qui pourrait être élevée au rang de maxime universelle.",
+    "url": "https://fr.wikipedia.org/wiki/Imp%C3%A9ratif_cat%C3%A9gorique",
+    "revision": "237120135",
+    "timestamp": "2026-06-17T09:41:51Z"
+   }
+  },
+  "concepts/class-struggle": {
+   "label": "lutte des classes",
+   "description": "tensions dans une société hiérarchisée et divisée en classes sociales",
+   "wikipedia": {
+    "title": "Lutte des classes",
+    "extract": "La lutte des classes est une expression qui désigne les tensions dans une société hiérarchisée et divisée en classes sociales, chacune luttant pour sa situation sociale et économique, ainsi qu'un modèle théorique visant à expliquer les enjeux de cet affrontement. Ce concept est apparu au XIXe siècle chez les historiens libéraux français de la Restauration, François Guizot, l'initiateur, Augustin Thierry, Adolphe Thiers et François-Auguste Mignet, auxquels Karl Marx l'a emprunté.",
+    "url": "https://fr.wikipedia.org/wiki/Lutte_des_classes",
+    "revision": "242605145",
+    "timestamp": "2026-12-22T20:23:25Z"
+   }
+  },
+  "concepts/cogito": {
+   "label": "Cogito ergo sum",
+   "description": "locution latine",
+   "wikipedia": {
+    "title": "Cogito ergo sum",
+    "extract": "Cogito, ergo sum est une locution latine signifiant « Je pense, donc je suis ». Employée en français par le philosophe et mathématicien René Descartes dans le Discours de la méthode (1637), la formule connaît une variante dans les Méditations métaphysiques (1641) : ego sum, ego existo (« je suis, j'existe »). Il revient ensuite à une formulation plus proche de celle de 1637, dans les Principes de la philosophie (1644) : ego cogito, ergo sum.",
+    "url": "https://fr.wikipedia.org/wiki/Cogito_ergo_sum",
+    "revision": "241211398",
+    "timestamp": "2026-11-10T13:45:44Z"
+   }
+  },
+  "concepts/commodity-fetishism": {
+   "label": "fétichisme de la marchandise",
+   "description": "concept créé par Karl Marx",
+   "wikipedia": {
+    "title": "Fétichisme de la marchandise",
+    "extract": "Le concept du fétichisme de la marchandise, parfois précisé en fétichisme de la marchandise et de la monnaie, développé par Karl Marx dans le premier chapitre de son ouvrage Le Capital, décrit un phénomène fondamental propre au mode de production capitaliste. L'auteur souligne que, dans ce système, les marchandises sont erronément perçues comme ayant une valeur d'échange intrinsèque en elles-mêmes et autonome, comme si leur valeur n'avait rien à voir avec l'activité humaine réelle qui les a produites.",
+    "url": "https://fr.wikipedia.org/wiki/F%C3%A9tichisme_de_la_marchandise",
+    "revision": "241516634",
+    "timestamp": "2026-11-20T17:27:08Z"
+   }
+  },
+  "concepts/common-descent": {
+   "label": "ancêtre commun",
+   "description": "organisme hypothétique à partir duquel descendent d'autres organismes qui partagent des caractères communs hérités de cet ancêtre",
+   "wikipedia": {
+    "title": "Dernier ancêtre commun",
+    "extract": "En biologie de l'évolution, le dernier ancêtre commun (DAC) à deux taxons, ou cénancêtre, est l'espèce la plus récente qu'ils ont pour ancêtre commun. Cette espèce, le nœud de l'arbre phylogénétique à partir duquel divergent ces deux branches, est le plus souvent théorique et rarement identifiée.",
+    "url": "https://fr.wikipedia.org/wiki/Dernier_anc%C3%AAtre_commun",
+    "revision": "241904726",
+    "timestamp": "2026-12-03T11:58:00Z"
+   }
+  },
+  "concepts/culture-industry": {},
+  "concepts/death-drive": {
+   "label": "pulsion de mort",
+   "description": "pulsion (psychanalyse)"
+  },
+  "concepts/demarcation-problem": {
+   "label": "problème de la démarcation",
+   "wikipedia": {
+    "title": "Problème de la démarcation",
+    "extract": "Le problème de la démarcation est le problème de la définition de critères rationnels permettant de distinguer la science de la non-science. Ce problème s'applique aussi bien aux domaines de connaissance, méthodes scientifiques ou non, théories admises ou alternatives, et à la pratique elle-même de la science.",
+    "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_la_d%C3%A9marcation",
+    "revision": "239385215",
+    "timestamp": "2026-09-10T17:45:14Z"
+   }
+  },
+  "concepts/dialectic": {
+   "label": "dialectique",
+   "description": "méthode de discussion et de raisonnement",
+   "wikipedia": {
+    "title": "Dialectique",
+    "extract": "La dialectique (également méthode du dialogue ou art dialectique), est une méthode de discussion, de raisonnement, de questionnement et d'interprétation qui occupe depuis l'Antiquité une place importante dans les philosophies occidentales et orientales. Le mot « dialectique » trouve son origine dans le monde grec antique (le mot vient du grec dialegesthai : « converser », et dialegein : « trier, distinguer », legein signifiant « parler »). Elle aurait été inventée par le penseur présocratique Zénon d'Élée. Son emploi systématique dans les dialogues de Platon a popularisé l'usage du terme.",
+    "url": "https://fr.wikipedia.org/wiki/Dialectique",
+    "revision": "242586161",
+    "timestamp": "2026-12-22T08:45:05Z"
+   }
+  },
+  "concepts/dialectical-materialism": {
+   "label": "matérialisme dialectique",
+   "description": "méthode d'analyse de la réalité",
+   "wikipedia": {
+    "title": "Matérialisme dialectique",
+    "extract": "Le matérialisme dialectique, ou dialectique matérialiste, ou diamat, est l'emploi, dans la pensée marxiste, de la méthode dialectique pour analyser la réalité à travers le prisme du matérialisme. L'élaboration matérialiste de la dialectique se situe dans le prolongement du matérialisme historique, conçu par Karl Marx et Friedrich Engels sous le nom de « conception matérialiste de l'histoire » pour aboutir à une « connaissance scientifique de l'histoire », soit une évaluation objective des formations de la conscience en les rapportant à leur fondement réel et social.",
+    "url": "https://fr.wikipedia.org/wiki/Mat%C3%A9rialisme_dialectique",
+    "revision": "241860644",
+    "timestamp": "2026-12-02T01:44:52Z"
+   }
+  },
+  "concepts/discourse": {
+   "label": "discours",
+   "description": "genre littéraire et concept décrivant certaines formes de communication humaine",
+   "wikipedia": {
+    "title": "Discours (linguistique)",
+    "extract": "Le terme « discours » a son origine dans la rhétorique, mais a aussi été adopté par la linguistique. Selon certains linguistes, par « discours » on entend surtout une production orale. D’après d’autres, c’est un terme générique pour divers types de textes, par lequel ils entendent des productions soit écrites, soit orales.",
+    "url": "https://fr.wikipedia.org/wiki/Discours_(linguistique)",
+    "revision": "242620916",
+    "timestamp": "2026-12-23T11:19:15Z"
+   }
+  },
+  "concepts/eternal-return": {
+   "label": "Éternel retour",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Éternel retour (concept nietzschéen)",
+    "extract": "L'éternel retour (en allemand : die Ewige Wiederkunft), ou l'éternel retour du même, est un concept philosophique originellement héraclitéen et stoïcien, repris par la pensée nietzschéenne.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89ternel_retour_(concept_nietzsch%C3%A9en)",
+    "revision": "240732161",
+    "timestamp": "2026-10-26T10:45:56Z"
+   }
+  },
+  "concepts/evil-demon": {
+   "label": "le malin génie",
+   "description": "hypothèse sceptique formulée par Descartes dans ses Méditations métaphysiques",
+   "wikipedia": {
+    "title": "Malin génie",
+    "extract": "Le Malin génie est une hypothèse sceptique formulée par Descartes dans ses Méditations métaphysiques.",
+    "url": "https://fr.wikipedia.org/wiki/Malin_g%C3%A9nie",
+    "revision": "239437938",
+    "timestamp": "2026-09-12T19:10:51Z"
+   }
+  },
+  "concepts/evolution": {
+   "label": "évolution",
+   "description": "biologie : transformation des espèces vivantes",
+   "wikipedia": {
+    "title": "Évolution (biologie)",
+    "extract": "En biologie, l’évolution est la transformation du monde vivant au cours du temps, qui se manifeste par des changements phénotypiques des organismes à travers les générations. Ces changements généralement graduels (mais pouvant être rapides ou lents) peuvent aboutir, à partir d’une seule espèce (dite « espèce-mère »), à la formation de nouvelles variétés périphériques devenant progressivement des « espèces-filles ». Inversement, la fusion de deux lignées par hybridation ou par symbiogenèse entre deux populations d'espèces différentes peuvent produire une troisième espèce nouvelle. L’évolution explique la biodiversité sur Terre. L’histoire des espèces peut ainsi être pensée et représentée sous la forme d’un arbre phylogénétique et d’autres schémas et modèles.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89volution_(biologie)",
+    "revision": "242409630",
+    "timestamp": "2026-12-18T04:53:24Z"
+   }
+  },
+  "concepts/existence-precedes-essence": {
+   "label": "L'existence précède l'essence",
+   "wikipedia": {
+    "title": "Jean-Paul Sartre",
+    "extract": "Jean-Paul Sartre (prononcé [ ʒɑ̃.pol saʁtʁ] ), né le 21 juin 1905 dans le 16e arrondissement de Paris et mort le 15 avril 1980 dans le 14e arrondissement, est un philosophe, écrivain et journaliste français.",
+    "url": "https://fr.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "revision": "242115232",
+    "timestamp": "2026-12-09T18:42:52Z"
+   }
+  },
+  "concepts/facticity": {
+   "label": "facticité",
+   "wikipedia": {
+    "title": "Facticité",
+    "extract": "En philosophie, facticité (de l'allemand: Faktizität) a de multiples significations — de la « factualité » et de la « contingence » aux conditions insolubles de l’existence humaine.",
+    "url": "https://fr.wikipedia.org/wiki/Facticit%C3%A9",
+    "revision": "241287278",
+    "timestamp": "2026-11-12T20:03:41Z"
+   }
+  },
+  "concepts/falsifiability": {
+   "label": "réfutabilité",
+   "description": "une affirmation est réfutable si un fait, une observation, ou une expérience, est capable de la contredire",
+   "wikipedia": {
+    "title": "Réfutabilité",
+    "extract": "La réfutabilité (également désignée par le recours à l'anglicisme falsifiabilité) a été introduite par Karl Popper et est considérée comme un concept important de l'épistémologie, permettant d'établir une démarcation entre les théories scientifiques et celles qui ne le sont pas. Une affirmation, une hypothèse, est dite réfutable si et seulement si elle peut être logiquement contredite par un test empirique ou, plus précisément, si et seulement si un énoncé d'observation (vrai ou faux) ayant une interprétation empirique (respectant ou non les lois actuelles et à venir) contredit logiquement la théorie.",
+    "url": "https://fr.wikipedia.org/wiki/R%C3%A9futabilit%C3%A9",
+    "revision": "242554210",
+    "timestamp": "2026-12-21T09:48:00Z"
+   }
+  },
+  "concepts/family-resemblance": {
+   "label": "ressemblance familiale",
+   "description": "une idée philosophique popularisée par Ludwig Wittgenstein",
+   "wikipedia": {
+    "title": "Ressemblance familiale",
+    "extract": "La ressemblance familiale (allemand : Familienähnlichkeit) est une idée philosophique popularisée par Ludwig Wittgenstein, dont le livre publié à titre posthume Philosophical Investigations (1953) donne la définition la plus courante. Selon cette définition, des objets classés dans le même groupe peuvent être reliés entre eux par des similitudes qui se chevauchent en série, sans qu'aucune ne soit commune à tous. Wittgenstein donne les jeux pour exemple, devenu emblématique, d'un groupe basé sur des ressemblances familiales. Wittgenstein aurait emprunté l'idée et le terme à Nietzsche qui, comme de nombreux philologues du XIXe siècle, les appliquait aux familles linguistiques.",
+    "url": "https://fr.wikipedia.org/wiki/Ressemblance_familiale",
+    "revision": "225792698",
+    "timestamp": "2025-05-19T13:01:18Z"
+   }
+  },
+  "concepts/four-causes": {
+   "label": "Théorie aristotélicienne de la causalité",
+   "description": "notion métaphysique",
+   "wikipedia": {
+    "title": "Théorie aristotélicienne de la causalité",
+    "extract": "La théorie aristotélicienne de la causalité est une classification par Aristote de quatre différents types de causalités. Forgée au IVe siècle av. J.-C., cette vision de la causalité s'écarte grandement de ce qu'on nomme « cause » à l'époque contemporaine. Pour Aristote, la cause (αἰτία / aitia) n'est pas simplement ce qui précède l'effet, mais inclut d'autres facteurs comme la volonté d'agir : c'est une notion métaphysique composite.",
+    "url": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_aristot%C3%A9licienne_de_la_causalit%C3%A9",
+    "revision": "241714325",
+    "timestamp": "2026-11-27T04:04:56Z"
+   }
+  },
+  "concepts/free-will": {
+   "label": "libre arbitre",
+   "description": "faculté que possède un être ou un agent quelconque de se déterminer librement et par lui seul, à agir et à penser en absence de contraintes extérieures",
+   "wikipedia": {
+    "title": "Libre arbitre",
+    "extract": "Le libre arbitre, parfois orthographié libre-arbitre, est l'aptitude de l'être humain à se déterminer librement et par lui seul, pour agir et penser. Cette notion s'oppose au déterminisme ou au fatalisme, pour lesquels la volonté est entièrement déterminée par une chaîne causale, où chaque cause est aussi une conséquence, selon la théorie du déterminisme, ou par une prédétermination inéluctable, selon la doctrine fataliste.",
+    "url": "https://fr.wikipedia.org/wiki/Libre_arbitre",
+    "revision": "242448404",
+    "timestamp": "2026-12-19T09:11:16Z"
+   }
+  },
+  "concepts/fundamental-ontology": {
+   "description": "concept philosophique"
+  },
+  "concepts/generative-grammar": {
+   "label": "grammaire générative",
+   "description": "théorie"
+  },
+  "concepts/god-is-dead": {
+   "label": "Dieu est mort",
+   "description": "Théorie du philosophe Nietzsche",
+   "wikipedia": {
+    "title": "Dieu est mort (Friedrich Nietzsche)",
+    "extract": "« Dieu est mort » (en allemand : Gott ist tot) est une célèbre citation du philosophe allemand Friedrich Nietzsche, reformulant la citation (« Si Dieu est mort, alors tout est permis ») du personnage d'Ivan Karamazov des Frères Karamazov de Fiodor Dostoïevski.",
+    "url": "https://fr.wikipedia.org/wiki/Dieu_est_mort_(Friedrich_Nietzsche)",
+    "revision": "240540778",
+    "timestamp": "2026-10-20T08:31:14Z"
+   }
+  },
+  "concepts/golden-mean": {
+   "label": "juste milieu",
+   "wikipedia": {
+    "title": "Juste milieu",
+    "extract": "Depuis Aristote, on parle de juste milieu à propos, pas nécessairement d'une position située à égale distance ou au milieu de deux extrêmes mais, d’« un équilibre entre deux extrêmes » fâcheux, d’une position intermédiaire optimale qui évite aussi bien l’excès que le défaut et qui définit, non une position médiocre, moyenne mais, une position excellente, parfaite, optimale.",
+    "url": "https://fr.wikipedia.org/wiki/Juste_milieu",
+    "revision": "232870749",
+    "timestamp": "2026-01-30T12:35:52Z"
+   }
+  },
+  "concepts/governmentality": {
+   "label": "Gouvernementalité",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Gouvernementalité",
+    "extract": "La gouvernementalité est la rationalité propre au gouvernement de la population, et qui unifie toute la diversité des manières dont les relations entre une source de pouvoir (généralement, l'État) et la population se manifestent. Cette rationalité propre se retrouve dans les institutions de pouvoir, comme l'école ou la prison. Elle est à l'origine de la mise en œuvre de dispositifs et de tactiques, de la part du pouvoir, pour assurer sa capacité à gouverner. Ce concept a vocation à permettre la déconstruction des concepts d’État et de pouvoir, et de montrer ce qu’il recouvre.",
+    "url": "https://fr.wikipedia.org/wiki/Gouvernementalit%C3%A9",
+    "revision": "242466405",
+    "timestamp": "2026-12-19T17:28:14Z"
+   }
+  },
+  "concepts/historical-materialism": {
+   "label": "matérialisme historique",
+   "description": "philosophie de l'histoire",
+   "wikipedia": {
+    "title": "Matérialisme historique",
+    "extract": "La conception matérialiste de l'histoire, appelée plus tard matérialisme historique, est une philosophie de l'histoire formulée au milieu du XIXe siècle par Karl Marx et Friedrich Engels mettant en avant l'analyse de la praxis humaine comme moteur de l'histoire (c'est-à-dire les pratiques sociales économico-culturelles et historiques des êtres humains en communauté et en société).",
+    "url": "https://fr.wikipedia.org/wiki/Mat%C3%A9rialisme_historique",
+    "revision": "239970673",
+    "timestamp": "2026-10-01T13:01:45Z"
+   }
+  },
+  "concepts/humes-fork": {},
+  "concepts/hylomorphism": {
+   "label": "hylémorphisme",
+   "description": "doctrine philosophique",
+   "wikipedia": {
+    "title": "Hylémorphisme",
+    "extract": "L’hylémorphisme (du grec ancien hylè : matière et morphè : forme) est une théorie  métaphysique selon laquelle tout être (objet ou individu) est indissociablement composé d'une matière et d'une forme, qui composent la substance. Elle a été développée par Aristote.",
+    "url": "https://fr.wikipedia.org/wiki/Hyl%C3%A9morphisme",
+    "revision": "240599363",
+    "timestamp": "2026-10-22T08:42:11Z"
+   }
+  },
+  "concepts/i-know-that-i-know-nothing": {
+   "label": "Je sais que je ne sais rien",
+   "description": "citation de Socrate",
+   "wikipedia": {
+    "title": "Je ne sais qu'une chose, c'est que je ne sais rien",
+    "extract": "Je ne sais qu'une chose, c'est que je ne sais rien (en grec ancien : ἓν οἶδα ὅτι οὐδὲν οἶδα hèn oȋda hóti oudèn oȋda, et en latin « scio me nihil scire ») est une maxime attribuée par Platon au philosophe grec Socrate.",
+    "url": "https://fr.wikipedia.org/wiki/Je_ne_sais_qu'une_chose%2C_c'est_que_je_ne_sais_rien",
+    "revision": "238621826",
+    "timestamp": "2026-08-14T12:33:54Z"
+   }
+  },
+  "concepts/id-ego-and-superego": {
+   "label": "seconde topique",
+   "description": "modèle freudien explicatif de notre psychisme",
+   "wikipedia": {
+    "title": "Seconde topique",
+    "extract": "La seconde topique est l'un des éléments fondamentaux de la théorie psychanalytique élaborée par Sigmund Freud. Tout comme la première topique, elle représente une tentative de cartographie de l'appareil psychique. Elle représente l'une des trois perspectives de l'approche psychanalytique : dynamique, économique et topique. Le terme de topique vient du grec τόπος / tópos, « lieu ».",
+    "url": "https://fr.wikipedia.org/wiki/Seconde_topique",
+    "revision": "226022604",
+    "timestamp": "2025-05-27T13:49:38Z"
+   }
+  },
+  "concepts/identity-of-indiscernibles": {
+   "label": "principe d'identité des indiscernables",
+   "description": "Identité de deux choses possédant strictement les mêmes propriétés",
+   "wikipedia": {
+    "title": "Principe d'identité des indiscernables",
+    "extract": "Le principe d'identité des indiscernables (ou principe des indiscernables) est un principe qui stipule que si deux particuliers possèdent les mêmes propriétés, alors ils sont identiques. Ce principe a d'abord été posé par Leibniz et est hautement controversé. Il ne doit pas être confondu avec sa converse, beaucoup plus largement acceptée : le principe d'indiscernabilité des identiques.",
+    "url": "https://fr.wikipedia.org/wiki/Principe_d'identit%C3%A9_des_indiscernables",
+    "revision": "236545814",
+    "timestamp": "2026-05-26T22:09:30Z"
+   }
+  },
+  "concepts/intentionality": {
+   "label": "intentionnalité",
+   "description": "capacité mentale à viser un objet",
+   "wikipedia": {
+    "title": "Intentionnalité",
+    "extract": "Dans la philosophie contemporaine, en particulier dans les contextes de la phénoménologie et de la philosophie de l'esprit, l'intentionnalité (ou intentionalité) désigne la propriété pour un état mental de viser un objet ou, dit autrement, d'être « à propos de quelque chose » ou de « contenir quelque chose à titre d'objet ». Le petit Dictionnaire de la philosophie de Larousse donne la définition suivante : « relation active de l'esprit à un objet quelconque ». Les pensées, les croyances, les désirs et les perceptions sont des exemples typiques d'états mentaux intentionnels.",
+    "url": "https://fr.wikipedia.org/wiki/Intentionnalit%C3%A9",
+    "revision": "238773379",
+    "timestamp": "2026-08-19T17:11:06Z"
+   }
+  },
+  "concepts/is-ought-problem": {
+   "label": "Loi de Hume",
+   "description": "proposition méta-éthique",
+   "wikipedia": {
+    "title": "Loi de Hume",
+    "extract": "La loi de Hume, aussi appelée guillotine de Hume, est une proposition méta-éthique qui interdit l'inférence d'un « être » (is) à un « devoir-être » (ought). Ou, comme le formule Raymond Boudon, « aucun raisonnement à l'indicatif ne peut engendrer une conclusion à l'impératif ».",
+    "url": "https://fr.wikipedia.org/wiki/Loi_de_Hume",
+    "revision": "240427507",
+    "timestamp": "2026-10-16T13:40:00Z"
+   }
+  },
+  "concepts/kingdom-of-ends": {
+   "label": "Règne des fins",
+   "wikipedia": {
+    "title": "Règne des fins",
+    "extract": "Le règne des fins est un concept de philosophie morale et politique désignant une société où prévaut un ordre autonome constitué de sujets raisonnables. Le règne des fins apparaît dans l’œuvre d'Emmanuel Kant.",
+    "url": "https://fr.wikipedia.org/wiki/R%C3%A8gne_des_fins",
+    "revision": "236693089",
+    "timestamp": "2026-06-01T16:39:31Z"
+   }
+  },
+  "concepts/knight-of-faith": {},
+  "concepts/language-game": {
+   "label": "jeu de langage",
+   "description": "concept majeur de la philosophie de Ludwig Wittgenstein",
+   "wikipedia": {
+    "title": "Jeu de langage (philosophie)",
+    "extract": "Le jeu de langage (allemand: Sprachspiel) est un concept majeur de la philosophie de Ludwig Wittgenstein. Développé dans la partie dite post-Tractatus de son œuvre, le concept est l'un des plus célèbres de la pensée wittgensteinienne. Il est défini la première fois dans Cahier bleu en 1934, mais reçoit par la suite d'autres explicitations. Formes de langage primitive ou expériences de pensée, les jeux de langage sont au centre de la philosophie « intermédiaire » de Wittgenstein.",
+    "url": "https://fr.wikipedia.org/wiki/Jeu_de_langage_(philosophie)",
+    "revision": "238022634",
+    "timestamp": "2026-07-22T13:26:14Z"
+   }
+  },
+  "concepts/leap-of-faith": {
+   "label": "acte de foi",
+   "description": "acte posé sans assise rationnelle",
+   "wikipedia": {
+    "title": "Acte de foi",
+    "extract": "Un acte de foi, dans le christianisme, est l'acte de croire ou d'accepter ce qui n'est pas fondé sur la raison. En islam, on peut le rapprocher de la chahada, le premier des cinq piliers de cette religion, qui en est la profession de foi.",
+    "url": "https://fr.wikipedia.org/wiki/Acte_de_foi",
+    "revision": "232915737",
+    "timestamp": "2026-02-01T01:23:25Z"
+   }
+  },
+  "concepts/logical-atomism": {
+   "label": "atomisme logique",
+   "description": "doctrine",
+   "wikipedia": {
+    "title": "Atomisme logique",
+    "extract": "L'atomisme logique, hérité par bien des aspects des travaux de Gottlob Frege au cours du XIXe siècle, est une doctrine philosophique soutenue par Bertrand Russell et Ludwig Wittgenstein au cours de la première partie du XXe siècle. Fondé sur le rejet du monisme idéaliste de type hégélien et la reconnaissance d'un pluralisme irréductible dans le monde, l'atomisme logique reçoit avec Russell et son élève Wittgenstein deux versions différentes. Le mot d'« atomisme logique » est  dû à Russell lui-même, et apparaît pour la première fois dans La philosophie de l'atomisme logique.",
+    "url": "https://fr.wikipedia.org/wiki/Atomisme_logique",
+    "revision": "231128988",
+    "timestamp": "2025-12-02T18:00:30Z"
+   }
+  },
+  "concepts/logicism": {
+   "label": "logicisme",
+   "description": "philosophie mathématique",
+   "wikipedia": {
+    "title": "Logicisme",
+    "extract": "Le logicisme est une attitude vis-à-vis des mathématiques selon laquelle celles-ci sont une extension de la logique et donc que tous les concepts et théories mathématiques sont réductibles à la logique. Si ce programme était réalisable, il pourrait soutenir le positivisme logique en particulier, et le réductionnisme en général. Bertrand Russell et Alfred North Whitehead ont défendu cette approche, créée par le mathématicien Gottlob Frege.",
+    "url": "https://fr.wikipedia.org/wiki/Logicisme",
+    "revision": "205326517",
+    "timestamp": "2023-06-20T09:13:24Z"
+   }
+  },
+  "concepts/master-slave-dialectic": {
+   "label": "dialectique du maître et de l'esclave",
+   "wikipedia": {
+    "title": "Dialectique du maître et de l'esclave",
+    "extract": "La dialectique du maître et de l'esclave (en allemand : Herrschaft und Knechtschaft) renvoie à un passage célèbre de la Phénoménologie de l'Esprit (1807) de Georg Hegel dans lequel le philosophe explore l'instabilité essentielle de la relation de domination du maître avec son esclave.",
+    "url": "https://fr.wikipedia.org/wiki/Dialectique_du_ma%C3%AEtre_et_de_l'esclave",
+    "revision": "221667738",
+    "timestamp": "2024-12-31T18:08:12Z"
+   }
+  },
+  "concepts/master-slave-morality": {
+   "label": "La Moralité des Maîtres et Esclaves"
+  },
+  "concepts/mind-body-dualism": {
+   "label": "dualisme",
+   "description": "vision de la relation matière-esprit fondée sur l'affirmation que les phénomènes mentaux possèdent des caractéristiques qui sortent du champ de la physique",
+   "wikipedia": {
+    "title": "Dualisme (philosophie de l'esprit)",
+    "extract": "En philosophie de l'esprit, le dualisme est la thèse selon laquelle l'Univers est constitué de substances matérielles et de substances mentales.",
+    "url": "https://fr.wikipedia.org/wiki/Dualisme_(philosophie_de_l'esprit)",
+    "revision": "242062639",
+    "timestamp": "2026-12-08T07:54:45Z"
+   }
+  },
+  "concepts/monism": {
+   "label": "monisme",
+   "description": "position philosophique affirmant l'unité indivisible de l'être",
+   "wikipedia": {
+    "title": "Monisme",
+    "extract": "Le monisme est la position philosophique qui affirme l'unité indivisible de l'être. Dans son expression moderne, il soutient l'unicité de la substance qui compose l'univers. L'unité fondamentale du cosmos ou de l'univers y rend la matière et l'esprit indissociables. Le monisme s'oppose donc aux conceptions dualistes, qui distinguent monde matériel ou physique et monde psychique ou spirituel, et il s'oppose aussi aux conceptions philosophiques pluralistes pour lesquelles chaque être possède une nature particulière.",
+    "url": "https://fr.wikipedia.org/wiki/Monisme",
+    "revision": "237506991",
+    "timestamp": "2026-07-02T10:12:47Z"
+   }
+  },
+  "concepts/natural-rights": {
+   "label": "droit inaliénable"
+  },
+  "concepts/natural-selection": {
+   "label": "sélection naturelle",
+   "description": "mécanisme d'évolution",
+   "wikipedia": {
+    "title": "Sélection naturelle",
+    "extract": "En biologie, la sélection naturelle est l'un des mécanismes moteurs de l'évolution des espèces qui explique le succès reproductif différentiel entre des individus d'une même espèce et le succès différentiel des gènes présents dans une population. Elle est ainsi « un avantage ou un désavantage reproductif, procuré par la présence ou l'absence de variations génétiques propices ou défavorables, face à un environnement qui peut se modifier », le système évolutif de la nature étant un immense jeu d'essais et d'erreurs.",
+    "url": "https://fr.wikipedia.org/wiki/S%C3%A9lection_naturelle",
+    "revision": "241769014",
+    "timestamp": "2026-11-29T08:32:47Z"
+   }
+  },
+  "concepts/noumenon": {
+   "label": "noumène",
+   "description": "concept philosophique ; réalité intelligible mais intangible dans le sens originel (s'oppose au phénomène observable)",
+   "wikipedia": {
+    "title": "Noumène",
+    "extract": "Le noumène est un concept philosophique qui désigne :",
+    "url": "https://fr.wikipedia.org/wiki/Noum%C3%A8ne",
+    "revision": "240312583",
+    "timestamp": "2026-10-12T18:30:12Z"
+   }
+  },
+  "concepts/oedipus-complex": {
+   "label": "complexe d'Œdipe",
+   "description": "concept central de la psychanalyse",
+   "wikipedia": {
+    "title": "Complexe d'Œdipe",
+    "extract": "Le complexe d'Œdipe (prononcé /edip/) (Ödipuskomplex en allemand), parfois contracté dans l'expression « l'Œdipe », est une notion centrale de la psychanalyse qui concerne la relation parents-enfants. Il est à mettre en regard dans le champ de la psychologie avec la théorie de l'attachement qui étudie aussi les liens parents-enfants, sans faire référence à cette notion psychanalytique. Introduite par Sigmund Freud dès sa première topique, elle est définie comme le désir d'entretenir un rapport amoureux et voluptueux avec le parent du sexe opposé (inceste) et celui d'éliminer le parent du même sexe (parricide ou matricide), considéré comme rival.",
+    "url": "https://fr.wikipedia.org/wiki/Complexe_d'%C5%92dipe",
+    "revision": "242176784",
+    "timestamp": "2026-12-11T12:29:09Z"
+   }
+  },
+  "concepts/open-society": {
+   "label": "société ouverte",
+   "description": "concept en sociologie",
+   "wikipedia": {
+    "title": "Société ouverte",
+    "extract": "La société ouverte est un concept développé par le philosophe français Henri Bergson et repris en particulier par le philosophe autrichien Karl Popper dans La Société ouverte et ses ennemis en 1945 et par les économistes de la Société du Mont-Pèlerin en 1947.",
+    "url": "https://fr.wikipedia.org/wiki/Soci%C3%A9t%C3%A9_ouverte",
+    "revision": "223626228",
+    "timestamp": "2025-03-06T14:31:32Z"
+   }
+  },
+  "concepts/panopticism": {},
+  "concepts/paradox-of-tolerance": {
+   "label": "paradoxe de la tolérance",
+   "description": "paradoxe sur la tolérance du philosophe Karl Popper",
+   "wikipedia": {
+    "title": "Paradoxe de la tolérance",
+    "extract": "Le paradoxe de la tolérance est un concept philosophique introduit pour la première fois sous ce nom par Karl Popper en 1945 dans La Société ouverte et ses ennemis, bien que d'autres auteurs avant lui aient déjà exploré les limites de la tolérance.",
+    "url": "https://fr.wikipedia.org/wiki/Paradoxe_de_la_tol%C3%A9rance",
+    "revision": "241192208",
+    "timestamp": "2026-11-09T21:37:34Z"
+   }
+  },
+  "concepts/personal-identity": {
+   "label": "identité personnelle",
+   "description": "philosophie, être à la fois distinct et le même à travers le temps",
+   "wikipedia": {
+    "title": "Identité personnelle",
+    "extract": "En philosophie, l’identité personnelle  désigne le fait pour un sujet d'être un individu à la fois distinct de tous les autres (unicité ou identité synchronique) et demeurant le même à travers le temps (identité diachronique).",
+    "url": "https://fr.wikipedia.org/wiki/Identit%C3%A9_personnelle",
+    "revision": "241893473",
+    "timestamp": "2026-12-03T01:31:42Z"
+   }
+  },
+  "concepts/perspectivism": {
+   "label": "perspectivisme",
+   "wikipedia": {
+    "title": "Perspectivisme",
+    "extract": "Le perspectivisme désigne les doctrines philosophiques qui défendent l'idée que la réalité se compose de la somme des perspectives que nous avons sur elle. Autrement dit, ce sont les différents points de vue que nous avons sur elle qui la constituent. On trouve des développements significatifs de cette idée chez Montaigne, Leibniz, Nietzsche, Ortega y Gasset, entre autres. On en perçoit quelques traces chez Pascal également.",
+    "url": "https://fr.wikipedia.org/wiki/Perspectivisme",
+    "revision": "242288310",
+    "timestamp": "2026-12-14T04:49:05Z"
+   }
+  },
+  "concepts/philosopher-king": {
+   "label": "philosophe roi",
+   "wikipedia": {
+    "title": "Philosophe roi",
+    "extract": "Le philosophe roi est un concept de la philosophie politique de Platon. La politique étant un art, celui qui dirige doit détenir la science de la politique, à savoir connaître le Bien et le Juste. Platon conclut que celui qui dirige la cité doit être un philosophe, seul à même de gouverner bien.",
+    "url": "https://fr.wikipedia.org/wiki/Philosophe_roi",
+    "revision": "233553753",
+    "timestamp": "2026-02-23T11:55:36Z"
+   }
+  },
+  "concepts/philosophical-pessimism": {
+   "label": "Pessimisme (philosophie)",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Pessimisme (philosophie)",
+    "extract": "Le pessimisme philosophique, ou pessimisme « spéculatif », est une conception négative du monde fondée sur des principes ontologiques ou métaphysiques. Il se distingue en ce sens du pessimisme psychologique, qui est une disposition à considérer les choses sous leurs mauvais côtés. Interprétant le mal (la souffrance ou l'injustice) comme la suite nécessaire de l'essence du monde, le pessimisme philosophique prétend découler d'une approche lucide de la réalité. Accordant au monde dans lequel nous vivons une valeur négative, il le considère comme pire que le néant, voire comme le pire des mondes possibles.",
+    "url": "https://fr.wikipedia.org/wiki/Pessimisme_(philosophie)",
+    "revision": "240689920",
+    "timestamp": "2026-10-25T03:57:59Z"
+   }
+  },
+  "concepts/picture-theory-of-language": {
+   "label": "Théorie picturale du langage",
+   "wikipedia": {
+    "title": "Théorie picturale du langage",
+    "extract": "La théorie picturale du langage, également connue sous le nom de théorie picturale du sens, est une théorie de la référence et du sens linguistiques, énoncée par Ludwig Wittgenstein dans son Tractatus Logico-Philosophicus.",
+    "url": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_picturale_du_langage",
+    "revision": "241837701",
+    "timestamp": "2026-12-01T10:23:54Z"
+   }
+  },
+  "concepts/potentiality-and-actuality": {
+   "label": "puissance et acte",
+   "wikipedia": {
+    "title": "Puissance et acte",
+    "extract": "La puissance et l'acte sont deux concepts de philosophie qui fonctionnent par opposition pour rendre compte du changement des choses. La distinction entre les deux remonte à la Métaphysique d'Aristote.",
+    "url": "https://fr.wikipedia.org/wiki/Puissance_et_acte",
+    "revision": "240420566",
+    "timestamp": "2026-10-16T08:57:47Z"
+   }
+  },
+  "concepts/poverty-of-the-stimulus": {
+   "label": "Pauvreté du stimulus",
+   "wikipedia": {
+    "title": "Pauvreté du stimulus",
+    "extract": "La pauvreté du stimulus est l'argument linguistique selon lequel le langage est inné à un certain degré vu que le langage que reçoit un enfant (le stimulus) ne suffit pas pour lui apprendre toutes les complexités de la grammaire de la langue. Cet argument relève d'une conception innéiste du langage par opposition à l'idée empiriste que l'on n'apprend le langage que par expérience.",
+    "url": "https://fr.wikipedia.org/wiki/Pauvret%C3%A9_du_stimulus",
+    "revision": "186823183",
+    "timestamp": "2021-10-03T04:18:47Z"
+   }
+  },
+  "concepts/power-knowledge": {},
+  "concepts/pre-established-harmony": {
+   "label": "harmonie préétablie",
+   "description": "théorie philosophique de Leibniz",
+   "wikipedia": {
+    "title": "Harmonie préétablie",
+    "extract": "L'harmonie préétablie est une théorie philosophique de Gottfried Wilhelm Leibniz relative à la causalité en vertu de laquelle chaque « substance » dont est fait le monde (tant les corps que les esprits) n'affecte qu'elle-même, bien que toutes semblent interagir entre elles causalement. La raison de cette causalité apparente entre les substances est qu'elles ont été programmées par Dieu pour s'« harmoniser » les unes avec les autres.",
+    "url": "https://fr.wikipedia.org/wiki/Harmonie_pr%C3%A9%C3%A9tablie",
+    "revision": "237053695",
+    "timestamp": "2026-06-14T21:40:39Z"
+   }
+  },
+  "concepts/primary-and-secondary-qualities": {},
+  "concepts/principle-of-sufficient-reason": {
+   "label": "principe de raison suffisante",
+   "description": "principe philosophique",
+   "wikipedia": {
+    "title": "Principe de raison suffisante",
+    "extract": "Le principe de raison suffisante est un principe philosophique (ou axiome). Dans sa formulation originelle, par Leibniz, il affirme que « jamais rien n'arrive sans qu'il y ait une cause ou du moins une raison déterminante, c'est-à-dire qui puisse servir à rendre raison a priori pourquoi cela est existant plutôt que non existant et pourquoi cela est ainsi plutôt que de toute autre façon » (Théodicée, I, 44).",
+    "url": "https://fr.wikipedia.org/wiki/Principe_de_raison_suffisante",
+    "revision": "241080698",
+    "timestamp": "2026-11-06T14:46:03Z"
+   }
+  },
+  "concepts/private-language-argument": {},
+  "concepts/problem-of-induction": {
+   "label": "problème de l'induction",
+   "description": "question philosophique de savoir si le raisonnement inductif conduit à la connaissance,",
+   "wikipedia": {
+    "title": "Problème de l'induction",
+    "extract": "Le problème de l'induction est la question philosophique de savoir si le raisonnement inductif conduit à la connaissance, comprise dans le sens philosophique classique, car il met l'accent sur la prétendue absence de justification dans deux cas :",
+    "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l'induction",
+    "revision": "241361911",
+    "timestamp": "2026-11-15T06:41:23Z"
+   }
+  },
+  "concepts/propaganda-model": {
+   "label": "modèle de propagande",
+   "wikipedia": {
+    "title": "Modèle de propagande",
+    "extract": "Le modèle de propagande (en anglais « propaganda model ») est une grille d'analyse des médias de masse américains mainstream proposée par Edward Herman et Noam Chomsky en 1988 dans leur livre La Fabrication du consentement.",
+    "url": "https://fr.wikipedia.org/wiki/Mod%C3%A8le_de_propagande",
+    "revision": "231855904",
+    "timestamp": "2025-12-27T19:49:29Z"
+   }
+  },
+  "concepts/repression": {
+   "label": "refoulement",
+   "description": "en psychanalyse un mécanisme de défense",
+   "wikipedia": {
+    "title": "Refoulement",
+    "extract": "Le refoulement (traduit de l'allemand : die Verdrängung) est en psychanalyse un mécanisme de défense  qui consiste pour un individu à repousser  dans l'inconscient les représentations liées à ses pulsions.",
+    "url": "https://fr.wikipedia.org/wiki/Refoulement",
+    "revision": "220514946",
+    "timestamp": "2024-11-22T14:25:35Z"
+   }
+  },
+  "concepts/repressive-desublimation": {},
+  "concepts/russells-paradox": {
+   "label": "paradoxe de Russell",
+   "description": "paradoxe de la théorie des ensembles",
+   "wikipedia": {
+    "title": "Paradoxe de Russell",
+    "extract": "Le paradoxe de Russell, ou antinomie de Russell, est un paradoxe très simple de la théorie des ensembles qui a joué un rôle important dans la formalisation de celle-ci. Il fut découvert par Bertrand Russell vers 1901 et publié en 1903. Il était en fait déjà connu à Göttingen, où il avait été découvert indépendamment par Ernst Zermelo à la même époque, mais ce dernier ne l'a pas publié.",
+    "url": "https://fr.wikipedia.org/wiki/Paradoxe_de_Russell",
+    "revision": "241190401",
+    "timestamp": "2026-11-09T20:23:39Z"
+   }
+  },
+  "concepts/sexual-selection": {
+   "label": "sélection sexuelle",
+   "description": "sélection sexuelle chez les animaux",
+   "wikipedia": {
+    "title": "Sélection sexuelle",
+    "extract": "La sélection sexuelle constitue l'un des deux mécanismes de la sélection naturelle, celui qui est lié à la « lutte pour la reproduction », distincte et complémentaire de la « lutte pour la survie » (ou sélection de survie). Cette théorie comprend deux mécanismes de base, la compétition intrasexuelle et la sélectivité intersexuelle.",
+    "url": "https://fr.wikipedia.org/wiki/S%C3%A9lection_sexuelle",
+    "revision": "236032906",
+    "timestamp": "2026-05-09T16:30:55Z"
+   }
+  },
+  "concepts/social-contract": {
+   "label": "contrat social",
+   "description": "concept"
+  },
+  "concepts/socratic-method": {
+   "label": "Maïeutique (philosophe)",
+   "wikipedia": {
+    "title": "Maïeutique (philosophie)",
+    "extract": "La maïeutique, du grec ancien μαιευτική / maieutikế, par analogie avec le personnage de la mythologie grecque Maïa, qui veillait aux accouchements, est une technique qui consiste à bien interroger une personne pour lui faire exprimer (accoucher) des connaissances. La maïeutique consiste à faire accoucher les esprits de leurs connaissances. Elle est destinée à faire exprimer un savoir caché en soi. Son invention remonte au IVe siècle av. -C. et est attribuée au philosophe Socrate, en faisant référence au Théétète de Platon. Socrate employait l'ironie (ironie socratique) pour faire comprendre aux interlocuteurs que ce qu'ils croyaient savoir n'était en fait que croyance.",
+    "url": "https://fr.wikipedia.org/wiki/Ma%C3%AFeutique_(philosophie)",
+    "revision": "242632208",
+    "timestamp": "2026-12-23T18:28:08Z"
+   }
+  },
+  "concepts/state-of-nature": {
+   "label": "état de nature",
+   "description": "type d'état",
+   "wikipedia": {
+    "title": "État de nature",
+    "extract": "L’état de nature est une notion de philosophie politique forgée par les théoriciens du contrat à partir du XVIIe siècle qui s'oppose à l'état civil. Elle désigne la situation dans laquelle l'humanité se serait trouvée avant l'émergence de la société, et particulièrement avant l'institution de l'État et du droit positif. Bien que certains aient cru à la réalité de l'état de nature, le concept est d'ordinaire pensé comme une hypothèse méthodologique, utile indépendamment de sa véracité historique. Il existe différentes conceptions de l'état de nature, largement différentes selon leurs auteurs.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89tat_de_nature",
+    "revision": "242544050",
+    "timestamp": "2026-12-20T23:11:29Z"
+   }
+  },
+  "concepts/surplus-value": {
+   "label": "plus-value",
+   "description": "concept marxiste",
+   "wikipedia": {
+    "title": "Plus-value (marxisme)",
+    "extract": "La plus-value (ou parfois survaleur) est un concept réfléchi par Pierre-Joseph Proudhon et William Thompson, puis repris et grandement développé par Karl Marx dans sa critique scientifique et philosophique de l'économie politique et de l'exploitation capitaliste, et ensuite détaillé dans Le Capital. Karl Marx reprend, critique, subvertit et complète la théorie de la valeur des économistes classiques (Adam Smith, David Ricardo, etc.), et développe l'idée que la source de la valeur d’échange d’une marchandise est la quantité de travail (socialement nécessaire) qui y est incorporée.",
+    "url": "https://fr.wikipedia.org/wiki/Plus-value_(marxisme)",
+    "revision": "241787389",
+    "timestamp": "2026-11-29T21:27:20Z"
+   }
+  },
+  "concepts/syllogism": {
+   "label": "syllogisme",
+   "description": "Raisonnement logique",
+   "wikipedia": {
+    "title": "Syllogisme",
+    "extract": "En logique, le syllogisme est un raisonnement logique mettant en relation au moins trois propositions : deux ou plus d'entre elles, appelées « prémisses », conduisent à une « conclusion ». Aristote a été le premier à le formaliser dans son Organon. Ces propositions sont généralement exprimées avec uniquement des prédicats unaires et relèvent donc de la logique monadique du premier ordre.",
+    "url": "https://fr.wikipedia.org/wiki/Syllogisme",
+    "revision": "239836526",
+    "timestamp": "2026-09-26T18:31:02Z"
+   }
+  },
+  "concepts/the-other": {
+   "label": "autrui",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Autrui",
+    "extract": "Autrui est un autre que soi, les autres, l'ensemble des hommes. La question d'autrui pose le problème de sa connaissance. Plusieurs conceptions de l'autre existent, selon que le regard est philosophique, culturel ou religieux.",
+    "url": "https://fr.wikipedia.org/wiki/Autrui",
+    "revision": "241563747",
+    "timestamp": "2026-11-22T06:03:59Z"
+   }
+  },
+  "concepts/theory-of-descriptions": {},
+  "concepts/theory-of-forms": {
+   "label": "théorie des formes",
+   "description": "Doctrine philosophique",
+   "wikipedia": {
+    "title": "Théorie des formes",
+    "extract": "La théorie des formes (aussi appelée théorie des idées ou théorie des formes intelligibles) est la théorie selon laquelle les concepts, notions, ou idées abstraites, existent réellement, sont immuables et universelles et forment les modèles (archétypes) des choses et formes que nous percevons avec nos organes sensoriels. Cette théorie repose sur une dualité entre l'ici-bas des réalités sensibles et le monde intelligible. Il s'agit de la doctrine métaphysique majeure de Platon.",
+    "url": "https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_formes",
+    "revision": "240172980",
+    "timestamp": "2026-10-07T23:39:55Z"
+   }
+  },
+  "concepts/thing-in-itself": {
+   "label": "chose en soi",
+   "description": "concept kantien signifiant la réalité telle qu'elle pourrait être pensée indépendamment de toute expérience possible",
+   "wikipedia": {
+    "title": "Chose en soi",
+    "extract": "La chose en soi (Ding an sich) est un concept kantien signifiant la réalité telle qu'elle pourrait être pensée indépendamment de toute expérience possible. Le monde de la chose en soi est autre par rapport à celui du phénomène ; il est au-delà de toute connaissance sensible.",
+    "url": "https://fr.wikipedia.org/wiki/Chose_en_soi",
+    "revision": "242308542",
+    "timestamp": "2026-12-14T18:05:06Z"
+   }
+  },
+  "concepts/totalitarianism": {
+   "label": "totalitarisme",
+   "description": "système politique",
+   "wikipedia": {
+    "title": "Totalitarisme",
+    "extract": "Le totalitarisme est un régime politique n'admettant aucune opposition organisée, politique ou syndicale, individuelle ou collective, et exerçant une mainmise sur l'État et la totalité des activités des sphères publique et privée de la société. Un tel système restreint les relations des individus au seul État. En science politique, il est considéré comme la forme d'autoritarisme la plus extrême et la plus complète, où le pouvoir politique est souvent détenu par des autocrates (c'est-à-dire des dictateurs ou des monarques absolus) qui utilisent des campagnes globales dans lesquelles la propagande est diffusée par les médias de masse contrôlés par l'État ou des acteurs privés alignés sur les intérêts de l'État.",
+    "url": "https://fr.wikipedia.org/wiki/Totalitarisme",
+    "revision": "242388992",
+    "timestamp": "2026-12-17T12:19:36Z"
+   }
+  },
+  "concepts/transcendental-idealism": {},
+  "concepts/unconscious": {
+   "label": "inconscient",
+   "description": "ce qui est inaccessible à la conscience",
+   "wikipedia": {
+    "title": "Inconscient",
+    "extract": "L'inconscient (en allemand : das Unbewusste), antonyme de « conscient », est une notion qui, avant Freud, renvoie en général à des phénomènes échappant à la conscience.",
+    "url": "https://fr.wikipedia.org/wiki/Inconscient",
+    "revision": "242105185",
+    "timestamp": "2026-12-09T13:12:49Z"
+   }
+  },
+  "concepts/universal-grammar": {
+   "label": "grammaire universelle",
+   "description": "théorie en linguistique",
+   "wikipedia": {
+    "title": "Grammaire universelle",
+    "extract": "La grammaire universelle, développée essentiellement par Noam Chomsky, défend la thèse selon laquelle il existe une grammaire universelle innée, qui serait le domaine de compétences spécifiques à notre espèce, ou encore, notre capacité cognitive propre. La grammaire universelle est une théorie formulée par le linguiste américain, Noam Chomsky. Il a dit que la grammaire universelle est un ensemble de règles générales de grammaire et que les êtres humains sont nés avec une capacité innée d'acquérir leurs connaissances linguistiques. La grammaire générative est un ensemble de règles qui permet à quelqu'un de comprendre la phrase.",
+    "url": "https://fr.wikipedia.org/wiki/Grammaire_universelle",
+    "revision": "238916669",
+    "timestamp": "2026-08-24T18:59:30Z"
+   }
+  },
+  "concepts/unmoved-mover": {
+   "label": "premier moteur",
+   "description": "concept philosophique décrit par Aristote comme la cause première de tout mouvement dans l'univers",
+   "wikipedia": {
+    "title": "Premier moteur",
+    "extract": "Le premier moteur (en latin : primum movens), ou moteur non mû (en grec ancien : ὃ οὐ κινούμενον κινεῖ, ho ou kinoúmenon kineî, « ce qui meut sans être mû »), est un concept de philosophie métaphysique élaboré par Aristote. Ce moteur non mû, unique et immobile, d’abord en relation avec les mouvements circulaires des astres qu’il met en mouvement, a aussi été conçu par la suite, dans la théologie d’Aristote, comme transcendant et éternel, comme Dieu, et principe du mouvement de tout le reste, c’est-à-dire des âmes des êtres vivants terrestres.",
+    "url": "https://fr.wikipedia.org/wiki/Premier_moteur",
+    "revision": "240621531",
+    "timestamp": "2026-10-22T23:16:50Z"
+   }
+  },
+  "concepts/virtue-ethics": {
+   "label": "éthique de la vertu",
+   "description": "éthique qui insiste sur l'importance des traits caractéristiques d'une personne, et prête ainsi davantage attention à ce qu'on considère habituellement sous le nom de vertus",
+   "wikipedia": {
+    "title": "Éthique de la vertu",
+    "extract": "L'éthique de la vertu est une expression utilisée en éthique (philosophie morale) contemporaine, afin de la distinguer de deux autres courants majeurs de l'éthique normative : la morale déontologique, qui insiste sur le devoir moral propre à l'action, et le conséquentialisme, qui insiste sur les conséquences de l'action. L'éthique de la vertu insiste sur l'importance des traits caractéristiques d'une personne, et prête ainsi davantage attention à ce qu'on considère habituellement sous le nom de vertus. Différentes éthiques de la vertu existent selon la ou les vertus mises en avant : l'honnêteté, la sympathie, la prudence voire la phronesis grecque, ou encore la sagacité, la douceur, le courage.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89thique_de_la_vertu",
+    "revision": "238568795",
+    "timestamp": "2026-08-12T12:38:32Z"
+   }
+  },
+  "concepts/will-to-live": {
+   "label": "Volonté de vivre",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Volonté de vivre",
+    "extract": "La volonté de vivre ou Wille zum Leben est un concept développé par le philosophe allemand Arthur Schopenhauer, la volonté étant une \"impulsion irrationnelle, aveugle, incessante, sans connaissance\" qui dirige les comportements instinctifs, provoquant un effort insatiable et sans fin dans l'existence humaine, sans lequel la nature ne pourrait exister.",
+    "url": "https://fr.wikipedia.org/wiki/Volont%C3%A9_de_vivre",
+    "revision": "223175997",
+    "timestamp": "2025-02-19T20:02:27Z"
+   }
+  },
+  "concepts/will-to-power": {
+   "label": "volonté de puissance",
+   "description": "notion du philosophe allemand Nietzsche",
+   "wikipedia": {
+    "title": "Volonté de puissance",
+    "extract": "La volonté de puissance (Wille zur Macht [ˈvɪlə tsuːɐ̯ maχt]) est un concept de philosophie qui désigne, chez Friedrich Nietzsche, l'« essence la plus intime de l'Être ». Il s'agit d'une pulsion fondamentale de l'homme qui cherche l'accroissement de la puissance. La volonté de puissance peut être positive, c'est-à-dire créatrice, exaltant la vie, ou alors négative, c'est-à-dire être animée par le ressentiment, la haine, la volonté de nuire ou de dégrader.",
+    "url": "https://fr.wikipedia.org/wiki/Volont%C3%A9_de_puissance",
+    "revision": "240423497",
+    "timestamp": "2026-10-16T10:54:57Z"
+   }
+  },
+  "schools/absurdism": {
+   "label": "absurde",
+   "description": "exposé portant sur l'absurde",
+   "wikipedia": {
+    "title": "Philosophie de l'absurde",
+    "extract": "La philosophie de l'absurde, ou simplement l'absurde (en anglais : Philosophy of absurdism, Absurdism ; en allemand : Absurdismus, Philosophie des Absurden) se traduit — en philosophie, en littérature, mais aussi au théâtre ou au cinéma — par une idée ou un concept dont l'existence paraît injustifiée. Il résulte de la contradiction d'un système par le fait.",
+    "url": "https://fr.wikipedia.org/wiki/Philosophie_de_l'absurde",
+    "revision": "241375833",
+    "timestamp": "2026-11-15T16:06:29Z"
+   }
+  },
+  "schools/age-of-enlightenment": {
+   "label": "siècle des Lumières",
+   "description": "période historique",
+   "wikipedia": {
+    "title": "Siècle des Lumières",
+    "extract": "Le siècle des Lumières (en français : les lumières ; en allemand : Aufklärung ; en anglais : Enlightenment ; en italien : Illuminismo ; en espagnol : Ilustración) est un mouvement philosophique, littéraire et culturel que connaît l'Europe au XVIIIe siècle (de 1715 à 1789) et qui se propose de promouvoir le rationalisme, l'individualisme et le libéralisme, contre l'obscurantisme et la superstition de l'Église catholique et contre l'arbitraire de la royauté et de la noblesse, avec pour modèle la philosophie empirique, l'économie libérale et la monarchie constitutionnelle anglaise.",
+    "url": "https://fr.wikipedia.org/wiki/Si%C3%A8cle_des_Lumi%C3%A8res",
+    "revision": "241835999",
+    "timestamp": "2026-12-01T09:21:27Z"
+   }
+  },
+  "schools/analytic-philosophy": {
+   "label": "philosophie analytique",
+   "description": "mouvement philosophique qui se fonde sur une analyse logique du langage",
+   "wikipedia": {
+    "title": "Philosophie analytique",
+    "extract": "L'expression « philosophie analytique » désigne un mouvement philosophique qui se fonda dans un premier temps sur la nouvelle logique contemporaine, issue des travaux de Gottlob Frege et Bertrand Russell à la fin du XIXe siècle et au début du XXe siècle, pour éclairer les grandes questions philosophiques. Sa démarche s'appuie sur une analyse logique du langage cherchant à mettre en évidence les erreurs de raisonnement que celui-ci peut induire et faisant ainsi de la « clarification logique des pensées » le but de la philosophie selon le mot de Ludwig Wittgenstein dans le célèbre Tractatus logico-philosophicus.",
+    "url": "https://fr.wikipedia.org/wiki/Philosophie_analytique",
+    "revision": "242212449",
+    "timestamp": "2026-12-12T11:50:47Z"
+   }
+  },
+  "schools/anarcho-syndicalism": {
+   "label": "anarcho-syndicalisme",
+   "description": "syndicalisme basé sur les principes de fonctionnement de l'anarchisme",
+   "wikipedia": {
+    "title": "Anarcho-syndicalisme",
+    "extract": "L'anarcho-syndicalisme, syndicalisme libertaire ou syndicalisme anarchiste est un syndicalisme fondé sur les principes de fonctionnement de l'anarchisme. Il propose une méthode, le syndicalisme, couplée à l'action directe et à la grève générale expropriatrice, comme moyens de lutte et d'accès vers une société libertaire.",
+    "url": "https://fr.wikipedia.org/wiki/Anarcho-syndicalisme",
+    "revision": "241757164",
+    "timestamp": "2026-11-28T19:06:25Z"
+   }
+  },
+  "schools/continental-philosophy": {
+   "label": "philosophie continentale",
+   "description": "branche de la philosophie européenne contemporaine",
+   "wikipedia": {
+    "title": "Philosophie continentale",
+    "extract": "« Philosophie continentale » est un terme utilisé à l'origine par les philosophes de langue anglaise, notamment ceux qui se rattachent à la philosophie analytique, afin de désigner plusieurs traditions philosophiques issues de l'Europe continentale (surtout de l'Allemagne et de France). Dans l'usage la philosophie continentale correspond à la tradition romano-germanique. Par opposition, l'autre philosophie est celle de tradition britannique ou anglo-saxonne. La philosophie asiatique est exclue de cette classification qui ne concerne que la philosophie occidentale.",
+    "url": "https://fr.wikipedia.org/wiki/Philosophie_continentale",
+    "revision": "221550301",
+    "timestamp": "2024-12-28T21:29:40Z"
+   }
+  },
+  "schools/critical-rationalism": {
+   "label": "rationalisme critique",
+   "description": "théorie épistémologique de Karl Popper",
+   "wikipedia": {
+    "title": "Rationalisme critique",
+    "extract": "Le rationalisme critique est la réponse de Karl Popper à ce qu'il considérait comme les problèmes les plus importants de l'épistémologie et de la philosophie de la science : le problème du développement de la connaissance, en particulier par l'induction, et de la démarcation de la science. Il a adopté une approche faillibiliste face à ces problèmes, notamment celui de l'induction, sans pour autant sombrer dans le scepticisme. Son approche consistait à mettre en perspective le rôle distinctif de la logique (déductive) dans le développement de la connaissance, notamment scientifique, dans le contexte d'une méthodologie moins rigoureuse fondée sur la pensée critique.",
+    "url": "https://fr.wikipedia.org/wiki/Rationalisme_critique",
+    "revision": "242290397",
+    "timestamp": "2026-12-14T06:05:55Z"
+   }
+  },
+  "schools/darwinism": {
+   "label": "darwinisme",
+   "description": "théorie d'évolution biologique",
+   "wikipedia": {
+    "title": "Darwinisme",
+    "extract": "Le darwinisme désigne, en son sens strict, la théorie formulée en 1859 par le naturaliste anglais Charles Darwin, qui explique « l'évolution biologique des espèces par la sélection naturelle et la concurrence vitale ».",
+    "url": "https://fr.wikipedia.org/wiki/Darwinisme",
+    "revision": "241052256",
+    "timestamp": "2026-11-05T17:23:27Z"
+   }
+  },
+  "schools/empiricism": {
+   "label": "empirisme",
+   "description": "courant philosophique",
+   "wikipedia": {
+    "title": "Empirisme",
+    "extract": "L'empirisme désigne un ensemble de théories philosophiques qui font de l'expérience sensible l'origine de toute connaissance ou croyance et de tout plaisir esthétique. L'empirisme s'oppose en particulier à l'innéisme et plus généralement au rationalisme « nativiste » pour lesquels nous disposerions de connaissances, idées ou principes avant toute expérience. L'empirisme est à l'origine de la théorie associationniste de l'esprit en psychologie, qui explique la formation des représentations mentales par la conjonction d'idées simples.",
+    "url": "https://fr.wikipedia.org/wiki/Empirisme",
+    "revision": "242445934",
+    "timestamp": "2026-12-19T07:25:11Z"
+   }
+  },
+  "schools/existentialism": {
+   "label": "existentialisme",
+   "description": "courant philosophique et littéraire",
+   "wikipedia": {
+    "title": "Existentialisme",
+    "extract": "L'existentialisme est un courant philosophique et littéraire qui considère que l'être humain forme l'essence de sa vie par ses propres actions, celles-ci n'étant pas prédéterminées par des doctrines théologiques, philosophiques ou morales. L'existentialisme considère chaque individu comme un être unique maître de ses actes, de son destin et des valeurs qu'il décide d'adopter.",
+    "url": "https://fr.wikipedia.org/wiki/Existentialisme",
+    "revision": "242648027",
+    "timestamp": "2026-12-24T10:05:31Z"
+   }
+  },
+  "schools/feminism": {
+   "label": "féminisme",
+   "description": "ensemble d'idées politiques, philosophiques et sociales promouvant les droits des femmes et leurs intérêts dans la société civile",
+   "wikipedia": {
+    "title": "Féminisme",
+    "extract": "Le féminisme est un ensemble de mouvements et d'idées politiques, sociales et culturelles. La définition globale de ce terme lui donne pour objectif de promouvoir l'égalité entre les femmes et les hommes en militant pour les droits des femmes, et ce, sur le principe fondamental que les hommes et les femmes sont égaux et doivent être considérés comme tels dans la société.",
+    "url": "https://fr.wikipedia.org/wiki/F%C3%A9minisme",
+    "revision": "242340841",
+    "timestamp": "2026-12-15T19:16:00Z"
+   }
+  },
+  "schools/frankfurt-school": {
+   "label": "école de Francfort",
+   "description": "groupe d'intellectuels allemands réunis autour de l'Institut de Recherche sociale",
+   "wikipedia": {
+    "title": "École de Francfort",
+    "extract": "L'École de Francfort (en allemand : Frankfurter Schule) est un groupe d'intellectuels allemands réunis, à partir des années 1950, autour de l'Institut de recherche sociale de Francfort-sur-le-Main fondé en 1923, et au courant de pensée issu de celui-ci, souvent considéré comme fondateur ou paradigmatique de la philosophie sociale ou de la théorie critique. Il retient en effet du marxisme et de l'idéal d'émancipation des Lumières l'idée principale que la philosophie doit être utilisée comme critique sociale du capitalisme et non comme justification et légitimation de l'ordre existant, critique qui doit servir à faire avancer la transformation.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89cole_de_Francfort",
+    "revision": "242133517",
+    "timestamp": "2026-12-10T07:21:31Z"
+   }
+  },
+  "schools/german-idealism": {
+   "label": "idéalisme allemand",
+   "description": "courant de pensée philosophique",
+   "wikipedia": {
+    "title": "Idéalisme allemand",
+    "extract": "L'idéalisme allemand est le nom générique que l'on donne à un ensemble de philosophies développées en Allemagne à la fin du XVIIIe siècle et au début du XIXe siècle. Ses principaux représentants sont : Emmanuel Kant (1724-1804), Johann Gottlieb Fichte (1762-1814), Georg Wilhelm Friedrich Hegel (1770-1831) et Friedrich Wilhelm Joseph von Schelling (1775-1854).",
+    "url": "https://fr.wikipedia.org/wiki/Id%C3%A9alisme_allemand",
+    "revision": "239542572",
+    "timestamp": "2026-09-16T10:21:50Z"
+   }
+  },
+  "schools/hegelianism": {
+   "label": "hégélianisme",
+   "wikipedia": {
+    "title": "Georg Wilhelm Friedrich Hegel",
+    "extract": "Georg Wilhelm Friedrich Hegel (/ˈɡeːɔɐ̯k ˈvɪlhɛlm ˈfʁiːdʁɪç ˈheːɡl̩/), né le 27 août 1770 à Stuttgart et mort le 14 novembre 1831 à Berlin, est un philosophe allemand.",
+    "url": "https://fr.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel",
+    "revision": "242591288",
+    "timestamp": "2026-12-22T11:54:38Z"
+   }
+  },
+  "schools/idealism": {
+   "label": "Idéalisme",
+   "description": "doctrine philosophique portant sur la nature du monde et de la connaissance",
+   "wikipedia": {
+    "title": "Idéalisme (philosophie)",
+    "extract": "En philosophie, l'idéalisme est la position selon laquelle toute réalité se ramène à des déterminations de l'esprit, qu'il s'agisse d'« idées », de représentations mentales ou de déterminations plus subjectives comme les « expériences sensibles » ou les sensations. Position théorique sur la nature du monde et de la connaissance, l'idéalisme philosophique ne doit pas être confondu avec l'aspiration à un idéal éthique concernant la société. Le terme même d'idéalisme commence à être employé, au début du XVIIIe siècle, en un sens opposé à celui de « matérialisme », puis à ceux de « réalisme » et d'« empirisme ».",
+    "url": "https://fr.wikipedia.org/wiki/Id%C3%A9alisme_(philosophie)",
+    "revision": "237253934",
+    "timestamp": "2026-06-22T11:07:49Z"
+   }
+  },
+  "schools/lebensphilosophie": {
+   "label": "philosophie de la vie",
+   "wikipedia": {
+    "title": "Philosophie de la vie",
+    "extract": "La philosophie de la vie (en allemand : Lebensphilosophie) désigne un courant philosophique qui s'est développé principalement en Allemagne et en France au tournant du XXe siècle autour notamment de Wilhelm Dilthey, Georg Simmel et Henri Bergson. Il ne s'agit pas d'une école théorique unifiée mais d'une constellation de penseurs qui ont pour point commun de considérer que la réalité première est la vie, entendu comme devenir, expérience vécue ou force vitale. Ces auteurs s'opposent notamment à l'idéalisme de Hegel qui considère que le réel est rationnel et que la raison est donc le fondement de la réalité. Cela les conduit notamment à défendre une forme de vitalisme.",
+    "url": "https://fr.wikipedia.org/wiki/Philosophie_de_la_vie",
+    "revision": "242258641",
+    "timestamp": "2026-12-13T13:27:51Z"
+   }
+  },
+  "schools/liberalism": {
+   "label": "libéralisme",
+   "description": "doctrine politique et économique",
+   "wikipedia": {
+    "title": "Libéralisme",
+    "extract": "Le libéralisme est un courant de pensée qui prône la défense des droits individuels, subjectifs (isonomie, liberté, sécurité, propriété), dans la lignée de John Locke, au nom d'une vision fondée sur l'individu et la coopération volontaire entre les humains.",
+    "url": "https://fr.wikipedia.org/wiki/Lib%C3%A9ralisme",
+    "revision": "242465344",
+    "timestamp": "2026-12-19T17:14:01Z"
+   }
+  },
+  "schools/logical-positivism": {
+   "label": "empirisme logique",
+   "description": "concept",
+   "wikipedia": {
+    "title": "Empirisme logique",
+    "extract": "L'empirisme logique est parfois nommé positivisme logique, néo-positivisme ou empirisme rationnel. Elle est une école philosophique principalement illustrée par le Cercle de Vienne, fondée par un groupe réunissant des scientifiques et philosophes viennois dans les années 1920. Le Cercle de Vienne était avant tout un lieu de discussion entre scientifiques (Niels Bohr et Einstein y sont occasionnellement intervenus) et philosophes qui ne partageaient pas les mêmes convictions.",
+    "url": "https://fr.wikipedia.org/wiki/Empirisme_logique",
+    "revision": "234734589",
+    "timestamp": "2026-04-02T14:43:02Z"
+   }
+  },
+  "schools/marxism": {
+   "label": "marxisme",
+   "description": "idéologie politique inspirée de l'œuvre de Karl Marx",
+   "wikipedia": {
+    "title": "Marxisme",
+    "extract": "Le marxisme est un courant de pensée politique, philosophique, sociologique, historique, ethnologique, anthropologique et économique fondé grandement sur les idées de Karl Marx originellement, et d'une certaine mesure également de Friedrich Engels.",
+    "url": "https://fr.wikipedia.org/wiki/Marxisme",
+    "revision": "242042087",
+    "timestamp": "2026-12-07T15:18:53Z"
+   }
+  },
+  "schools/materialism": {
+   "label": "matérialisme",
+   "description": "pensée philosophique",
+   "wikipedia": {
+    "title": "Matérialisme",
+    "extract": "Le matérialisme est un système philosophique qui soutient non seulement que toute chose est composée de matière mais que, fondamentalement, tout phénomène résulte d'interactions matérielles, y compris l'esprit et la conscience.",
+    "url": "https://fr.wikipedia.org/wiki/Mat%C3%A9rialisme",
+    "revision": "236694302",
+    "timestamp": "2026-06-01T17:42:26Z"
+   }
+  },
+  "schools/naturalism": {
+   "label": "naturalisme",
+   "description": "position philosophique selon laquelle rien n’existe en dehors de la nature",
+   "wikipedia": {
+    "title": "Naturalisme (philosophie)",
+    "extract": "En philosophie, le naturalisme est la conception d'après laquelle tout ce qui existe – objets et événements – peut être expliqué par des causes ou des principes naturels. Écartant toute forme de transcendance, le naturalisme conçoit l'activité philosophique dans le prolongement de l'activité scientifique.",
+    "url": "https://fr.wikipedia.org/wiki/Naturalisme_(philosophie)",
+    "revision": "242574658",
+    "timestamp": "2026-12-21T21:09:33Z"
+   }
+  },
+  "schools/nihilism": {
+   "label": "nihilisme",
+   "description": "point de vue philosophique",
+   "wikipedia": {
+    "title": "Nihilisme",
+    "extract": "Le nihilisme (du latin nihil, « rien ») est, selon Léo Strauss (1899-1973) la séparation entre les valeurs et les faits, et proclame l'impossibilité de hiérarchiser les valeurs. Cette position implique l'amoralisme, le matérialisme ou physicalisme et le scepticisme moral. Le nihilisme est souvent associé au relativisme, il n'en constitue cependant pas une conséquence nécessaire, même si l'un est souvent tiré de l'autre. Le nihilisme repose sur la remise en question des causalités, intentionnalités et normativités de l'existence. Il est une attitude ou doctrine qui nie l’être et l’absolu, et qui donc verse dans le relativisme. Cette notion est applicable à différents domaines : philosophique, religieux, littéraire et politique.",
+    "url": "https://fr.wikipedia.org/wiki/Nihilisme",
+    "revision": "242614357",
+    "timestamp": "2026-12-23T05:13:43Z"
+   }
+  },
+  "schools/pantheism": {
+   "label": "panthéisme",
+   "description": "doctrine philosophique",
+   "wikipedia": {
+    "title": "Panthéisme",
+    "extract": "Le panthéisme est une doctrine philosophique selon laquelle « Dieu est tout ». Elle se distingue du monothéisme en considérant que Dieu n'est pas un être personnel distinct du monde, mais qu'il est l'intégralité du monde ; cette conception est appelée l'immanence par opposition au principe de transcendance du Dieu créateur monothéiste.",
+    "url": "https://fr.wikipedia.org/wiki/Panth%C3%A9isme",
+    "revision": "242287610",
+    "timestamp": "2026-12-14T04:20:46Z"
+   }
+  },
+  "schools/peripatetic-school": {
+   "label": "École péripatéticienne",
+   "description": "école philosophique fondée par Aristote",
+   "wikipedia": {
+    "title": "École péripatéticienne",
+    "extract": "L’école péripatéticienne, ou école  péripatétique, est l'école philosophique fondée par Aristote en 335 av. J.-C. au Lycée d'Athènes.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89cole_p%C3%A9ripat%C3%A9ticienne",
+    "revision": "242272155",
+    "timestamp": "2026-12-13T18:08:09Z"
+   }
+  },
+  "schools/phenomenology": {
+   "label": "phénoménologie",
+   "description": "courant philosophique du XXe siècle",
+   "wikipedia": {
+    "title": "Phénoménologie (philosophie)",
+    "extract": "La phénoménologie (du grec φαινόμενον / phainómenon, « ce qui apparaît », et λόγος / lógos, « étude ») est un courant de pensée du XXe siècle fondé par Edmund Husserl dans l'optique de faire de la philosophie une discipline empirique. Elle tire son nom de sa démarche, qui est d'appréhender la réalité telle qu'elle se donne, à travers les phénomènes. Elle fait de la philosophie l'étude systématique et l'analyse de l’expérience vécue et de la conscience comme étant eux-mêmes des phénomènes de la pensée qui se pense elle-même et pense le monde.",
+    "url": "https://fr.wikipedia.org/wiki/Ph%C3%A9nom%C3%A9nologie_(philosophie)",
+    "revision": "242370293",
+    "timestamp": "2026-12-16T19:17:00Z"
+   }
+  },
+  "schools/philosophical-skepticism": {
+   "label": "scepticisme (philosophie)"
+  },
+  "schools/platonism": {
+   "label": "platonisme",
+   "description": "théorie philosophique",
+   "wikipedia": {
+    "title": "Platonisme",
+    "extract": "Le platonisme, ou réalisme des idées, est un ensemble de théories philosophiques comprenant la théorie des formes de Platon et les théories qui s'en inspirent. Il met l'accent sur le monde des idées éternelles et immuables, considérant que la réalité sensible n'est qu'une copie imparfaite de ces idées.",
+    "url": "https://fr.wikipedia.org/wiki/Platonisme",
+    "revision": "237352033",
+    "timestamp": "2026-06-26T08:08:25Z"
+   }
+  },
+  "schools/post-structuralism": {
+   "label": "post-structuralisme",
+   "description": "courant de pensée",
+   "wikipedia": {
+    "title": "Post-structuralisme",
+    "extract": "Le post-structuralisme ou poststructuralisme est un courant philosophique qui s'est développé dans les années 1960 et 1970. Un thème majeur du post-structuralisme est l'instabilité en sciences humaines due à la complexité des humains eux-mêmes et à l'impossibilité d'étudier les phénomènes ou les événements sans les dissocier de leur structure.",
+    "url": "https://fr.wikipedia.org/wiki/Post-structuralisme",
+    "revision": "241709731",
+    "timestamp": "2026-11-26T23:04:00Z"
+   }
+  },
+  "schools/pragmatism": {
+   "label": "pragmatisme",
+   "description": "courant philosophique qui met l’accent sur les conséquences pratiques dans l’analyse",
+   "wikipedia": {
+    "title": "Pragmatisme",
+    "extract": "Le pragmatisme est une école philosophique américaine fondée par Charles Sanders Peirce à la fin du XIXe siècle. Se définissant plutôt comme une méthode qu'un système philosophique, ce courant considère que n'est vrai que ce qui fonctionne en réalité. La thèse principale de Peirce est en effet que le sens d'une expression réside dans ses conséquences pratiques.",
+    "url": "https://fr.wikipedia.org/wiki/Pragmatisme",
+    "revision": "238936040",
+    "timestamp": "2026-08-25T13:26:38Z"
+   }
+  },
+  "schools/process-philosophy": {
+   "label": "philosophie du processus",
+   "wikipedia": {
+    "title": "Philosophie du processus",
+    "extract": "La philosophie du processus (ou l'ontologie du devenir) identifie la réalité métaphysique  avec le changement et le développement. Depuis Platon (mais pas Aristote), de nombreux philosophes ont posé en principe la vraie réalité comme « éternelle », fondée sur les substances permanentes, tandis que les processus sont niés ou subordonnés aux substances éternelles. L'ontologie classique refuse toute réalité complète du changement, qui est conçu comme seulement accidentel et pas comme l'élément essentiel.",
+    "url": "https://fr.wikipedia.org/wiki/Philosophie_du_processus",
+    "revision": "241536469",
+    "timestamp": "2026-11-21T10:57:23Z"
+   }
+  },
+  "schools/psychoanalysis": {
+   "label": "psychanalyse",
+   "description": "théorie psychologique fondée dans les années 1890 par le neurologue Sigmund Freud",
+   "wikipedia": {
+    "title": "Psychanalyse",
+    "extract": "La psychanalyse est une discipline fondée par Sigmund Freud. Parmi les définitions qu'il en a données, « l'une des plus explicites se trouve au début de l'article de l'Encyclopédie » paru en 1922 : Psychanalyse est le nom :",
+    "url": "https://fr.wikipedia.org/wiki/Psychanalyse",
+    "revision": "242652793",
+    "timestamp": "2026-12-24T13:35:33Z"
+   }
+  },
+  "schools/rationalism": {
+   "label": "rationalisme",
+   "description": "doctrine philosophique",
+   "wikipedia": {
+    "title": "Rationalisme",
+    "extract": "Le rationalisme est une doctrine ou une attitude philosophique qui accorde à la raison un rôle central dans la formation de la connaissance et dans l'établissement de la vérité. Dans son sens classique, il affirme que certaines connaissances ne dépendent pas seulement de l'expérience sensible, mais reposent aussi sur des principes, des concepts ou des raisonnements accessibles à l'esprit.",
+    "url": "https://fr.wikipedia.org/wiki/Rationalisme",
+    "revision": "242094393",
+    "timestamp": "2026-12-09T05:14:11Z"
+   }
+  },
+  "schools/stoicism": {
+   "label": "stoïcisme",
+   "description": "courant philosophique",
+   "wikipedia": {
+    "title": "Stoïcisme",
+    "extract": "Le stoïcisme est une école de philosophie hellénistique fondée par Zénon de Kition à la fin du IVe siècle avant notre ère à Athènes. Le stoïcisme est une philosophie de l'éthique personnelle influencée par son système logique et ses vues sur le monde naturel. Il prône l'acceptation sereine du destin, dans sa définition stoïcienne, et la maîtrise de soi, en s'efforçant de vivre en accord avec la nature et en se détachant des émotions perturbatrices.",
+    "url": "https://fr.wikipedia.org/wiki/Sto%C3%AFcisme",
+    "revision": "242572219",
+    "timestamp": "2026-12-21T19:26:22Z"
+   }
+  },
+  "schools/structuralism": {
+   "label": "structuralisme",
+   "description": "ensemble de courants de pensée holistes apparus principalement en sciences humaines et sociales au milieu du XXe siècle, qui postule que les objets culturels doivent être envisagés en termes de relations au sein d'une structure",
+   "wikipedia": {
+    "title": "Structuralisme",
+    "extract": "Le structuralisme est un ensemble de courants de pensée holistes apparus principalement en sciences humaines et sociales au milieu du XXe siècle, ayant en commun l'utilisation du terme de structure entendue comme modèle théorique (inconscient, ou non empiriquement perceptible) organisant la forme de l'objet étudié pris comme un système, l'accent étant mis moins sur les unités élémentaires de ce système que sur les relations qui les unissent.",
+    "url": "https://fr.wikipedia.org/wiki/Structuralisme",
+    "revision": "242657683",
+    "timestamp": "2026-12-24T16:51:48Z"
+   }
+  },
+  "schools/utilitarianism": {
+   "label": "utilitarisme",
+   "description": "théorie éthique de maximisation du bonheur",
+   "wikipedia": {
+    "title": "Utilitarisme",
+    "extract": "L’utilitarisme est un principe éthique qui prescrit d'agir de manière à maximiser le bien-être collectif, entendu comme la somme (ou la moyenne) du bien-être de l'ensemble des êtres affectés.",
+    "url": "https://fr.wikipedia.org/wiki/Utilitarisme",
+    "revision": "240277965",
+    "timestamp": "2026-10-11T15:27:32Z"
+   }
+  },
+  "terms/a-priori-and-a-posteriori": {
+   "label": "a priori et a posteriori",
+   "description": "locutions latines, types de connaissances",
+   "wikipedia": {
+    "title": "A priori et a posteriori",
+    "extract": "A priori (ou à priori selon l'orthographe rectifiée de 1990) et a posteriori (ou à postériori) sont un couple de concepts utilisés en philosophie et notamment en philosophie de la connaissance. Une connaissance est a priori lorsqu'elle est indépendante de l'expérience sensible et logiquement antérieure. Emmanuel Kant soutient qu'il s'agit d'une connaissance « indépendante de l'expérience ». A contrario, une connaissance a posteriori est empirique, c'est-à-dire qu'elle est « issu[e] de l'expérience » (Kant).",
+    "url": "https://fr.wikipedia.org/wiki/A_priori_et_a_posteriori",
+    "revision": "242295511",
+    "timestamp": "2026-12-14T09:57:29Z"
+   }
+  },
+  "terms/aletheia": {
+   "label": "Alètheia",
+   "description": "concept issu de la philosophie grecque",
+   "wikipedia": {
+    "title": "Alètheia",
+    "extract": "Le concept d’alètheia (ἀλήθεια en grec ancien), issu de la philosophie grecque antique, a été utilisé par Parménide dans son poème De la nature. Selon Parménide, on peut opposer le domaine de la Vérité (alètheia) à celui de l'opinion, ou doxa. Selon les Définitions du pseudo-Platon, l’alètheia est la « disposition qui permet l’affirmation et la négation ».",
+    "url": "https://fr.wikipedia.org/wiki/Al%C3%A8theia",
+    "revision": "237678446",
+    "timestamp": "2026-07-09T09:26:05Z"
+   }
+  },
+  "terms/amor-fati": {
+   "label": "amor fati",
+   "description": "attitude philosophique",
+   "wikipedia": {
+    "title": "Amor fati",
+    "extract": "Amor fati est une locution latine qui fut introduite par le philosophe allemand Friedrich Nietzsche au XIXe siècle (et non par le stoïcien romain Marc Aurèle, comme on le dit parfois). Amor fati signifie « l'amour du destin » ou « l'amour de la destinée », ou plus communément le fait « d'accepter son destin ».",
+    "url": "https://fr.wikipedia.org/wiki/Amor_fati",
+    "revision": "234323405",
+    "timestamp": "2026-03-22T09:51:08Z"
+   }
+  },
+  "terms/anamnesis": {
+   "label": "réminiscence",
+   "description": "théorie philosophique",
+   "wikipedia": {
+    "title": "Réminiscence (philosophie)",
+    "extract": "La réminiscence ou ressouvenir (grec ancien : ἀνάμνησις / anámnēsis, « action de rappeler à la mémoire, d’où souvenir ») est un concept de philosophie métaphysique et de philosophie de la connaissance selon laquelle l'âme possède une capacité de connaissance immortelle, comme celle en laquelle l'âme n'apprend rien mais se souvient. L'acquisition de la connaissance doit alors débuter par une re-connaissance. Cette théorie sert tout à la fois à démontrer l'immortalité de l'âme et l'existence de réalités intelligibles. Elle a été théorisée par Platon.",
+    "url": "https://fr.wikipedia.org/wiki/R%C3%A9miniscence_(philosophie)",
+    "revision": "241946780",
+    "timestamp": "2026-12-04T16:36:58Z"
+   }
+  },
+  "terms/angst": {
+   "label": "angst",
+   "wikipedia": {
+    "title": "Anxiété",
+    "extract": "L’anxiété est un état psychologique et physiologique caractérisé par des composants somatiques, émotionnels, cognitifs et comportementaux.",
+    "url": "https://fr.wikipedia.org/wiki/Anxi%C3%A9t%C3%A9",
+    "revision": "239904537",
+    "timestamp": "2026-09-29T04:36:42Z"
+   }
+  },
+  "terms/aufheben": {
+   "label": "Aufhebung",
+   "wikipedia": {
+    "title": "Aufhebung",
+    "extract": "Aufhebung est un substantif allemand correspondant à un concept central de la philosophie de  Hegel, puis de Marx, dont les implications variées et contradictoires se laissent difficilement traduire en français. Le verbe allemand correspondant est aufheben.",
+    "url": "https://fr.wikipedia.org/wiki/Aufhebung",
+    "revision": "241420247",
+    "timestamp": "2026-11-17T00:00:16Z"
+   }
+  },
+  "terms/conatus": {
+   "label": "conatus",
+   "description": "concept philosophique spinoziste",
+   "wikipedia": {
+    "title": "Conatus",
+    "extract": "Le conatus est un concept fondamental de l’Éthique de Spinoza.",
+    "url": "https://fr.wikipedia.org/wiki/Conatus",
+    "revision": "238676335",
+    "timestamp": "2026-08-16T12:25:29Z"
+   }
+  },
+  "terms/dasein": {
+   "label": "Dasein",
+   "description": "concept heideggerien",
+   "wikipedia": {
+    "title": "Dasein",
+    "extract": "Le mot Dasein [ˈdaːzaɪn], littéralement l'« être-là » en allemand, est l'infinitif substantivé du verbe allemand dasein, qui signifie, dans la tradition philosophique, « être présent ». Comme substantif, le mot Dasein apparait au XVIIe siècle avec le sens de « présence », et est employé depuis le XVIIIe siècle dans sa traduction française en substitution au terme « existence ». Avec le philosophe allemand Martin Heidegger, ce terme devient, à partir de son maître ouvrage Être et Temps (Sein und Zeit), un concept majeur au moyen duquel l'auteur cherche à distinguer la manière d'être spécifique de l'« être humain », qui n'est pas celle des choses ordinaires.",
+    "url": "https://fr.wikipedia.org/wiki/Dasein",
+    "revision": "241163255",
+    "timestamp": "2026-11-09T00:34:44Z"
+   }
+  },
+  "terms/episteme": {
+   "label": "Episteme",
+   "wikipedia": {
+    "title": "Épistémè",
+    "extract": "L'épistémè est un concept philosophique d'origine grecque (en grec ancien : ἐπιστήμη), qui signifie la science (au double sens de savoir constitué, et de vertu qui consiste à « être savant en acte »), par exemple dans le livre VI de l'Éthique à Nicomaque d'Aristote.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89pist%C3%A9m%C3%A8",
+    "revision": "240190233",
+    "timestamp": "2026-10-08T16:01:20Z"
+   }
+  },
+  "terms/epoche": {
+   "label": "épochè",
+   "description": "Principe philosophique de suspension du jugement ou de l'assentiment.",
+   "wikipedia": {
+    "title": "Épochè",
+    "extract": "Épochè est un mot grec (ἐποχή / epokhế) qui signifie « arrêt, interruption, cessation ». En philosophie, et par la suite en psychanalyse, ce terme désigne la suspension du jugement.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89poch%C3%A8",
+    "revision": "239379468",
+    "timestamp": "2026-09-10T13:12:40Z"
+   }
+  },
+  "terms/eudaimonia": {
+   "label": "eudémonia",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Eudémonisme",
+    "extract": "L’eudémonisme (du grec : εὐδαιμονία / eudaimonía, « béatitude ») est une doctrine philosophique posant comme principe que le bonheur est le but de la vie humaine. Le bonheur n'est pas perçu comme opposé à la raison, il en est la finalité naturelle. Ce lien entre raison et bonheur est particulièrement mis en avant par le stoïcisme, mais se retrouve également dans d'autres courants philosophiques issus de l'époque hellénistique. Il se différencie de l'hédonisme, doctrine qui fixe la recherche de plaisir (et non le bonheur) et l'évitement de la souffrance comme but de la vie humaine.",
+    "url": "https://fr.wikipedia.org/wiki/Eud%C3%A9monisme",
+    "revision": "240192305",
+    "timestamp": "2026-10-08T17:24:57Z"
+   }
+  },
+  "terms/geist": {
+   "label": "Geist (Hegel)",
+   "wikipedia": {
+    "title": "Geist (Hegel)",
+    "extract": "Geist est un nom allemand ayant une certaine importance dans la philosophie allemande. Geist peut se traduire vulgairement en trois sens : fantôme (tel que dans l'entité surnaturelle), esprit (tel que dans le Saint-Esprit), et esprit ou intellect.",
+    "url": "https://fr.wikipedia.org/wiki/Geist_(Hegel)",
+    "revision": "239550863",
+    "timestamp": "2026-09-16T16:11:24Z"
+   }
+  },
+  "terms/gestell": {},
+  "terms/libido": {
+   "label": "libido",
+   "description": "Énergie de la pulsion sexuelle chez Freud",
+   "wikipedia": {
+    "title": "Libido (psychanalyse)",
+    "extract": "En psychanalyse, la libido (du latin : libido) correspond chez Freud à l'énergie de la pulsion sexuelle. La théorie de la libido est au cœur de la métapsychologie, et son évolution suit celle de la théorie des pulsions, laquelle reste toujours dualiste au cours de l'œuvre freudienne. Freud décrit dans les Trois essais sur la théorie sexuelle (1905) comment la notion psychanalytique de la « libido » se vérifie dans la sexualité infantile.",
+    "url": "https://fr.wikipedia.org/wiki/Libido_(psychanalyse)",
+    "revision": "237093133",
+    "timestamp": "2026-06-16T09:00:01Z"
+   }
+  },
+  "terms/lifeworld": {
+   "label": "monde de la vie",
+   "wikipedia": {
+    "title": "Monde de la vie",
+    "extract": "« Le « Monde de la vie » désigne, en première approche, le monde tel que la vie naturelle en fait l'expérience dans une naïveté constitutive » écrit Julien Farges. Edmund Husserl a commencé, très tôt à développer la notion de « monde de la vie » , dès ses Recherches logiques, mais c'est surtout dans son ouvrage tardif la Krisis qu'elle devient le titre d'une problématique universelle, écrit Emmanuel Housset.",
+    "url": "https://fr.wikipedia.org/wiki/Monde_de_la_vie",
+    "revision": "240262284",
+    "timestamp": "2026-10-11T03:45:08Z"
+   }
+  },
+  "terms/monad": {
+   "label": "monade",
+   "description": "concept philosophique ; l'unité parfaite, le principe d'existence de toute chose ; peut désigner soit le tout hors duquel rien d'autre n'existe, soit l'unité minimale en dessous de laquelle rien de tangible ou intelligible n'existe non plus",
+   "wikipedia": {
+    "title": "Monade (philosophie)",
+    "extract": "Le terme « monade », employé en métaphysique, signifie étymologiquement « unité » (μονάς monas). C'est l'Unité parfaite qui est le principe absolu. C'est l'unité suprême (l'Un, Dieu, le Principe des nombres), mais ce peut être aussi, à l'autre bout, l'unité minimale, l'élément spirituel minimal. Plus subtilement, la notion de monade évoque un jeu de miroirs entre l'Un, la Monade comme unité maximale, et les monades, les éléments des choses ou les choses en tant qu'unités minimales, reflets, de l'Un ; une chose une est comme un microcosme, un reflet, un point de vue de l'Unité ; une âme dit partiellement ce qu'est l'Âme, celle du monde, ou l'Esprit.",
+    "url": "https://fr.wikipedia.org/wiki/Monade_(philosophie)",
+    "revision": "241783154",
+    "timestamp": "2026-11-29T18:52:27Z"
+   }
+  },
+  "terms/praxis": {
+   "label": "praxis",
+   "description": "concept philosophique",
+   "wikipedia": {
+    "title": "Praxis (philosophie)",
+    "extract": "La praxis (du grec ancien πρᾶξις, « action ») est un concept philosophique en grec ancien, théorisé par Aristote dans l’Éthique à Nicomaque et la Métaphysique. Elle est définie comme action pratique, c'est-à-dire comme activités qui ne sont pas seulement contemplatives ou théoriques, mais qui transcendent le sujet. De surcroît, la praxis est une activité immanente, qui ne produit aucune œuvre distincte de l'agent. Elle a pour fin l’eupraxie, ce qui la distingue de la poïésis qui est au contraire l’action transitive, distincte de l’acte qui la produit, et qui se réalise dans une œuvre extérieure à l’artiste ou à l’artisan.",
+    "url": "https://fr.wikipedia.org/wiki/Praxis_(philosophie)",
+    "revision": "239111039",
+    "timestamp": "2026-08-31T16:16:39Z"
+   }
+  },
+  "terms/razon-vital": {},
+  "terms/ressentiment": {
+   "label": "ressentiment",
+   "wikipedia": {
+    "title": "Ressentiment",
+    "extract": "Le ressentiment désigne, en philosophie et en psychologie, une forme de rancune mêlée d'hostilité envers ce qui est identifié comme la cause d'un tort subi ou d'une frustration. Un sentiment de faiblesse ou d'infériorité ou d'envie face à cette « cause » conduit à la rejeter ou à l'attaquer. Le ressentiment pousse parfois à désigner des boucs émissaires, selon une logique analysée notamment par René Girard (1982).",
+    "url": "https://fr.wikipedia.org/wiki/Ressentiment",
+    "revision": "242602516",
+    "timestamp": "2026-12-22T18:33:24Z"
+   }
+  },
+  "terms/tabula-rasa": {
+   "label": "tabula rasa",
+   "description": "locution latine",
+   "wikipedia": {
+    "title": "Tabula rasa (philosophie)",
+    "extract": "Tabula rasa (littéralement : table rase) est un concept philosophique épistémologique selon lequel l'esprit humain naîtrait vierge et serait marqué, formé, « impressionné » (au sens d'« impression sensible ») par la seule expérience. La principale caractéristique de l'esprit serait sa passivité face à l'expérience sensible. Il s'agit donc d'un concept opposé à l'innéisme des idées, et à l'activité de l'esprit.",
+    "url": "https://fr.wikipedia.org/wiki/Tabula_rasa_(philosophie)",
+    "revision": "241500030",
+    "timestamp": "2026-11-20T04:25:54Z"
+   }
+  },
+  "terms/thrownness": {
+   "label": "Être-jeté",
+   "wikipedia": {
+    "title": "Être-jeté",
+    "extract": "Le Dasein est jeté au monde écrit Christian Dubois dans son glossaire. Le concept d'«Être jeté» traduction consensuelle de  Die Geworfenheit appartient à la série de concepts fondamentaux créés par le philosophe Martin Heidegger dans son ouvrage phare de 1927, Être et Temps. Avec ceux de Être-au-monde, Être-vers-la-mort, Être-en-faute, Être-avec, il désigne un phénomène unitaire qui comporte une pluralité de moments structurellement liés de l'existence humaine que Martin Heidegger étudie successivement. Ce concept vise, comme les autres, à  saisir phénoménologiquement, le Dasein dans son être-au-monde, sa mobilité et sa temporalité, autrement dit dans les possibilités de son existence concrète.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%8Atre-jet%C3%A9",
+    "revision": "237582426",
+    "timestamp": "2026-07-05T13:15:56Z"
+   }
+  },
+  "terms/ubermensch": {
+   "label": "surhomme",
+   "description": "notion philosophique associée au philosophe Friedrich Nietzsche",
+   "wikipedia": {
+    "title": "Surhomme",
+    "extract": "Le surhomme ou surhumain (en allemand : der Übermensch, prononcé : /ˈyːbɐmɛnʃ/ ) est une notion polysémique notamment présente en littérature et en philosophie, qui représente de manière générale l'idée de supériorité qu'un type d'homme (bien souvent seulement idéal) aurait acquise sur le reste du genre humain. En philosophie, le Surhomme est principalement associé au philosophe allemand Friedrich Nietzsche. Richard Roos l'a ainsi définie :",
+    "url": "https://fr.wikipedia.org/wiki/Surhomme",
+    "revision": "240069811",
+    "timestamp": "2026-10-04T15:32:34Z"
+   }
+  },
+  "terms/zeitgeist": {
+   "label": "zeitgeist",
+   "description": "climat intellectuel et culturel qui caractérise une époque",
+   "wikipedia": {
+    "title": "Zeitgeist",
+    "extract": "Zeitgeist [ˈt͡saɪ̯tˌɡaɪ̯st] signifie littéralement « esprit du temps ».",
+    "url": "https://fr.wikipedia.org/wiki/Zeitgeist",
+    "revision": "238420363",
+    "timestamp": "2026-08-06T23:15:16Z"
+   }
+  },
+  "thinkers/adorno": {
+   "description": "philosophe, sociologue, compositeur et musicologue allemand (1903–1969)",
+   "wikipedia": {
+    "title": "Theodor W. Adorno",
+    "extract": "Theodor W. Adorno [ˈteːodoːɐ̯ veː ʔaˈdɔɐ̯no], ? Écouter [Fiche], né Theodor Ludwig Wiesengrund le 11 septembre 1903 à Francfort-sur-le-Main et mort le 6 août 1969 à Viège, est un philosophe, sociologue, compositeur et musicologue allemand.",
+    "url": "https://fr.wikipedia.org/wiki/Theodor_W._Adorno",
+    "revision": "242272788",
+    "timestamp": "2026-12-13T18:24:39Z"
+   }
+  },
+  "thinkers/arendt": {
+   "label": "Hannah Arendt",
+   "description": "philosophe américaine d'origine allemande",
+   "wikipedia": {
+    "title": "Hannah Arendt",
+    "extract": "Hannah Arendt, née Johanna Arendt le 14 octobre 1906 à Hanovre et morte le 4 décembre 1975 dans l'Upper West Side (New York), est une politologue, philosophe et journaliste allemande naturalisée américaine, connue pour ses travaux sur l’activité politique, le totalitarisme, la modernité et la philosophie de l'histoire.",
+    "url": "https://fr.wikipedia.org/wiki/Hannah_Arendt",
+    "revision": "242186700",
+    "timestamp": "2026-12-11T16:30:14Z"
+   }
+  },
+  "thinkers/aristotle": {
+   "label": "Aristote",
+   "description": "philosophe grec de l'Antiquité (384-322 av. J.-C.)",
+   "wikipedia": {
+    "title": "Aristote",
+    "extract": "Aristote (attique : Ἀριστοτέλης, Aristotélēs), né en 384 et mort en 322 av. -C. est un philosophe et polymathe grec de l'Antiquité. Il est avec Platon, dont il a été le disciple à l'Académie, l'un des penseurs les plus influents que le monde occidental ait connus. Il est aussi l'un des rares à avoir abordé presque tous les domaines de connaissance de son temps : biologie, physique, métaphysique, logique, poétique, politique, rhétorique, éthique et, de façon ponctuelle, économie.",
+    "url": "https://fr.wikipedia.org/wiki/Aristote",
+    "revision": "241743709",
+    "timestamp": "2026-11-28T08:28:07Z"
+   }
+  },
+  "thinkers/beauvoir": {
+   "description": "philosophe, romancière, épistolière, mémorialiste et essayiste française",
+   "wikipedia": {
+    "title": "Simone de Beauvoir",
+    "extract": "Simone de Beauvoir (/simɔn də bovwaʁ/ ), née le 9 janvier 1908 dans le 6e arrondissement de Paris et morte le 14 avril 1986 dans le 14e arrondissement, est une philosophe, romancière, mémorialiste, professeur et essayiste française.",
+    "url": "https://fr.wikipedia.org/wiki/Simone_de_Beauvoir",
+    "revision": "241570261",
+    "timestamp": "2026-11-22T11:18:24Z"
+   }
+  },
+  "thinkers/camus": {
+   "label": "Albert Camus",
+   "description": "écrivain, philosophe et journaliste français",
+   "wikipedia": {
+    "title": "Albert Camus",
+    "extract": "Albert Camus, né le 7 novembre 1913 à Mondovi, dans le département de Constantine (aujourd'hui Dréan, wilaya d'El Tarf), en Algérie, alors territoire français, et mort dans un accident de voiture le 4 janvier 1960 à Villeblevin (Yonne), est un philosophe, écrivain, journaliste militant, romancier, dramaturge, essayiste et nouvelliste français, lauréat du prix Nobel de littérature en 1957.",
+    "url": "https://fr.wikipedia.org/wiki/Albert_Camus",
+    "revision": "242154906",
+    "timestamp": "2026-12-10T20:31:08Z"
+   }
+  },
+  "thinkers/chomsky": {
+   "label": "Noam Chomsky",
+   "description": "linguiste et philosophe américain",
+   "wikipedia": {
+    "title": "Noam Chomsky",
+    "extract": "Noam Chomsky (/ˈnoʊm ˈtʃɑmski/ ), né le 7 décembre 1928 à Philadelphie, est un linguiste américain. Professeur émérite de linguistique depuis 2002 au Massachusetts Institute of Technology, où il a enseigné depuis 1955, il fonde la linguistique générative. Il se fait connaître du grand public, à la fois dans son pays et à l'étranger, par son parcours d'intellectuel engagé de tendance socialiste libertaire et anarchiste.",
+    "url": "https://fr.wikipedia.org/wiki/Noam_Chomsky",
+    "revision": "242286530",
+    "timestamp": "2026-12-14T03:39:55Z"
+   }
+  },
+  "thinkers/darwin": {
+   "label": "Charles Darwin",
+   "description": "naturaliste anglais, pionnier de la théorie moderne de l'évolution",
+   "wikipedia": {
+    "title": "Charles Darwin",
+    "extract": "Charles Robert Darwin [tʃɑːlz ˈdɑːwɪn], né le 12 février 1809 à Shrewsbury dans le Shropshire et mort le 19 avril 1882 à Downe dans le Kent, est un naturaliste et paléontologue britannique dont les travaux sur l'évolution des espèces vivantes ont révolutionné la biologie avec son ouvrage L'Origine des espèces au moyen de la sélection naturelle ou la préservation des races favorisées dans la lutte pour la survie, paru en 1859.",
+    "url": "https://fr.wikipedia.org/wiki/Charles_Darwin",
+    "revision": "242295439",
+    "timestamp": "2026-12-14T09:55:04Z"
+   }
+  },
+  "thinkers/descartes": {
+   "description": "philosophe et mathématicien français",
+   "wikipedia": {
+    "title": "René Descartes",
+    "extract": "Toutes les occurrences du nom de lieu « La Haye » dans cet article font référence à La Haye-en-Touraine, aujourd'hui Descartes (Indre-et-Loire) et non à La Haye (Hollande-Méridionale).",
+    "url": "https://fr.wikipedia.org/wiki/Ren%C3%A9_Descartes",
+    "revision": "242045843",
+    "timestamp": "2026-12-07T17:22:28Z"
+   }
+  },
+  "thinkers/escohotado": {
+   "label": "Antonio Escohotado Espinosa",
+   "description": "essayiste et professeur d’université espagnol",
+   "wikipedia": {
+    "title": "Antonio Escohotado",
+    "extract": "Antonio Escohotado Espinosa (Madrid, 5 juillet 1941 - Ibiza, 21 novembre 2021) était un philosophe, juriste, intellectuel, essayiste, traducteur et professeur d'université espagnol. Son œuvre s'est concentrée sur les domaines du droit, de la philosophie et de la sociologie.",
+    "url": "https://fr.wikipedia.org/wiki/Antonio_Escohotado",
+    "revision": "242170863",
+    "timestamp": "2026-12-11T09:55:27Z"
+   }
+  },
+  "thinkers/foucault": {
+   "description": "philosophe français",
+   "wikipedia": {
+    "title": "Michel Foucault",
+    "extract": "Paul-Michel Foucault, dit Michel Foucault, né le 15 octobre 1926 à Poitiers (Vienne) et mort le 25 juin 1984 dans le 13e arrondissement de Paris, est un philosophe français.",
+    "url": "https://fr.wikipedia.org/wiki/Michel_Foucault",
+    "revision": "242394204",
+    "timestamp": "2026-12-17T16:08:39Z"
+   }
+  },
+  "thinkers/freud": {
+   "description": "neurologue et psychanalyste autrichien",
+   "wikipedia": {
+    "title": "Sigmund Freud",
+    "extract": "Sigmund Freud (né Sigismund Schlomo Freud), le 6 mai 1856 à Freiberg (empire d'Autriche), et mort le 23 septembre 1939 à Londres (Royaume-Uni), est un neurologue autrichien, fondateur de la psychanalyse et considéré comme l'une des plus grandes figures intellectuelles du XXe siècle.",
+    "url": "https://fr.wikipedia.org/wiki/Sigmund_Freud",
+    "revision": "242409395",
+    "timestamp": "2026-12-18T04:27:19Z"
+   }
+  },
+  "thinkers/hegel": {
+   "description": "philosophe allemand",
+   "wikipedia": {
+    "title": "Georg Wilhelm Friedrich Hegel",
+    "extract": "Georg Wilhelm Friedrich Hegel (/ˈɡeːɔɐ̯k ˈvɪlhɛlm ˈfʁiːdʁɪç ˈheːɡl̩/), né le 27 août 1770 à Stuttgart et mort le 14 novembre 1831 à Berlin, est un philosophe allemand.",
+    "url": "https://fr.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel",
+    "revision": "242591288",
+    "timestamp": "2026-12-22T11:54:38Z"
+   }
+  },
+  "thinkers/heidegger": {
+   "description": "philosophe allemand",
+   "wikipedia": {
+    "title": "Martin Heidegger",
+    "extract": "Martin Heidegger ([ˈmaɐ̯tiːn ˈhaɪdɛɡɐ]), né le 26 septembre 1889 à Messkirch et mort le 26 mai 1976 à Fribourg-en-Brisgau, est un philosophe allemand.",
+    "url": "https://fr.wikipedia.org/wiki/Martin_Heidegger",
+    "revision": "242190160",
+    "timestamp": "2026-12-11T18:01:54Z"
+   }
+  },
+  "thinkers/hume": {
+   "label": "David Hume",
+   "description": "philosophe écossais, économiste et historien",
+   "wikipedia": {
+    "title": "David Hume",
+    "extract": "David Hume, né le 7 mai 1711 à Édimbourg et mort le 25 août 1776 dans la même ville, est un philosophe, économiste et historien écossais.",
+    "url": "https://fr.wikipedia.org/wiki/David_Hume",
+    "revision": "241507476",
+    "timestamp": "2026-11-20T10:56:03Z"
+   }
+  },
+  "thinkers/husserl": {
+   "label": "Edmund Husserl",
+   "description": "philosophe et logicien allemand",
+   "wikipedia": {
+    "title": "Edmund Husserl",
+    "extract": "Edmund Husserl [ˈʔɛtmʊnt ˈhʊsɐl], né le 8 avril 1859 à Prossnitz (empire d'Autriche) et mort le 27 avril 1938 à Fribourg-en-Brisgau (Allemagne nazie), est un philosophe et logicien, autrichien de naissance, puis prussien, fondateur de la phénoménologie, qui eut une influence majeure sur l'ensemble de la philosophie du XXe siècle.",
+    "url": "https://fr.wikipedia.org/wiki/Edmund_Husserl",
+    "revision": "241467363",
+    "timestamp": "2026-11-18T22:28:38Z"
+   }
+  },
+  "thinkers/kant": {
+   "label": "Emmanuel Kant",
+   "description": "philosophe allemand",
+   "wikipedia": {
+    "title": "Emmanuel Kant",
+    "extract": "Emmanuel Kant (en allemand : Immanuel Kant /ʔɪˈmaːnu̯eːl kant/), né le 22 avril 1724 à Königsberg en Prusse (aujourd'hui appelée Kaliningrad en Russie), et mort le 12 février 1804 dans cette même ville, est un philosophe prussien, fondateur du criticisme et de l’idéalisme transcendantal.",
+    "url": "https://fr.wikipedia.org/wiki/Emmanuel_Kant",
+    "revision": "242575047",
+    "timestamp": "2026-12-21T21:25:23Z"
+   }
+  },
+  "thinkers/kierkegaard": {
+   "label": "Søren Kierkegaard",
+   "description": "écrivain, théologien protestant et philosophe danois",
+   "wikipedia": {
+    "title": "Søren Kierkegaard",
+    "extract": "Søren Aabye Kierkegaard ([ˈsœːɐn ˈkʰiɐ̯kəˌkɒːˀ] ), né le 5 mai 1813 à Copenhague, où il est mort le 11 novembre 1855, est un théologien, philosophe, écrivain et poète danois protestant, dont l’œuvre est considérée comme une première forme de l'existentialisme chrétien.",
+    "url": "https://fr.wikipedia.org/wiki/S%C3%B8ren_Kierkegaard",
+    "revision": "240418453",
+    "timestamp": "2026-10-16T07:27:46Z"
+   }
+  },
+  "thinkers/leibniz": {
+   "label": "Gottfried Wilhelm Leibniz",
+   "description": "philosophe, mathématicien et scientifique allemand",
+   "wikipedia": {
+    "title": "Gottfried Wilhelm Leibniz",
+    "extract": "Gottfried Wilhelm Leibniz (/ˈɡɔt.fʁiːt ˈvɪl.hɛlm ˈlaɪb.nɪt͡s/), parfois francisé en Godefroid-Guillaume Leibniz, né à Leipzig le 1er juillet 1646 et mort à Hanovre le 14 novembre 1716, est un philosophe, scientifique, mathématicien, logicien, diplomate, juriste, historien, bibliothécaire et philologue allemand. Esprit polymathe, personnalité importante de la période Frühaufklärung, il occupe une place primordiale dans l'histoire de la philosophie en Occident et l'histoire des sciences (notamment des mathématiques) et est parfois considéré comme le dernier « génie universel ».",
+    "url": "https://fr.wikipedia.org/wiki/Gottfried_Wilhelm_Leibniz",
+    "revision": "242651143",
+    "timestamp": "2026-12-24T12:30:56Z"
+   }
+  },
+  "thinkers/locke": {
+   "description": "philosophe anglais",
+   "wikipedia": {
+    "title": "John Locke",
+    "extract": "John Locke (prononcé en anglais : /d͡ʒɒn lɒk/), né le 29 août 1632 à Wrington et mort le 28 octobre 1704 à High Laver, est un philosophe anglais. Il vit à une époque charnière qui voit la fin des guerres de Religion, les débuts du rationalisme et une forte opposition à l'absolutisme en Angleterre. Proche du comte de Shaftesbury, homme politique influent, Locke est partie prenante à ses débats et aux théories alors naissantes du contrat social, de la loi et du droit naturel, ainsi que de l'état de nature.",
+    "url": "https://fr.wikipedia.org/wiki/John_Locke",
+    "revision": "240770366",
+    "timestamp": "2026-10-27T15:19:54Z"
+   }
+  },
+  "thinkers/marcuse": {
+   "label": "Herbert Marcuse",
+   "description": "philosophe et sociologue marxiste américain d'origine allemande",
+   "wikipedia": {
+    "title": "Herbert Marcuse",
+    "extract": "Herbert Marcuse, né le 19 juillet 1898 à Berlin et mort le 29 juillet 1979 à Starnberg (Bavière), est un philosophe, sociologue marxiste, américain d'origine allemande, membre de l'École de Francfort avec Theodor Adorno et Max Horkheimer.",
+    "url": "https://fr.wikipedia.org/wiki/Herbert_Marcuse",
+    "revision": "238554489",
+    "timestamp": "2026-08-11T21:23:11Z"
+   }
+  },
+  "thinkers/marx": {
+   "description": "philosophe, sociologue, historien et économiste allemand",
+   "wikipedia": {
+    "title": "Karl Marx",
+    "extract": "Karl Marx (/kaʁl maʁks/ ; en allemand : /kaːɐ̯l ˈmaːɐ̯ks/), né le 5 mai 1818 à Trèves dans le grand-duché du Bas-Rhin et mort le 14 mars 1883 à Londres, est un philosophe, économiste, historien, sociologue, journaliste, internationaliste et idéologue prussien, théoricien de la révolution, du socialisme, du socialisme libertaire et du communisme.",
+    "url": "https://fr.wikipedia.org/wiki/Karl_Marx",
+    "revision": "242611200",
+    "timestamp": "2026-12-23T00:48:34Z"
+   }
+  },
+  "thinkers/nietzsche": {
+   "description": "philologue, philosophe et poète allemand",
+   "wikipedia": {
+    "title": "Friedrich Nietzsche",
+    "extract": "Friedrich Nietzsche ([ˈfʁiːdʁɪç ˈniːt͡sʃə]  ; souvent francisé en [nit͡ʃ ]), né le 15 octobre 1844 à Röcken en Prusse et mort le 25 août 1900 à Weimar en Saxe-Weimar-Eisenach, est un philosophe, philologue, critique culturel, compositeur, poète, et écrivain allemand dont l'œuvre a exercé une profonde influence sur l'histoire intellectuelle contemporaine.",
+    "url": "https://fr.wikipedia.org/wiki/Friedrich_Nietzsche",
+    "revision": "242298732",
+    "timestamp": "2026-12-14T12:05:29Z"
+   }
+  },
+  "thinkers/ortega-y-gasset": {
+   "label": "José Ortega y Gasset",
+   "description": "philosophe, sociologue, essayiste, homme de presse et homme politique espagnol",
+   "wikipedia": {
+    "title": "José Ortega y Gasset",
+    "extract": "José Ortega y Gasset, né le 9 mai 1883 à Madrid et mort dans la même ville le 18 octobre 1955, est un philosophe, sociologue, essayiste, homme de presse et homme politique espagnol. Il est le chef de file du mouvement intellectuel, politique, littéraire et artistique appelé « Génération de 14 ».",
+    "url": "https://fr.wikipedia.org/wiki/Jos%C3%A9_Ortega_y_Gasset",
+    "revision": "238359673",
+    "timestamp": "2026-08-04T15:57:36Z"
+   }
+  },
+  "thinkers/plato": {
+   "label": "Platon",
+   "description": "philosophe grec du IVe siècle avant notre ère",
+   "wikipedia": {
+    "title": "Platon",
+    "extract": "tɔːn/), dont le nom de naissance serait Aristoclès, né en 428 / 427 av. -C. et mort en 348 / 347 av. -C. à Athènes, est un philosophe antique de la Grèce classique, contemporain de la démocratie athénienne et des sophistes qu'il critiqua vigoureusement. Il reprit le travail philosophique de certains de ses prédécesseurs, notamment Socrate dont il fut l'élève, ainsi que Parménide, Héraclite et Pythagore, afin d'élaborer sa propre pensée. Celle-ci explore la plupart des champs importants, c'est-à-dire la métaphysique, l'éthique, l'esthétique et la politique. Il fonda une Académie à Athènes, où naquit le Moyen-platonisme et où Aristote fut élève puis enseignant pendant plus de vingt ans.",
+    "url": "https://fr.wikipedia.org/wiki/Platon",
+    "revision": "242695560",
+    "timestamp": "2026-12-26T05:07:14Z"
+   }
+  },
+  "thinkers/popper": {
+   "description": "philosophe des sciences autrichien",
+   "wikipedia": {
+    "title": "Karl Popper",
+    "extract": "Karl Popper, né le 28 juillet 1902 à Vienne et mort le 17 septembre 1994 à Londres (Croydon), est un enseignant et philosophe des sciences du XXe siècle, autrichien naturalisé britannique. Penseur anticonformiste, il a invité à la réflexion, au dialogue et à la confrontation des idées dans toutes ses œuvres.",
+    "url": "https://fr.wikipedia.org/wiki/Karl_Popper",
+    "revision": "242553080",
+    "timestamp": "2026-12-21T08:48:58Z"
+   }
+  },
+  "thinkers/russell": {
+   "label": "Bertrand Russell",
+   "description": "mathématicien, logicien, philosophe, épistémologue et homme politique britannique",
+   "wikipedia": {
+    "title": "Bertrand Russell",
+    "extract": "Bertrand Arthur William Russell, 3e comte Russell, né le 18 mai 1872 à Trellech (Monmouthshire) et mort le 2 février 1970 près de Penrhyndeudraeth (pays de Galles), est un mathématicien, logicien, philosophe, épistémologue, homme politique et moraliste britannique.",
+    "url": "https://fr.wikipedia.org/wiki/Bertrand_Russell",
+    "revision": "240918094",
+    "timestamp": "2026-11-01T16:13:44Z"
+   }
+  },
+  "thinkers/sartre": {
+   "description": "philosophe, dramaturge, romancier, nouvelliste et essayiste français",
+   "wikipedia": {
+    "title": "Jean-Paul Sartre",
+    "extract": "Jean-Paul Sartre (prononcé [ ʒɑ̃.pol saʁtʁ] ), né le 21 juin 1905 dans le 16e arrondissement de Paris et mort le 15 avril 1980 dans le 14e arrondissement, est un philosophe, écrivain et journaliste français.",
+    "url": "https://fr.wikipedia.org/wiki/Jean-Paul_Sartre",
+    "revision": "242115232",
+    "timestamp": "2026-12-09T18:42:52Z"
+   }
+  },
+  "thinkers/schopenhauer": {
+   "label": "Arthur Schopenhauer",
+   "description": "philosophe allemand",
+   "wikipedia": {
+    "title": "Arthur Schopenhauer",
+    "extract": "Arthur Schopenhauer (/aʁtyʁ ʃɔpɛn‿awœʁ ; en allemand : /ˈʔaʁtʊʁ ˈʃɔpn̩ˌhaʊ̯ɐ/ ) est un philosophe allemand, né le 22 février 1788 à Dantzig, aujourd'hui Gdańsk, et mort le 21 septembre 1860 à Francfort-sur-le-Main.",
+    "url": "https://fr.wikipedia.org/wiki/Arthur_Schopenhauer",
+    "revision": "242190623",
+    "timestamp": "2026-12-11T18:14:58Z"
+   }
+  },
+  "thinkers/socrates": {
+   "label": "Socrate",
+   "description": "philosophe de la Grèce antique",
+   "wikipedia": {
+    "title": "Socrate",
+    "extract": "Socrate (en grec ancien : Σωκράτης / Sōkrátēs /sɔːkrátɛːs/) est un philosophe grec du Ve siècle av. J.-C., né vers -470/469 et mort empoisonné en -399 à Athènes. Il est connu comme l'un des « fondateurs » de la philosophie. Socrate n'a laissé aucun écrit, sa pensée et sa réputation se sont transmises par des témoignages indirects. Ses disciples, Platon et Xénophon, ont notablement œuvré à maintenir l'image de leur maître, qui est mis en scène dans leurs œuvres respectives.",
+    "url": "https://fr.wikipedia.org/wiki/Socrate",
+    "revision": "242603069",
+    "timestamp": "2026-12-22T18:57:00Z"
+   }
+  },
+  "thinkers/spinoza": {
+   "label": "Baruch Spinoza",
+   "description": "philosophe néerlandais du XVIIe siècle",
+   "wikipedia": {
+    "title": "Baruch Spinoza",
+    "extract": "Baruch Spinoza ([baʁuk spinoza] ; en néerlandais : [baːˈrux spɪˈnoːzaː]), né le 24 novembre 1632 à Amsterdam et mort le 21 février 1677 à La Haye, est un philosophe ayant vécu aux Pays-Bas ou Provinces-Unies à l'époque, d'origine portugaise, issu de la communauté séfarade. Son père, Miguel de Espinosa, est né à Vidigueira (Alentejo) et sa mère, Ana Débora Gomes Garcês de Espinosa, à Ponte de Lima (Minho). Baruch Spinoza (ses prénom et nom portugais étant Bento de Espinosa) occupe une place importante dans l'histoire de la philosophie, sa pensée, appartenant au courant des modernes rationalistes, ayant eu une influence considérable sur ses contemporains et nombre de penseurs ultérieurs.",
+    "url": "https://fr.wikipedia.org/wiki/Baruch_Spinoza",
+    "revision": "242605951",
+    "timestamp": "2026-12-22T20:57:35Z"
+   }
+  },
+  "thinkers/whitehead": {
+   "label": "Alfred North Whitehead",
+   "description": "mathématicien, logicien et philosophe britannique",
+   "wikipedia": {
+    "title": "Alfred North Whitehead",
+    "extract": "Alfred North Whitehead, né le 15 février 1861 à Ramsgate (dans le Kent, en Angleterre) et mort le 30 décembre 1947 à Cambridge (Massachusetts), est un philosophe, logicien et mathématicien britannique. Il est l'inspirateur d'une école philosophique connue aujourd'hui sous le nom de philosophie du processus, courant influent dans toute une série de disciplines diverses : la philosophie, la théologie, l'éducation, la physique, la biologie, l'écologie, l'économie, la psychologie et la cybernétique.",
+    "url": "https://fr.wikipedia.org/wiki/Alfred_North_Whitehead",
+    "revision": "242443553",
+    "timestamp": "2026-12-19T05:07:01Z"
+   }
+  },
+  "thinkers/wittgenstein": {
+   "description": "philosophe et logicien autrichien, puis britannique",
+   "wikipedia": {
+    "title": "Ludwig Wittgenstein",
+    "extract": "Ludwig Josef Johann Wittgenstein, né à Vienne en Autriche le 26 avril 1889 et mort à Cambridge au Royaume-Uni le 29 avril 1951, est un philosophe, mathématicien, ingénieur, pédagogue et architecte de nationalité autrichienne, puis, à partir de 1939, britannique, ayant exploré de manière décisive certains domaines fondamentaux de la connaissance tels que la logique, les fondements des mathématiques et la philosophie du langage.",
+    "url": "https://fr.wikipedia.org/wiki/Ludwig_Wittgenstein",
+    "revision": "241785011",
+    "timestamp": "2026-11-29T20:02:41Z"
+   }
+  },
+  "works/a-critique-of-pure-tolerance": {
+   "description": "livre de Robert Paul Wolff, Barrington Moore, Herbert Marcuse"
+  },
+  "works/a-history-of-western-philosophy": {
+   "label": "Histoire de la philosophie occidentale",
+   "description": "livre de Bertrand Russell",
+   "wikipedia": {
+    "title": "Histoire de la philosophie occidentale",
+    "extract": "Histoire de la philosophie occidentale est un livre de Bertrand Russell, publié en 1946.",
+    "url": "https://fr.wikipedia.org/wiki/Histoire_de_la_philosophie_occidentale",
+    "revision": "231100720",
+    "timestamp": "2025-12-01T18:40:18Z"
+   }
+  },
+  "works/a-letter-concerning-toleration": {
+   "label": "Lettre sur la tolérance",
+   "description": "livre de John Locke",
+   "wikipedia": {
+    "title": "Lettre sur la tolérance",
+    "extract": "La Lettre sur la tolérance (Epistola de Tolerantia) est un essai du philosophe anglais John Locke, rédigé en 1686 et publié pour la première fois en 1689. Il fut publié, sans nom d'auteur, en latin, à Gouda, et traduit immédiatement dans plusieurs langues.",
+    "url": "https://fr.wikipedia.org/wiki/Lettre_sur_la_tol%C3%A9rance",
+    "revision": "241363404",
+    "timestamp": "2026-11-15T08:01:20Z"
+   }
+  },
+  "works/a-treatise-of-human-nature": {
+   "label": "Traité de la nature humaine",
+   "description": "livre de David Hume",
+   "wikipedia": {
+    "title": "Traité de la nature humaine",
+    "extract": "Le Traité de la nature humaine (A Treatise of Human Nature) est un essai en trois volumes écrit par le philosophe britannique David Hume et publié en 1739-1740. Premier ouvrage de David Hume, consacré au raisonnement et à la connaissance, aux sentiments, aux émotions et aux fondements de la morale, il restera d'abord négligé avant d'être reconnu comme une contribution majeure à l'histoire des idées.",
+    "url": "https://fr.wikipedia.org/wiki/Trait%C3%A9_de_la_nature_humaine",
+    "revision": "241698296",
+    "timestamp": "2026-11-26T14:49:33Z"
+   }
+  },
+  "works/aesthetic-theory": {
+   "description": "essai de Theodor W. Adorno"
+  },
+  "works/an-enquiry-concerning-human-understanding": {
+   "label": "Enquête sur l'entendement humain",
+   "description": "livre de David Hume",
+   "wikipedia": {
+    "title": "Enquête sur l'entendement humain",
+    "extract": "L’Enquête sur l’entendement humain (An Enquiry concerning Human Understanding en anglais), est une œuvre philosophique du philosophe empiriste écossais David Hume, publiée en 1748.",
+    "url": "https://fr.wikipedia.org/wiki/Enqu%C3%AAte_sur_l'entendement_humain",
+    "revision": "237071331",
+    "timestamp": "2026-06-15T13:54:50Z"
+   }
+  },
+  "works/an-enquiry-concerning-the-principles-of-morals": {
+   "description": "livre de David Hume"
+  },
+  "works/an-essay-concerning-human-understanding": {
+   "label": "Essai sur l'entendement humain",
+   "description": "livre de John Locke",
+   "wikipedia": {
+    "title": "Essai sur l'entendement humain",
+    "extract": "L’Essai sur l’entendement humain (en anglais : An Essay Concerning Human Understanding) est une œuvre philosophique du philosophe empiriste anglais John Locke, publiée le 4 décembre 1689, bien qu'il fût daté de 1690.",
+    "url": "https://fr.wikipedia.org/wiki/Essai_sur_l'entendement_humain",
+    "revision": "242271572",
+    "timestamp": "2026-12-13T17:53:55Z"
+   }
+  },
+  "works/apology-plato": {
+   "label": "Apologie de Socrate",
+   "description": "œuvre de Platon",
+   "wikipedia": {
+    "title": "Apologie de Socrate",
+    "extract": "L’Apologie de Socrate (en grec ancien Πλάτωνος Ἀπολογία Σωκράτους / Plátônos Apología Sôkrátous, du genre éthique) est un dialogue socratique de Platon. Il retranscrit le procès de Socrate, qui a lieu en 399 av. J.-C. Il fait partie de la première tétralogie, avec l'Euthyphron, le Criton et le Phédon, qui raconte la fin de Socrate.",
+    "url": "https://fr.wikipedia.org/wiki/Apologie_de_Socrate",
+    "revision": "238397873",
+    "timestamp": "2026-08-06T02:40:25Z"
+   }
+  },
+  "works/aspects-of-the-theory-of-syntax": {
+   "label": "Aspects de la théorie syntaxique",
+   "description": "livre de Noam Chomsky",
+   "wikipedia": {
+    "title": "Aspects de la théorie syntaxique",
+    "extract": "Aspects de la théorie syntaxique (connu dans les cercles linguistiques simplement comme Aspects) est un livre sur la linguistique écrit par le linguiste américain Noam Chomsky, publié pour la première fois en 1965 et en français en 1971.",
+    "url": "https://fr.wikipedia.org/wiki/Aspects_de_la_th%C3%A9orie_syntaxique",
+    "revision": "216069247",
+    "timestamp": "2024-06-19T09:01:11Z"
+   }
+  },
+  "works/being-and-nothingness": {
+   "label": "L'Être et le Néant",
+   "description": "essai d'ontologie phénoménologique de Jean-Paul Sartre publié en 1943",
+   "wikipedia": {
+    "title": "L'Être et le Néant",
+    "extract": "L'Être et le Néant, sous-titré Essai d'ontologie phénoménologique, est l'ouvrage philosophique principal de Jean-Paul Sartre publié en 1943.",
+    "url": "https://fr.wikipedia.org/wiki/L'%C3%8Atre_et_le_N%C3%A9ant",
+    "revision": "241630556",
+    "timestamp": "2026-11-24T08:18:04Z"
+   }
+  },
+  "works/being-and-time": {
+   "label": "Être et Temps",
+   "description": "livre de Martin Heidegger",
+   "wikipedia": {
+    "title": "Être et Temps",
+    "extract": "Être et Temps (en allemand : Sein und Zeit) est une œuvre du philosophe allemand Martin Heidegger publiée en 1927 dans les Annales de philosophie et de recherche phénoménologique éditées par Edmund Husserl. Bien qu'écrit rapidement, et jamais terminé, ce livre, eu égard aux ambitions de son introduction, est un des livres marquants de la pensée du XXe siècle (« Sein und Zeit est le chef-d’œuvre de ce siècle » selon Emmanuel Martineau et Emmanuel Levinas). Il est aussi l'ouvrage le plus connu de ce philosophe dont l'œuvre comportera environ 110 ouvrages dans l'édition complète de l'œuvre de Martin Heidegger.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%8Atre_et_Temps",
+    "revision": "242432682",
+    "timestamp": "2026-12-18T20:54:11Z"
+   }
+  },
+  "works/beyond-good-and-evil": {
+   "label": "Par-delà le bien et le mal",
+   "description": "livre de Friedrich Nietzsche",
+   "wikipedia": {
+    "title": "Par-delà le bien et le mal",
+    "extract": "Par-delà le bien et le mal. Prélude d'une philosophie de l'avenir (Jenseits von Gut und Böse - Vorspiel einer Philosophie der Zukunft) est une œuvre du philosophe allemand Friedrich Nietzsche, publiée en 1886.",
+    "url": "https://fr.wikipedia.org/wiki/Par-del%C3%A0_le_bien_et_le_mal",
+    "revision": "236283462",
+    "timestamp": "2026-05-17T07:06:11Z"
+   }
+  },
+  "works/black-notebooks": {
+   "label": "Cahiers noirs",
+   "wikipedia": {
+    "title": "Cahiers noirs",
+    "extract": "Cahiers noirs (en allemand, Schwarze Hefte) est le titre que portent les cahiers de travail de Martin Heidegger, dont la publication a commencé en 2014.",
+    "url": "https://fr.wikipedia.org/wiki/Cahiers_noirs",
+    "revision": "242450914",
+    "timestamp": "2026-12-19T10:36:44Z"
+   }
+  },
+  "works/capital": {
+   "label": "Le Capital",
+   "description": "livre de Karl Marx, 1867",
+   "wikipedia": {
+    "title": "Le Capital",
+    "extract": "Le Capital. Critique de l'économie politique (du titre original allemand Das Kapital. Kritik der politischen Ökonomie) est l'ouvrage majeur du philosophe et théoricien critique de l'économie politique allemand Karl Marx.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Capital",
+    "revision": "241951831",
+    "timestamp": "2026-12-04T19:48:20Z"
+   }
+  },
+  "works/cartesian-linguistics": {
+   "description": "livre de Noam Chomsky"
+  },
+  "works/cartesian-meditations": {
+   "label": "Méditations cartésiennes",
+   "description": "livre d'Edmund Husserl",
+   "wikipedia": {
+    "title": "Méditations cartésiennes",
+    "extract": "Les Méditations cartésiennes (sous-titrées : Introduction à la phénoménologie) sont une œuvre du philosophe allemand Edmund Husserl. Elles constituent la transcription, revue et augmentée par l’auteur, des deux conférences d’introduction à la phénoménologie qu’il prononça à Paris, à la Sorbonne, les 23 et 25 février 1929.",
+    "url": "https://fr.wikipedia.org/wiki/M%C3%A9ditations_cart%C3%A9siennes",
+    "revision": "241285523",
+    "timestamp": "2026-11-12T18:41:25Z"
+   }
+  },
+  "works/civilization-and-its-discontents": {
+   "label": "Malaise dans la civilisation",
+   "description": "livre de Sigmund Freud",
+   "wikipedia": {
+    "title": "Malaise dans la civilisation",
+    "extract": "Malaise dans la civilisation, ou Le Malaise dans la culture (titre original : Das Unbehagen in der Kultur), est un livre de Sigmund Freud écrit durant l'été 1929 et paru en 1930 à Vienne à l'Internationaler Psychoanalytischer Verlag.",
+    "url": "https://fr.wikipedia.org/wiki/Malaise_dans_la_civilisation",
+    "revision": "241275438",
+    "timestamp": "2026-11-12T12:10:09Z"
+   }
+  },
+  "works/conjectures-and-refutations": {
+   "label": "Conjectures et réfutations"
+  },
+  "works/critique-of-dialectical-reason": {
+   "label": "Critique de la raison dialectique",
+   "description": "livre de Jean-Paul Sartre",
+   "wikipedia": {
+    "title": "Critique de la raison dialectique",
+    "extract": "La Critique de la raison dialectique est une œuvre philosophique majeure du philosophe français Jean-Paul Sartre, publiée en 1960, avec pour sous titre Théorie des ensembles pratiques et précédée de l'article, écrit en 1959, Questions de méthode, marquant l'affirmation marxiste de Sartre.",
+    "url": "https://fr.wikipedia.org/wiki/Critique_de_la_raison_dialectique",
+    "revision": "242511333",
+    "timestamp": "2026-12-20T09:56:55Z"
+   }
+  },
+  "works/critique-of-judgment": {
+   "label": "Critique de la faculté de juger",
+   "description": "livre d'Emmanuel Kant",
+   "wikipedia": {
+    "title": "Critique de la faculté de juger",
+    "extract": "Critique de la faculté de juger ou Critique du jugement (allemand : Kritik der Urteilskraft) est un ouvrage philosophique d'Emmanuel Kant, publié en 1790. On considère en général cet ouvrage comme la troisième grande œuvre de Kant, après la Critique de la raison pure et la Critique de la raison pratique, et comme une œuvre fondamentale de l'esthétique moderne.",
+    "url": "https://fr.wikipedia.org/wiki/Critique_de_la_facult%C3%A9_de_juger",
+    "revision": "237352345",
+    "timestamp": "2026-06-26T08:23:30Z"
+   }
+  },
+  "works/critique-of-practical-reason": {
+   "label": "Critique de la raison pratique",
+   "description": "livre d'Emmanuel Kant",
+   "wikipedia": {
+    "title": "Critique de la raison pratique",
+    "extract": "Critique de la raison pratique (Kritik der praktischen Vernunft) est un ouvrage d'Emmanuel Kant paru en 1788 et traitant de philosophie morale.",
+    "url": "https://fr.wikipedia.org/wiki/Critique_de_la_raison_pratique",
+    "revision": "240261321",
+    "timestamp": "2026-10-11T02:14:38Z"
+   }
+  },
+  "works/critique-of-pure-reason": {
+   "label": "Critique de la raison pure",
+   "description": "livre d'Emmanuel Kant",
+   "wikipedia": {
+    "title": "Critique de la raison pure",
+    "extract": "La Critique de la raison pure, en allemand, Kritik der reinen Vernunft, est une œuvre d'Emmanuel Kant, publiée en 1781 et remaniée en 1787. Elle est considérée comme son œuvre majeure, la plus lue, peut-être la plus difficile, la plus commentée, la plus étudiée et la plus influente. Incomprise à son origine, elle donne rapidement prise à une littérature de controverse.",
+    "url": "https://fr.wikipedia.org/wiki/Critique_de_la_raison_pure",
+    "revision": "242512480",
+    "timestamp": "2026-12-20T10:37:51Z"
+   }
+  },
+  "works/dialectic-of-enlightenment": {
+   "label": "Dialectique de la Raison",
+   "description": "essai de Theodor W. Adorno, Max Horkheimer",
+   "wikipedia": {
+    "title": "Dialectique de la Raison",
+    "extract": "La Dialectique de la Raison (Dialektik der Aufklärung) est un essai de philosophie de Max Horkheimer et Theodor W. Adorno, publié en 1944. Œuvre emblématique de la Théorie critique de l’École de Francfort, les auteurs y cherchent les conditions pour sauver le projet des Lumières (en allemand : Aufklärung) abordé comme un mouvement amené à se transformer en son contraire (le mythe ou la barbarie dont il prétend s’émanciper) au lieu d’œuvrer pour une société plus humaine, dans un contexte où la civilisation dans son ensemble est menacée.",
+    "url": "https://fr.wikipedia.org/wiki/Dialectique_de_la_Raison",
+    "revision": "240020108",
+    "timestamp": "2026-10-03T04:26:39Z"
+   }
+  },
+  "works/dialogues-concerning-natural-religion": {
+   "label": "Dialogues sur la religion naturelle",
+   "description": "livre de David Hume",
+   "wikipedia": {
+    "title": "Dialogues sur la religion naturelle",
+    "extract": "Les Dialogues sur la religion naturelle sont la dernière œuvre du philosophe britannique David Hume, publiée à titre posthume en 1779. Rédigés à partir de 1750 et achevés peu avant sa mort, ces dialogues traitent de la nature de la religion et trouvent une partie de leur inspiration dans le De Natura Deorum de Cicéron.",
+    "url": "https://fr.wikipedia.org/wiki/Dialogues_sur_la_religion_naturelle",
+    "revision": "235750966",
+    "timestamp": "2026-05-01T00:28:23Z"
+   }
+  },
+  "works/discipline-and-punish": {
+   "label": "Surveiller et punir",
+   "description": "livre de Michel Foucault",
+   "wikipedia": {
+    "title": "Surveiller et punir",
+    "extract": "Surveiller et punir : Naissance de la prison est un ouvrage majeur de Michel Foucault, paru aux éditions Gallimard en février 1975. L'essai examine l'émergence historique de la prison, et à travers elle une forme de rationalité politique dominante dans les sociétés occidentales depuis la fin du XVIIIe siècle : la discipline.",
+    "url": "https://fr.wikipedia.org/wiki/Surveiller_et_punir",
+    "revision": "241261155",
+    "timestamp": "2026-11-12T01:00:57Z"
+   }
+  },
+  "works/discourse-on-metaphysics": {
+   "label": "Discours de métaphysique",
+   "description": "livre de Gottfried Wilhelm Leibniz",
+   "wikipedia": {
+    "title": "Discours de métaphysique",
+    "extract": "Le Discours de métaphysique (1686) est une œuvre de Leibniz dans laquelle il développe sa conception des substances, du mouvement et de la résistance des corps, ainsi que du rôle de Dieu au sein de l'univers. Il constitue le premier exposé d'ensemble de différentes thèses de Leibniz. Ce texte ne fut cependant jamais publié de son vivant.",
+    "url": "https://fr.wikipedia.org/wiki/Discours_de_m%C3%A9taphysique",
+    "revision": "240886266",
+    "timestamp": "2026-10-31T14:56:41Z"
+   }
+  },
+  "works/discourse-on-the-method": {
+   "label": "Discours de la méthode",
+   "description": "œuvre de René Descartes",
+   "wikipedia": {
+    "title": "Discours de la méthode",
+    "extract": "Le Discours de la méthode, dont le titre complet est Discours de la méthode pour bien conduire sa raison et chercher la vérité dans les sciences, est un texte philosophique publié anonymement par René Descartes à Leyde le 8 juin 1637 chez le libraire et imprimeur Jan Maire. Le Discours devait originellement servir d'introduction générale aux traités scientifiques écrits par l'auteur, soit La Dioptrique, Les Météores et La Géométrie, mais la célébrité du texte est devenue telle qu'il est désormais souvent publié seul, comme un essai indépendant. Il est reconnu comme l'une des œuvres fondatrices de la philosophie moderne occidentale.",
+    "url": "https://fr.wikipedia.org/wiki/Discours_de_la_m%C3%A9thode",
+    "revision": "240486383",
+    "timestamp": "2026-10-18T13:08:36Z"
+   }
+  },
+  "works/economic-and-philosophic-manuscripts-of-1844": {
+   "label": "Manuscrits de 1844",
+   "description": "cahiers de réflexion de Karl Marx",
+   "wikipedia": {
+    "title": "Manuscrits de 1844",
+    "extract": "Les Manuscrits de 1844 (ou Manuscrits économico-philosophiques de 1844 ou encore Manuscrits de Paris) sont l'un des textes les plus célèbres de Karl Marx. Les Manuscrits sont écrits lors de son séjour parisien en 1844. Marx y aborde des thèmes depuis lors devenus des problèmes classiques de la philosophie, comme celui de l'aliénation. Marx pratique également la philosophie sous la nouvelle forme d'une critique de l'économie politique.",
+    "url": "https://fr.wikipedia.org/wiki/Manuscrits_de_1844",
+    "revision": "241118289",
+    "timestamp": "2026-11-07T17:44:35Z"
+   }
+  },
+  "works/eichmann-in-jerusalem": {
+   "label": "Eichmann à Jérusalem",
+   "description": "livre de Hannah Arendt",
+   "wikipedia": {
+    "title": "Eichmann à Jérusalem",
+    "extract": "Eichmann à Jérusalem : Rapport sur la banalité du mal (titre original en anglais : Eichmann in Jerusalem: A Report on the Banality of Evil) est un livre de la philosophe Hannah Arendt, publié en 1963. Hannah Arendt, juive allemande ayant fui le régime nazi, a suivi le procès d'Adolf Eichmann à Jérusalem pour The New Yorker, et a produit 5 articles à partir desquels elle a rédigé un compte-rendu entremêlé de réflexions politiques et philosophiques.",
+    "url": "https://fr.wikipedia.org/wiki/Eichmann_%C3%A0_J%C3%A9rusalem",
+    "revision": "237991258",
+    "timestamp": "2026-07-21T09:49:44Z"
+   }
+  },
+  "works/either-or": {
+   "label": "Ou bien... ou bien",
+   "description": "livre de Søren Kierkegaard",
+   "wikipedia": {
+    "title": "Ou bien... ou bien",
+    "extract": "Ou bien… ou bien (en danois : Enten-eller), parfois traduit sous le titre L'Alternative, est un ouvrage de Søren Kierkegaard (sous le pseudonyme de Victor Eremita) publié la première fois en deux volumes en 1843.",
+    "url": "https://fr.wikipedia.org/wiki/Ou_bien..._ou_bien",
+    "revision": "237810003",
+    "timestamp": "2026-07-14T09:27:42Z"
+   }
+  },
+  "works/elements-of-the-philosophy-of-right": {
+   "label": "Principes de la philosophie du droit",
+   "description": "livre de Georg Wilhelm Friedrich Hegel",
+   "wikipedia": {
+    "title": "Principes de la philosophie du droit",
+    "extract": "Principes de la philosophie du droit (en allemand, Grundlinien der Philosophie des Rechts) est un ouvrage de philosophie publié par Georg Hegel en octobre 1820 à l'usage de ses étudiants à l'université  de Berlin. Il s'agit tout à la fois d'un traité de philosophie politique, de philosophie de l'esprit et de philosophie pratique, qui comprend aussi bien une théorie juridique, politique et sociale qu'une éthique.",
+    "url": "https://fr.wikipedia.org/wiki/Principes_de_la_philosophie_du_droit",
+    "revision": "240588480",
+    "timestamp": "2026-10-21T21:14:29Z"
+   }
+  },
+  "works/encyclopedia-of-the-philosophical-sciences": {
+   "label": "Encyclopédie des sciences philosophiques",
+   "description": "livre de Georg Wilhelm Friedrich Hegel",
+   "wikipedia": {
+    "title": "Encyclopédie des sciences philosophiques",
+    "extract": "L'Encyclopédie des sciences philosophiques est un ouvrage publié par le philosophe allemand Hegel, en 1817 à Heidelberg. L'ouvrage expose la philosophie hegelienne sous forme d'un système.",
+    "url": "https://fr.wikipedia.org/wiki/Encyclop%C3%A9die_des_sciences_philosophiques",
+    "revision": "236238110",
+    "timestamp": "2026-05-15T13:22:19Z"
+   }
+  },
+  "works/eros-and-civilization": {
+   "label": "Éros et civilisation",
+   "description": "livre de Herbert Marcuse",
+   "wikipedia": {
+    "title": "Éros et civilisation",
+    "extract": "Éros et civilisation est une œuvre du philosophe allemand Herbert Marcuse écrite en 1955. Il s'agit d'une synthèse entre Karl Marx et Sigmund Freud. Son titre fait allusion à l'œuvre de Freud Malaise dans la civilisation. Mais avec la théorie critique de l'aliénation et le refoulement, Marcuse a affirmé le travail de l'utopie libre de la \"repression surplus\" et du principe de réalité.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89ros_et_civilisation",
+    "revision": "240658919",
+    "timestamp": "2026-10-24T06:34:23Z"
+   }
+  },
+  "works/ethics-spinoza": {
+   "label": "Éthique",
+   "description": "livre de Baruch Spinoza",
+   "wikipedia": {
+    "title": "Éthique (Spinoza)",
+    "extract": "L'Éthique (en latin : Ethica - en forme longue Ethica Ordine Geometrico Demonstrata ou Ethica More Geometrico Demonstrata, littéralement « Éthique démontrée suivant l'ordre des géomètres ») est une œuvre philosophique de Spinoza rédigée en latin entre 1661 et 1675, publiée à sa mort en 1677 et interdite l'année suivante. Il s'agit sans doute de son ouvrage le plus connu et le plus important : son influence, entre autres sur les penseurs français, va grandissant depuis les années 1930.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89thique_(Spinoza)",
+    "revision": "242664045",
+    "timestamp": "2026-12-24T22:16:01Z"
+   }
+  },
+  "works/existentialism-is-a-humanism": {
+   "label": "L'existentialisme est un humanisme",
+   "description": "ouvrage philosophique de Jean-Paul Sartre",
+   "wikipedia": {
+    "title": "L'existentialisme est un humanisme",
+    "extract": "L'existentialisme est un humanisme est un ouvrage philosophique de Jean-Paul Sartre, publié en 1946 et considéré comme l'exposé de sa conception philosophique, l'existentialisme.",
+    "url": "https://fr.wikipedia.org/wiki/L'existentialisme_est_un_humanisme",
+    "revision": "241972366",
+    "timestamp": "2026-12-05T13:10:11Z"
+   }
+  },
+  "works/fear-and-trembling": {
+   "label": "Crainte et Tremblement",
+   "description": "livre de Søren Kierkegaard",
+   "wikipedia": {
+    "title": "Crainte et Tremblement",
+    "extract": "Crainte et Tremblement (Frygt og Bæven) est un essai du philosophe danois Søren Kierkegaard, publié le 16 octobre 1843 sous le pseudonyme de Johannes de Silentio (Jean le Silencieux). Le titre de l'ouvrage vient de l'épître aux Philippiens : « Ainsi, mes bien-aimés, comme vous avez toujours obéi, travaillez à votre salut avec crainte et tremblement, non seulement comme en ma présence, mais bien plus encore maintenant que je suis absent ».",
+    "url": "https://fr.wikipedia.org/wiki/Crainte_et_Tremblement",
+    "revision": "233327142",
+    "timestamp": "2026-02-15T15:32:39Z"
+   }
+  },
+  "works/groundwork-of-the-metaphysic-of-morals": {
+   "label": "Fondements de la métaphysique des mœurs",
+   "description": "traité d'Emmanuel Kant",
+   "wikipedia": {
+    "title": "Fondements de la métaphysique des mœurs",
+    "extract": "Fondements de la métaphysique des mœurs (titre original : Grundlegung zur Metaphysik der Sitten), ou Fondation de la métaphysique des mœurs dans une traduction plus récente d'Alain Renaut, est une œuvre de philosophie morale d'Emmanuel Kant parue en 1785.",
+    "url": "https://fr.wikipedia.org/wiki/Fondements_de_la_m%C3%A9taphysique_des_m%C5%93urs",
+    "revision": "242060207",
+    "timestamp": "2026-12-08T04:58:18Z"
+   }
+  },
+  "works/historia-general-de-las-drogas": {},
+  "works/introduction-to-metaphysics": {
+   "label": "Introduction à la métaphysique",
+   "description": "livre de Martin Heidegger",
+   "wikipedia": {
+    "title": "Introduction à la métaphysique",
+    "extract": "Introduction à la métaphysique, dont le titre allemand est Einführung in die Metaphysik [Ga 40], est un livre du philosophe  Martin Heidegger, publié en Allemagne en 1953, et en France en 1958, qui reprend un ancien cours donné par Heidegger sous le même titre au semestre d'été 1935 à l'Université de Fribourg-en-Brisgau. Cet ouvrage est un jalon important entre Être et Temps et l’œuvre ultérieure de Heidegger. Il marque une rupture tranchée avec les cours de Marbourg et Être et Temps de 1927.",
+    "url": "https://fr.wikipedia.org/wiki/Introduction_%C3%A0_la_m%C3%A9taphysique",
+    "revision": "239782013",
+    "timestamp": "2026-09-24T18:41:34Z"
+   }
+  },
+  "works/letter-on-humanism": {
+   "label": "Lettre sur l'humanisme",
+   "wikipedia": {
+    "title": "Lettre sur l'humanisme",
+    "extract": "Écrite en 1946, remaniée et publiée en 1947, la Lettre sur l'humanisme, Brief über den Humanismus, est une courte œuvre de Martin Heidegger qui se veut une réponse à une précédente correspondance du français Jean Beaufret dans laquelle le premier a avancé au second la question suivante : « Comment redonner un sens au mot humanisme ? ». Dans sa réponse, Heidegger s'attache à donner toute sa dimension à la question posée en faisant retour sur l'évolution de sa propre pensée depuis Être et Temps.",
+    "url": "https://fr.wikipedia.org/wiki/Lettre_sur_l'humanisme",
+    "revision": "239735564",
+    "timestamp": "2026-09-22T20:54:38Z"
+   },
+   "description": "texte de Martin Heidegger"
+  },
+  "works/logical-investigations": {
+   "label": "Recherches logiques",
+   "description": "livre d'Edmund Husserl",
+   "wikipedia": {
+    "title": "Recherches logiques",
+    "extract": "Les Recherches logiques (publiées sous le titre Prolégomènes à la logique pure) est un ouvrage du philosophe allemand Edmund Husserl paru en 1900-1901. Considéré comme l'ouvrage fondateur de la phénoménologie, ces « recherches » constituent une mise au point faite par l'auteur lors de deux périodes de leçons données à Halle (Saale) au cours de l'été et de l'automne 1896. Les  Ideen I publiées en 1913 en reprennent pour les développer quelques concepts majeurs.",
+    "url": "https://fr.wikipedia.org/wiki/Recherches_logiques",
+    "revision": "225203471",
+    "timestamp": "2025-04-28T14:29:42Z"
+   }
+  },
+  "works/madness-and-civilization": {
+   "label": "Histoire de la folie à l'âge classique",
+   "description": "livre de Michel Foucault",
+   "wikipedia": {
+    "title": "Histoire de la folie à l'âge classique",
+    "extract": "Folie et Déraison. Histoire de la folie à l'âge classique est la thèse majeure du doctorat d'État (1961) et le premier ouvrage important de Michel Foucault, qui y étudie les développements de l'idée de folie à travers l'Histoire. C'est la deuxième édition, révisée, de 1972 qui abandonne le titre principal (Folie et déraison) au profit du seul sous-titre.",
+    "url": "https://fr.wikipedia.org/wiki/Histoire_de_la_folie_%C3%A0_l'%C3%A2ge_classique",
+    "revision": "238389580",
+    "timestamp": "2026-08-05T18:10:27Z"
+   }
+  },
+  "works/manufacturing-consent": {
+   "label": "La Fabrication du consentement",
+   "description": "livre d'Edward Herman, Edward Saïd, Noam Chomsky",
+   "wikipedia": {
+    "title": "La Fabrication du consentement",
+    "extract": "La Fabrication du consentement : De la propagande médiatique en démocratie (Manufacturing Consent: The Political Economy of the Mass Media) est un essai coécrit par Edward S. Herman et Noam Chomsky sur l'industrie médiatique aux États-Unis. En français, le livre s'intitule Fabriquer un Consentement : la Gestion Politique des Médias de Masse dans sa deuxième traduction, et La Fabrique de l'Opinion publique : La Politique économique des médias américains dans la traduction de Guy Ducornet.",
+    "url": "https://fr.wikipedia.org/wiki/La_Fabrication_du_consentement",
+    "revision": "241966474",
+    "timestamp": "2026-12-05T09:31:52Z"
+   }
+  },
+  "works/meditations-on-first-philosophy": {
+   "label": "Méditations métaphysiques",
+   "description": "livre de philosophie écrit par Descartes",
+   "wikipedia": {
+    "title": "Méditations métaphysiques",
+    "extract": "Les Méditations métaphysiques (ou Méditations sur la philosophie première) sont une œuvre philosophique de René Descartes, parue pour la première fois en latin en 1641. Du point de vue de l'histoire de la philosophie, elles constituent l'une des expressions les plus influentes du rationalisme classique.",
+    "url": "https://fr.wikipedia.org/wiki/M%C3%A9ditations_m%C3%A9taphysiques",
+    "revision": "240882317",
+    "timestamp": "2026-10-31T11:49:02Z"
+   }
+  },
+  "works/metaphysics-aristotle": {
+   "label": "Métaphysique",
+   "description": "œuvre d'Aristote",
+   "wikipedia": {
+    "title": "Métaphysique (Aristote)",
+    "extract": "La Métaphysique (en grec ancien : τὰ μετὰ τὰ φυσικά) est une des œuvres principales d'Aristote. Il s'agit d'un ensemble de quatorze livres, réunis de manière posthume. Le titre de Métaphysique lui est donné par le bibliothécaire Andronicos de Rhodes, qui a rassemblé et organisé les livres.",
+    "url": "https://fr.wikipedia.org/wiki/M%C3%A9taphysique_(Aristote)",
+    "revision": "240839238",
+    "timestamp": "2026-10-29T21:13:12Z"
+   }
+  },
+  "works/minima-moralia": {
+   "label": "Minima Moralia",
+   "description": "essai de Theodor W. Adorno",
+   "wikipedia": {
+    "title": "Minima Moralia",
+    "extract": "Minima Moralia : réflexions sur la vie mutilée (en allemand : Minima Moralia: Reflexionen aus dem beschädigten Leben) est un livre du philosophe Theodor W. Adorno, rédigé entre 1944 et 1949 et publié en 1951. Dans ce livre, Adorno constitue, à partir de la phénoménologie de la vie quotidienne, une critique du capitalisme en tant que forme de vie. Le titre semble être une allusion à La Grande Morale, ouvrage sur l'éthique supposément attribué à Aristote.",
+    "url": "https://fr.wikipedia.org/wiki/Minima_Moralia",
+    "revision": "208334667",
+    "timestamp": "2023-09-30T22:19:27Z"
+   }
+  },
+  "works/monadology": {
+   "label": "Monadologie",
+   "description": "œuvre de Leibniz, écrite en français en 1714",
+   "wikipedia": {
+    "title": "Monadologie",
+    "extract": "La Monadologie est une œuvre philosophique traitant de métaphysique écrite par le philosophe, mathématicien et savant polymathe allemand Gottfried Wilhelm Leibniz en 1714, en français.",
+    "url": "https://fr.wikipedia.org/wiki/Monadologie",
+    "revision": "242295346",
+    "timestamp": "2026-12-14T09:52:16Z"
+   }
+  },
+  "works/nausea": {
+   "label": "La Nausée",
+   "description": "livre de Jean-Paul Sartre",
+   "wikipedia": {
+    "title": "La Nausée",
+    "extract": "La Nausée est un roman philosophique et partiellement autofictionnel de Jean-Paul Sartre, publié en 1938.",
+    "url": "https://fr.wikipedia.org/wiki/La_Naus%C3%A9e",
+    "revision": "242426679",
+    "timestamp": "2026-12-18T17:30:00Z"
+   }
+  },
+  "works/negative-dialectics": {
+   "label": "Dialectique négative",
+   "description": "essai de Theodor W. Adorno",
+   "wikipedia": {
+    "title": "Dialectique négative",
+    "extract": "Dialectique négative (Negative Dialektik) est un livre du philosophe, musicologue et sociologue allemand Theodor W. Adorno (1903-1969), paru en 1966 aux éditions Suhrkamp. Il a été traduit en français en 1978 par le groupe de traduction du Collège de philosophie et publié par les éditions Payot.",
+    "url": "https://fr.wikipedia.org/wiki/Dialectique_n%C3%A9gative",
+    "revision": "233286350",
+    "timestamp": "2026-02-14T07:03:04Z"
+   }
+  },
+  "works/new-essays-on-human-understanding": {
+   "label": "Nouveaux Essais sur l'entendement humain",
+   "description": "livre de Gottfried Wilhelm Leibniz",
+   "wikipedia": {
+    "title": "Nouveaux Essais sur l'entendement humain",
+    "extract": "Les Nouveaux Essais sur l'entendement humain est un ouvrage de Gottfried Wilhelm Leibniz rédigé en 1704 et publié en 1765. Il s'agit d'une réfutation chapitre par chapitre de l’ouvrage l'Essai sur l'entendement humain (1689) de John Locke. Le texte a la particularité de reprendre en son sein le texte de l'ouvrage de Locke qu'il critique. En effet, Leibniz intègre à son propre texte d'importants passages directement issus de l'Essai en reprenant les cinq livres de celui de Locke.",
+    "url": "https://fr.wikipedia.org/wiki/Nouveaux_Essais_sur_l'entendement_humain",
+    "revision": "240709586",
+    "timestamp": "2026-10-25T17:56:19Z"
+   }
+  },
+  "works/nicomachean-ethics": {
+   "label": "Éthique à Nicomaque",
+   "description": "œuvre d’Aristote",
+   "wikipedia": {
+    "title": "Éthique à Nicomaque",
+    "extract": "L’Éthique à Nicomaque (en grec ancien : Ἠθικὰ Νικομάχεια, Ethiká Nikomácheia) est un ouvrage d'Aristote qui traite de l'éthique, de la politique et de l'économie.",
+    "url": "https://fr.wikipedia.org/wiki/%C3%89thique_%C3%A0_Nicomaque",
+    "revision": "241360611",
+    "timestamp": "2026-11-15T05:14:12Z"
+   }
+  },
+  "works/on-certainty": {
+   "label": "De la certitude",
+   "description": "livre de Ludwig Wittgenstein",
+   "wikipedia": {
+    "title": "De la certitude",
+    "extract": "De la certitude est un recueil d'aphorismes écrit par Ludwig Wittgenstein et publié de façon posthume.",
+    "url": "https://fr.wikipedia.org/wiki/De_la_certitude",
+    "revision": "231998540",
+    "timestamp": "2025-12-31T18:08:54Z"
+   }
+  },
+  "works/on-revolution": {
+   "label": "Essai sur la révolution",
+   "description": "livre de Hannah Arendt",
+   "wikipedia": {
+    "title": "Essai sur la révolution",
+    "extract": "Essai sur la révolution (titre original : On Revolution) est un ouvrage d'Hannah Arendt paru en 1963.",
+    "url": "https://fr.wikipedia.org/wiki/Essai_sur_la_r%C3%A9volution",
+    "revision": "240115503",
+    "timestamp": "2026-10-06T01:30:33Z"
+   }
+  },
+  "works/on-the-fourfold-root": {
+   "label": "De la quadruple racine du principe de raison suffisante",
+   "description": "livre d'Arthur Schopenhauer",
+   "wikipedia": {
+    "title": "De la quadruple racine du principe de raison suffisante",
+    "extract": "De la quadruple racine du principe de raison suffisante (Über die vierfache Wurzel des Satzes vom zureichenden Grunde) est le titre de la thèse de doctorat d’Arthur Schopenhauer publiée en 1813. Le philosophe allemand en donnera une seconde édition remaniée en 1847. Schopenhauer considérait indispensable la lecture de cet ouvrage auquel il renverra toujours ses lecteurs comme le point de départ nécessaire pour une compréhension complète de tout son système. L'ouvrage se compose de 8 chapitres et 52 paragraphes.",
+    "url": "https://fr.wikipedia.org/wiki/De_la_quadruple_racine_du_principe_de_raison_suffisante",
+    "revision": "234876648",
+    "timestamp": "2026-04-06T18:42:24Z"
+   }
+  },
+  "works/on-the-genealogy-of-morality": {
+   "label": "Généalogie de la morale",
+   "description": "livre de Friedrich Nietzsche",
+   "wikipedia": {
+    "title": "Généalogie de la morale",
+    "extract": "La Généalogie de la morale. Un écrit polémique (Zur Genealogie der Moral. Eine Streitschrift) est un essai philosophique de Friedrich Nietzsche publié en 1887. Il suit, complète et éclaire Par-delà le bien et le mal. Nietzsche se donne pour objectif de montrer d'où proviennent les valeurs morales contemporaines et pourquoi nous devrions en changer pour des valeurs plus saines.",
+    "url": "https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9alogie_de_la_morale",
+    "revision": "241306872",
+    "timestamp": "2026-11-13T13:54:15Z"
+   }
+  },
+  "works/on-the-origin-of-species": {
+   "label": "De l'origine des espèces",
+   "description": "ouvrage de Charles Darwin",
+   "wikipedia": {
+    "title": "L'Origine des espèces",
+    "extract": "L'Origine des espèces (On the Origin of Species) est un ouvrage scientifique de Charles Darwin, publié le 24 novembre 1859 pour sa première édition anglaise sous le titre L'origine des espèces au moyen de la sélection naturelle ou la préservation des races favorisées dans la lutte pour la survie. Cet ouvrage est considéré comme le texte fondateur de la théorie de l'évolution.",
+    "url": "https://fr.wikipedia.org/wiki/L'Origine_des_esp%C3%A8ces",
+    "revision": "241754702",
+    "timestamp": "2026-11-28T17:13:53Z"
+   }
+  },
+  "works/one-dimensional-man": {
+   "label": "L'Homme unidimensionnel",
+   "description": "livre de Herbert Marcuse",
+   "wikipedia": {
+    "title": "L'Homme unidimensionnel",
+    "extract": "L'Homme unidimensionnel est un essai de Herbert Marcuse, avec pour sous-titre Essai sur l'idéologie de la société industrielle avancée, publié en anglais en 1964 aux États-Unis puis, traduit de l'anglais par Monique Wittig et l'auteur en français, en 1968 en France.",
+    "url": "https://fr.wikipedia.org/wiki/L'Homme_unidimensionnel",
+    "revision": "213912425",
+    "timestamp": "2024-04-02T19:57:40Z"
+   }
+  },
+  "works/organon": {
+   "label": "Organon",
+   "description": "collection de six textes d'Aristote sur la logique",
+   "wikipedia": {
+    "title": "Organon",
+    "extract": "L'Organon (« outil » ou « instrument » en grec ancien) est le nom scolastique utilisé pour désigner un ensemble de traités, principalement de logique, attribués à Aristote. Le titre d'Organon n'est pas d'Aristote ; il est mentionné pour la première fois par Diogène Laërce. Le fait même d'utiliser le terme d'« instrument » pour désigner les traités logiques d'Aristote n'est pas neutre, mais prend place dans le cadre d'un débat philosophique, les stoïciens affirmant que la logique constitue une part entière de la philosophie, tandis que les péripatéticiens tardifs du Lycée considéraient qu'il ne s'agissait que d'un outil.",
+    "url": "https://fr.wikipedia.org/wiki/Organon",
+    "revision": "242272678",
+    "timestamp": "2026-12-13T18:21:42Z"
+   }
+  },
+  "works/parerga-and-paralipomena": {
+   "label": "Parerga et Paralipomena",
+   "description": "compilations d'essais de Arthur Schopenhauer",
+   "wikipedia": {
+    "title": "Parerga et Paralipomena",
+    "extract": "Les Parerga et Paralipomena (en grec, « Suppléments et Omissions » ou « Accessoires et Restes ») est un recueil d'Arthur Schopenhauer publié en 1851. Écrits dans un style facile d'accès et abordant des sujets souvent familiers, les Parerga et Paralipomena connurent un grand succès et sont à l'origine de la reconnaissance tardive d'Arthur Schopenhauer.",
+    "url": "https://fr.wikipedia.org/wiki/Parerga_et_Paralipomena",
+    "revision": "229161224",
+    "timestamp": "2025-09-22T08:26:49Z"
+   }
+  },
+  "works/phaedo": {
+   "label": "Phédon",
+   "description": "dialogue de Platon",
+   "wikipedia": {
+    "title": "Phédon (Platon)",
+    "extract": "Phédon (en grec : Φαίδων / Phaídōn) est un dialogue de Platon qui raconte la dernière discussion entre Socrate et ses disciples, ainsi que ses dernières paroles avant sa mort. Il s'agit du dernier dialogue de la trilogie portant sur le procès de Socrate et ses suites, avec l'Apologie de Socrate et Criton.",
+    "url": "https://fr.wikipedia.org/wiki/Ph%C3%A9don_(Platon)",
+    "revision": "242586099",
+    "timestamp": "2026-12-22T08:42:50Z"
+   }
+  },
+  "works/philosophical-investigations": {
+   "label": "Investigations philosophiques",
+   "description": "livre de Ludwig Wittgenstein",
+   "wikipedia": {
+    "title": "Investigations philosophiques",
+    "extract": "Investigations philosophiques (Philosophische Untersuchungen) est un ouvrage de Ludwig Wittgenstein, publié à titre posthume en 1953. C'est un des textes de cette époque qui exprime le mieux la pensée du philosophe viennois. C’est aussi un des plus compliqués car il perpétue le laconisme cher à l’auteur et reprend des problématiques de ses anciens ouvrages. Wittgenstein travailla sur ce livre pendant de nombreuses années et il fut « terminé » vers 1949. Avec le Tractatus logico-philosophicus, il est la seconde œuvre majeure de Wittgenstein.",
+    "url": "https://fr.wikipedia.org/wiki/Investigations_philosophiques",
+    "revision": "211591688",
+    "timestamp": "2024-01-17T13:06:14Z"
+   }
+  },
+  "works/politics-aristotle": {
+   "label": "Politique",
+   "description": "œuvre d'Aristote",
+   "wikipedia": {
+    "title": "Politique (Aristote)",
+    "extract": "La Politique, en grec ancien : Πολιτικά / Politiká, ou  Questions de Politique ou Les Politiques, est un ouvrage en huit livres d’Aristote, dans lequel le philosophe grec s'attache à étudier les diverses questions que pose la vie d'une cité-État (en grec, πόλις / pólis). L’ouvrage que nous connaissons sous le titre de la Politique est une synthèse constituée de différentes parties, élaborées peu à peu, avec l’aide de nombreux collaborateurs, et à partir d'une abondante documentation et d’une masse d’observations.",
+    "url": "https://fr.wikipedia.org/wiki/Politique_(Aristote)",
+    "revision": "237673944",
+    "timestamp": "2026-07-09T04:32:07Z"
+   }
+  },
+  "works/principia-mathematica": {
+   "label": "Principia Mathematica",
+   "description": "séries de trois tomes de Alfred North Whitehead, Bertrand Russell",
+   "wikipedia": {
+    "title": "Principia Mathematica",
+    "extract": "Les Principia Mathematica sont une œuvre en trois volumes d'Alfred North Whitehead et Bertrand Russell, publiés en 1910-1913. Cette œuvre a pour sujet les fondements des mathématiques. Avec en particulier l'idéographie de Gottlob Frege, c'est un ouvrage fondamental, dans la mesure où il participe de façon décisive à la naissance de la logique moderne.",
+    "url": "https://fr.wikipedia.org/wiki/Principia_Mathematica",
+    "revision": "241731209",
+    "timestamp": "2026-11-27T17:20:41Z"
+   }
+  },
+  "works/principles-of-philosophy": {
+   "label": "Les Principes de la philosophie",
+   "description": "livre de René Descartes",
+   "wikipedia": {
+    "title": "Les Principes de la philosophie",
+    "extract": "Les Principes de la philosophie (en latin : Principia philosophiae) est une œuvre philosophique de René Descartes (1596-1650) en 1644, originellement écrite en langue latine. L'objectif poursuivi par Descartes est, selon lui, de « donner des fondements rigoureux à la philosophie ».",
+    "url": "https://fr.wikipedia.org/wiki/Les_Principes_de_la_philosophie",
+    "revision": "242312503",
+    "timestamp": "2026-12-14T20:35:59Z"
+   }
+  },
+  "works/process-and-reality": {
+   "label": "Procès et réalité",
+   "description": "livre d'Alfred North Whitehead",
+   "wikipedia": {
+    "title": "Procès et réalité",
+    "extract": "Procès et réalité : Essai de cosmologie est une œuvre du philosophe et mathématicien britannique Alfred North Whitehead parue en 1929, traduite de l'anglais chez Gallimard par Daniel Charles, Maurice Élie, Michel Fuchs, Jean-Luc Gautero, Dominique Janicaud, Robert Sasso et Arnaud Villani, et rééditée en 1995 dans la collection « Bibliothèque de philosophie ». Il s'agit d'une version largement remaniée des conférences que Whitehead donna aux « Gifford Lectures » d'Édimbourg en 1927-1928, sous le titre original Le Concept d'organisme.",
+    "url": "https://fr.wikipedia.org/wiki/Proc%C3%A8s_et_r%C3%A9alit%C3%A9",
+    "revision": "237098227",
+    "timestamp": "2026-06-16T12:49:36Z"
+   }
+  },
+  "works/pyrrhus-and-cineas": {
+   "label": "Pyrrhus et Cinéas",
+   "description": "livre de Simone de Beauvoir",
+   "wikipedia": {
+    "title": "Pyrrhus et Cinéas",
+    "extract": "Pyrrhus et Cinéas est un essai philosophique de Simone de Beauvoir publié le 15 novembre 1944 aux éditions Gallimard.",
+    "url": "https://fr.wikipedia.org/wiki/Pyrrhus_et_Cin%C3%A9as",
+    "revision": "217801421",
+    "timestamp": "2024-08-19T09:02:52Z"
+   }
+  },
+  "works/reason-and-revolution": {
+   "label": "Raison et révolution",
+   "description": "livre de Herbert Marcuse"
+  },
+  "works/science-and-the-modern-world": {},
+  "works/science-of-logic": {
+   "label": "La Science de la logique",
+   "description": "livre de Georg Wilhelm Friedrich Hegel",
+   "wikipedia": {
+    "title": "La Science de la logique",
+    "extract": "La Science de la logique (Wissenschaft der Logik) (1812-1816 et 1832) de Hegel est l'une des quatre œuvres systématiques publiées du vivant du philosophe, où il traite des catégories fondamentales de la pensée. Elle est aussi appelée Grande Logique en rapport avec la version abrégée, connue sous le nom de Petite Logique qui constitue la première partie de son Encyclopédie.",
+    "url": "https://fr.wikipedia.org/wiki/La_Science_de_la_logique",
+    "revision": "237098236",
+    "timestamp": "2026-06-16T12:50:11Z"
+   }
+  },
+  "works/she-came-to-stay": {
+   "label": "L'Invitée",
+   "description": "Force romancière d'une romancière",
+   "wikipedia": {
+    "title": "L'Invitée (roman)",
+    "extract": "L'Invitée est le premier roman de Simone de Beauvoir, publié en 1943 aux éditions Gallimard. Il est inspiré de l'histoire du ménage à trois constitué de Jean-Paul Sartre, Simone de Beauvoir et Olga Kosakiewicz.",
+    "url": "https://fr.wikipedia.org/wiki/L'Invit%C3%A9e_(roman)",
+    "revision": "239808947",
+    "timestamp": "2026-09-25T18:16:10Z"
+   }
+  },
+  "works/some-thoughts-concerning-education": {
+   "label": "Pensées sur l'éducation",
+   "description": "livre de John Locke",
+   "wikipedia": {
+    "title": "Pensées sur l'éducation",
+    "extract": "Pensées sur l'éducation, également connu sous le titre Quelques pensées sur l'éducation (Titre original : Some Thoughts Concerning Education), est un traité d'éducation écrit en 1693 par le philosophe britannique John Locke. Durant plus d'un siècle, il constitue le travail philosophique sur l'éducation le plus important d'Angleterre et est traduit dans la plupart des langues européennes durant le XVIIIe siècle. La plupart des auteurs européens plus contemporains, dont Jean-Jacques Rousseau, ayant écrit sur le sujet ont par ailleurs reconnu son influence.",
+    "url": "https://fr.wikipedia.org/wiki/Pens%C3%A9es_sur_l'%C3%A9ducation",
+    "revision": "240638674",
+    "timestamp": "2026-10-23T13:27:14Z"
+   }
+  },
+  "works/symposium-plato": {
+   "label": "Le Banquet",
+   "description": "dialogue du philosophe grec Platon",
+   "wikipedia": {
+    "title": "Le Banquet (Platon)",
+    "extract": "Le Banquet (en grec ancien Συμπόσιον, Sumpósion) est un texte de Platon écrit aux environs de 380 av. J.-C. Il est constitué principalement d’une série de discours portant sur la nature et les qualités d’Éros, dieu du Désir. Tò sumpósion en grec est traduit traditionnellement par Le Banquet, terme désignant une réception, une fête mondaine.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Banquet_(Platon)",
+    "revision": "241078083",
+    "timestamp": "2026-11-06T13:01:12Z"
+   }
+  },
+  "works/syntactic-structures": {
+   "label": "Structures Syntaxiques",
+   "description": "livre de Noam Chomsky"
+  },
+  "works/the-birth-of-tragedy": {
+   "label": "La Naissance de la tragédie",
+   "description": "livre de Friedrich Nietzsche",
+   "wikipedia": {
+    "title": "La Naissance de la tragédie",
+    "extract": "La Naissance de la tragédie à partir de l’esprit de la musique (Die Geburt der Tragödie aus dem Geiste der Musik) est une œuvre du philosophe allemand Friedrich Nietzsche, qu’il publia en 1872 à l’âge de 28 ans. Elle fut rééditée en 1886, sous le titre de La Naissance de la tragédie, ou Hellénisme et Pessimisme (Die Geburt der Tragödie, Oder: Griechentum und Pessimismus).",
+    "url": "https://fr.wikipedia.org/wiki/La_Naissance_de_la_trag%C3%A9die",
+    "revision": "240273273",
+    "timestamp": "2026-10-11T12:28:51Z"
+   }
+  },
+  "works/the-communist-manifesto": {
+   "label": "Manifeste du Parti communiste",
+   "description": "essai politico-philosophique de Karl Marx et Friedrich Engels",
+   "wikipedia": {
+    "title": "Manifeste du parti communiste",
+    "extract": "Le Manifeste du parti communiste (en allemand : Manifest der Kommunistischen Partei) est un essai politico-philosophique commandé par la Ligue des communistes (ancienne Ligue des justes), et rédigé en allemand par Karl Marx (qui intègre dans le texte certains passages écrits antérieurement par Friedrich Engels).",
+    "url": "https://fr.wikipedia.org/wiki/Manifeste_du_parti_communiste",
+    "revision": "242102570",
+    "timestamp": "2026-12-09T11:37:28Z"
+   }
+  },
+  "works/the-concept-of-anxiety": {
+   "label": "Le concept de l'angoisse",
+   "description": "livre de Søren Kierkegaard",
+   "wikipedia": {
+    "title": "Du concept d’angoisse",
+    "extract": "Du concept d'angoisse (du Danois: Begrebet Angest) est un livre philosophique écrit par le philosophe Danois Søren Kierkegaard en 1844.",
+    "url": "https://fr.wikipedia.org/wiki/Du_concept_d%E2%80%99angoisse",
+    "revision": "225468849",
+    "timestamp": "2025-05-07T17:18:00Z"
+   }
+  },
+  "works/the-concept-of-nature": {},
+  "works/the-crisis-of-european-sciences": {
+   "label": "La Crise des sciences européennes et la phénoménologie transcendantale",
+   "description": "livre d'Edmund Husserl",
+   "wikipedia": {
+    "title": "La Crise des sciences européennes et la phénoménologie transcendantale",
+    "extract": "La Crise des sciences européennes et la phénoménologie transcendantale est un texte d'Edmund Husserl issu du volume VI des Husserliana publié en 1954, soit seize ans après la mort du philosophe. Le manuscrit de départ remonte aux années 1935-1936. Ce texte est composé de deux écrits d'importance inégale, le texte principal et des textes complémentaires. Le traducteur français Gérard Granel y voit une troisième étape dans l'évolution de la pensée du philosophe et son véritable testament.",
+    "url": "https://fr.wikipedia.org/wiki/La_Crise_des_sciences_europ%C3%A9ennes_et_la_ph%C3%A9nom%C3%A9nologie_transcendantale",
+    "revision": "241281370",
+    "timestamp": "2026-11-12T16:06:21Z"
+   }
+  },
+  "works/the-descent-of-man": {
+   "label": "La Filiation de l'homme et la sélection liée au sexe",
+   "description": "livre de Charles Darwin",
+   "wikipedia": {
+    "title": "La Filiation de l'homme et la sélection liée au sexe",
+    "extract": "La Filiation de l'homme et la sélection liée au sexe (The Descent of Man, and Selection in Relation to Sex) est un livre du naturaliste britannique Charles Darwin, publié en 1871 et traitant de l'application de la théorie de l'évolution, notamment à l'espèce humaine.",
+    "url": "https://fr.wikipedia.org/wiki/La_Filiation_de_l'homme_et_la_s%C3%A9lection_li%C3%A9e_au_sexe",
+    "revision": "231120866",
+    "timestamp": "2025-12-02T13:09:48Z"
+   }
+  },
+  "works/the-ego-and-the-id": {
+   "label": "Le Moi et le Ça",
+   "description": "ouvrage sur la psychanalyse, publié par Sigmund Freud en 1923",
+   "wikipedia": {
+    "title": "Le Moi et le Ça",
+    "extract": "Le Moi et le Ça (Titre original : Das Ich und das Es) est un ouvrage publié par Sigmund Freud en 1923. Il s'agit du troisième ouvrage qui fait partie du profond remaniement théorique de la deuxième topique avec Au-delà du principe de plaisir et Psychologie des masses et analyse du moi.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Moi_et_le_%C3%87a",
+    "revision": "203662287",
+    "timestamp": "2023-04-25T10:13:39Z"
+   }
+  },
+  "works/the-ethics-of-ambiguity": {
+   "label": "Pour une morale de l'ambiguïté",
+   "description": "livre de Simone de Beauvoir",
+   "wikipedia": {
+    "title": "Pour une morale de l'ambiguïté",
+    "extract": "Pour une morale de l'ambiguïté est un essai de Simone de Beauvoir publié le 18 novembre 1947 aux éditions Gallimard.",
+    "url": "https://fr.wikipedia.org/wiki/Pour_une_morale_de_l'ambigu%C3%AFt%C3%A9",
+    "revision": "216190188",
+    "timestamp": "2024-06-23T14:39:53Z"
+   }
+  },
+  "works/the-expression-of-the-emotions-in-man-and-animals": {
+   "label": "L'Expression des émotions chez l'homme et les animaux",
+   "description": "livre de Charles Darwin",
+   "wikipedia": {
+    "title": "L'Expression des émotions chez l'homme et les animaux",
+    "extract": "L'Expression des émotions chez l'homme et les animaux (titre original : The Expression of the Emotions in Man and Animals) est un livre du naturaliste anglais Charles Darwin publié en 1872, sur la façon dont les animaux et les humains expriment et signalent aux autres leurs émotions. Avec son autre ouvrage, La Filiation de l'homme et la sélection liée au sexe, ce livre fait partie de la tentative de Darwin de poser des questions sur les origines et la psychologie de l'Homme tout en utilisant sa théorie de l'évolution des espèces grâce au processus de sélection naturelle.",
+    "url": "https://fr.wikipedia.org/wiki/L'Expression_des_%C3%A9motions_chez_l'homme_et_les_animaux",
+    "revision": "230090773",
+    "timestamp": "2025-10-26T15:17:11Z"
+   }
+  },
+  "works/the-gay-science": {
+   "label": "Le Gai Savoir",
+   "description": "livre de Friedrich Nietzsche",
+   "wikipedia": {
+    "title": "Le Gai Savoir",
+    "extract": "Le Gai Savoir est un ouvrage de Friedrich Nietzsche, publié en 1882, sous le titre original Die fröhliche Wissenschaft, la gaya scienza. Le titre fait référence aux troubadours, l'expression Gai Saber de laquelle dérive la gaya scienza étant une façon de dénommer en occitan l'art de composer des poésies lyriques. L'expression (« gai sçavoir ») fut très tôt reprise dans la littérature, par Rabelais dans Gargantua et Pantagruel.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Gai_Savoir",
+    "revision": "242620130",
+    "timestamp": "2026-12-23T10:50:12Z"
+   }
+  },
+  "works/the-german-ideology": {
+   "label": "L'Idéologie allemande",
+   "description": "livre de Karl Marx et Friedrich Engels",
+   "wikipedia": {
+    "title": "L'Idéologie allemande",
+    "extract": "L'Idéologie allemande (titre original: “Die deutsche Ideologie”) est une œuvre posthume de Karl Marx, Friedrich Engels et Joseph Weydemeyer, qu'ils rédigèrent en collaboration entre le printemps 1845 et la fin 1846, et publiée pour la première fois en 1932. Il s'agit d'une critique par Marx des jeunes hégéliens, en particulier de Max Stirner, et d'un exposé du matérialisme historique. Un deuxième tome, écrit principalement par Engels, est dirigé contre le socialisme « vrai », tendance politique de l'époque.",
+    "url": "https://fr.wikipedia.org/wiki/L'Id%C3%A9ologie_allemande",
+    "revision": "241417932",
+    "timestamp": "2026-11-16T22:35:31Z"
+   }
+  },
+  "works/the-history-of-sexuality": {
+   "label": "Histoire de la sexualité",
+   "description": "ouvrage de Michel Foucault",
+   "wikipedia": {
+    "title": "Histoire de la sexualité",
+    "extract": "Histoire de la sexualité est un ouvrage du philosophe français Michel Foucault (1926-1984) initialement paru en trois tomes aux Éditions Gallimard, entre 1976 et 1984.",
+    "url": "https://fr.wikipedia.org/wiki/Histoire_de_la_sexualit%C3%A9",
+    "revision": "237890796",
+    "timestamp": "2026-07-17T12:50:25Z"
+   }
+  },
+  "works/the-human-condition": {
+   "label": "Condition de l'homme moderne",
+   "description": "livre de Hannah Arendt",
+   "wikipedia": {
+    "title": "Condition de l'homme moderne",
+    "extract": "Condition de l’homme moderne est un ouvrage d’Hannah Arendt paru en 1958 en anglais sous le titre The Human Condition.",
+    "url": "https://fr.wikipedia.org/wiki/Condition_de_l'homme_moderne",
+    "revision": "238178078",
+    "timestamp": "2026-07-28T16:02:52Z"
+   }
+  },
+  "works/the-interpretation-of-dreams": {
+   "label": "L'Interprétation des rêves",
+   "description": "livre de Sigmund Freud",
+   "wikipedia": {
+    "title": "L'Interprétation du rêve",
+    "extract": "L'Interprétation du rêve (Die Traumdeutung) ou L'Interprétation des rêves est un ouvrage de Sigmund Freud publié fin 1899, mais daté par l'éditeur de 1900.",
+    "url": "https://fr.wikipedia.org/wiki/L'Interpr%C3%A9tation_du_r%C3%AAve",
+    "revision": "241982588",
+    "timestamp": "2026-12-05T18:46:49Z"
+   }
+  },
+  "works/the-logic-of-scientific-discovery": {
+   "label": "La Logique de la découverte scientifique",
+   "description": "livre de Karl Popper",
+   "wikipedia": {
+    "title": "La Logique de la découverte scientifique",
+    "extract": "La Logique de la découverte scientifique (en allemand : Logik der Forschung. Zur Erkenntnistheorie der modernen Naturwissenschaft) est un ouvrage d'épistémologie de Karl Popper, paru en 1934.",
+    "url": "https://fr.wikipedia.org/wiki/La_Logique_de_la_d%C3%A9couverte_scientifique",
+    "revision": "242520253",
+    "timestamp": "2026-12-20T13:14:30Z"
+   }
+  },
+  "works/the-mandarins": {
+   "label": "Les Mandarins",
+   "description": "livre de Simone de Beauvoir",
+   "wikipedia": {
+    "title": "Les Mandarins",
+    "extract": "Les Mandarins est un roman de Simone de Beauvoir publié le 21 octobre 1954 aux éditions Gallimard et ayant obtenu le prix Goncourt la même année. Il est dédié à Nelson Algren, un écrivain communiste américain avec lequel Beauvoir entretenait une intense relation depuis 1947, lorsqu'ils se sont rencontrés à Chicago.",
+    "url": "https://fr.wikipedia.org/wiki/Les_Mandarins",
+    "revision": "233716212",
+    "timestamp": "2026-03-01T08:33:45Z"
+   }
+  },
+  "works/the-myth-of-sisyphus": {
+   "label": "Le Mythe de Sisyphe",
+   "description": "ouvrage d'Albert Camus",
+   "wikipedia": {
+    "title": "Le Mythe de Sisyphe",
+    "extract": "Le Mythe de Sisyphe est un essai d'Albert Camus publié en 1942. Il fait partie du « cycle de l'absurde » avec L'Étranger (roman, 1942), Caligula (pièce de théâtre, 1944) et Le Malentendu (pièce de théâtre, 1944).",
+    "url": "https://fr.wikipedia.org/wiki/Le_Mythe_de_Sisyphe",
+    "revision": "242006989",
+    "timestamp": "2026-12-06T14:09:21Z"
+   }
+  },
+  "works/the-open-society-and-its-enemies": {
+   "label": "La Société ouverte et ses ennemis",
+   "description": "livre de Karl Popper",
+   "wikipedia": {
+    "title": "La Société ouverte et ses ennemis",
+    "extract": "La Société ouverte et ses ennemis (en anglais : The Open Society and Its Enemies) est un ouvrage de philosophie politique écrit par Karl Popper. Il développe une critique de l'historicisme et analyse les écrits de Platon, de Hegel et de Marx comme précurseurs des totalitarismes du XXe siècle. Il s'agit d'un classique de la philosophie politique.",
+    "url": "https://fr.wikipedia.org/wiki/La_Soci%C3%A9t%C3%A9_ouverte_et_ses_ennemis",
+    "revision": "240828016",
+    "timestamp": "2026-10-29T13:42:38Z"
+   }
+  },
+  "works/the-order-of-things": {
+   "label": "Les Mots et les Choses",
+   "description": "livre de Michel Foucault",
+   "wikipedia": {
+    "title": "Les Mots et les Choses",
+    "extract": "Les Mots et les Choses (sous-titré Une archéologie des sciences humaines) est un essai de Michel Foucault, publié aux éditions Gallimard en 1966. Avec L'Archéologie du savoir, c'est dans cet ouvrage que Foucault développe la notion d'« épistémè ».",
+    "url": "https://fr.wikipedia.org/wiki/Les_Mots_et_les_Choses",
+    "revision": "241785643",
+    "timestamp": "2026-11-29T20:28:11Z"
+   }
+  },
+  "works/the-origins-of-totalitarianism": {
+   "label": "Les Origines du totalitarisme",
+   "description": "livre d'Hannah Arendt",
+   "wikipedia": {
+    "title": "Les Origines du totalitarisme",
+    "extract": "Les Origines du totalitarisme (titre original : en anglais : The Origins of Totalitarianism) est un ouvrage d’Hannah Arendt dont la première édition fut publiée en 1951.",
+    "url": "https://fr.wikipedia.org/wiki/Les_Origines_du_totalitarisme",
+    "revision": "239115296",
+    "timestamp": "2026-08-31T19:07:27Z"
+   }
+  },
+  "works/the-phenomenology-of-spirit": {
+   "label": "Phénoménologie de l'esprit",
+   "description": "livre de Georg Wilhelm Friedrich Hegel",
+   "wikipedia": {
+    "title": "Phénoménologie de l'esprit",
+    "extract": "La Phénoménologie de l’Esprit (Phänomenologie des Geistes) est une œuvre écrite par l'idéaliste allemand Hegel parue en 1806-1807 au nombre 750 exemplaires. Le titre de l’édition de 1807 est Système de la science, Première partie, la Phénoménologie de l’esprit. Un autre intertitre de Hegel est : Première partie : Science de l’expérience de la conscience. Le dessein de La Phénoménologie, tel que mentionné dans sa préface, est d'« appréhender et exprimer le vrai non comme substance, mais précisément comme sujet ».",
+    "url": "https://fr.wikipedia.org/wiki/Ph%C3%A9nom%C3%A9nologie_de_l'esprit",
+    "revision": "242063292",
+    "timestamp": "2026-12-08T08:25:50Z"
+   }
+  },
+  "works/the-plague": {
+   "label": "La Peste",
+   "description": "roman d'Albert Camus publié en 1947",
+   "wikipedia": {
+    "title": "La Peste",
+    "extract": "La Peste est un roman d'Albert Camus, publié en 1947.",
+    "url": "https://fr.wikipedia.org/wiki/La_Peste",
+    "revision": "242154753",
+    "timestamp": "2026-12-10T20:25:18Z"
+   }
+  },
+  "works/the-poverty-of-historicism": {
+   "label": "Misère de l'historicisme",
+   "description": "livre de Karl Popper"
+  },
+  "works/the-principles-of-mathematics": {
+   "label": "The Principles of Mathematics",
+   "description": "livre de Bertrand Russell",
+   "wikipedia": {
+    "title": "The Principles of Mathematics",
+    "extract": "The Principles of Mathematics (Les Principes des Mathématiques) est un livre publié par Bertrand Russell en 1903. Il y a présenté son célèbre paradoxe et y a soutenu la thèse que les mathématiques et la logique sont identiques.",
+    "url": "https://fr.wikipedia.org/wiki/The_Principles_of_Mathematics",
+    "revision": "237098358",
+    "timestamp": "2026-06-16T12:57:09Z"
+   }
+  },
+  "works/the-problems-of-philosophy": {
+   "label": "Problèmes de philosophie",
+   "description": "livre de Bertrand Russell",
+   "wikipedia": {
+    "title": "Problèmes de philosophie",
+    "extract": "Problèmes de philosophie est un livre écrit par Bertrand Russell, publié en 1912.",
+    "url": "https://fr.wikipedia.org/wiki/Probl%C3%A8mes_de_philosophie",
+    "revision": "238956871",
+    "timestamp": "2026-08-26T06:43:25Z"
+   }
+  },
+  "works/the-rebel": {
+   "label": "L'Homme révolté",
+   "description": "livre d'Albert Camus",
+   "wikipedia": {
+    "title": "L'Homme révolté",
+    "extract": "L'Homme révolté est un essai rédigé par Albert Camus et publié en 1951. Il fait suite à son exploration de la « négation » notamment avec  Le Mythe de Sisyphe qui traitait principalement du caractère absurde de l'existence à travers le thème du suicide. Avec L'Homme révolté, Camus se concentre au contraire sur le positif et le dépassement de l'absurde.",
+    "url": "https://fr.wikipedia.org/wiki/L'Homme_r%C3%A9volt%C3%A9",
+    "revision": "240313642",
+    "timestamp": "2026-10-12T19:07:42Z"
+   }
+  },
+  "works/the-republic": {
+   "label": "La République",
+   "description": "dialogue de Platon",
+   "wikipedia": {
+    "title": "La République",
+    "extract": "La République (en grec Περὶ τῆς πολιτείας / Perì tès politeías, « à propos de la Cité / de l'État » ou Πολιτεία / politeía, « La Cité/L'État ») est un des dialogues de Platon, qui porte principalement sur la vertu individuelle de justice et la justice dans la Cité.",
+    "url": "https://fr.wikipedia.org/wiki/La_R%C3%A9publique",
+    "revision": "240450006",
+    "timestamp": "2026-10-17T08:37:11Z"
+   }
+  },
+  "works/the-revolt-of-the-masses": {
+   "label": "La Révolte des masses",
+   "wikipedia": {
+    "title": "La Révolte des masses",
+    "extract": "La Révolte des masses, essai publié en 1929, est l'œuvre maîtresse du philosophe espagnol José Ortega y Gasset.",
+    "url": "https://fr.wikipedia.org/wiki/La_R%C3%A9volte_des_masses",
+    "revision": "220859362",
+    "timestamp": "2024-12-04T13:31:28Z"
+   }
+  },
+  "works/the-second-sex": {
+   "label": "Le Deuxième Sexe",
+   "description": "Essai par Simone de Beauvoir (1949)",
+   "wikipedia": {
+    "title": "Le Deuxième Sexe",
+    "extract": "Le Deuxième Sexe est un essai de Simone de Beauvoir, paru en 1949.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Deuxi%C3%A8me_Sexe",
+    "revision": "241364071",
+    "timestamp": "2026-11-15T08:30:56Z"
+   }
+  },
+  "works/the-sickness-unto-death": {
+   "label": "La Maladie à la mort",
+   "description": "livre de Søren Kierkegaard"
+  },
+  "works/the-stranger": {
+   "label": "L'Étranger",
+   "description": "roman d’Albert Camus",
+   "wikipedia": {
+    "title": "L'Étranger",
+    "extract": "L'Étranger est le premier roman publié d'Albert Camus, paru en 1942. Après les premières esquisses de 1938, le roman prend vraiment forme dans les premiers mois de 1940 et est travaillé par Camus jusqu’en 1941. Il prend place dans la tétralogie que Camus nomme « cycle de l'absurde » qui décrit les fondements de la philosophie camusienne : l'absurde. Cette tétralogie comprend également l'essai Le Mythe de Sisyphe ainsi que les pièces de théâtre Caligula et Le Malentendu.",
+    "url": "https://fr.wikipedia.org/wiki/L'%C3%89tranger",
+    "revision": "242458809",
+    "timestamp": "2026-12-19T15:12:24Z"
+   }
+  },
+  "works/the-voyage-of-the-beagle": {
+   "label": "Le Voyage du Beagle",
+   "description": "livre de Charles Darwin",
+   "wikipedia": {
+    "title": "Le Voyage du Beagle",
+    "extract": "Le Voyage du Beagle (The Voyage of the Beagle) est le titre le plus couramment donné au livre de Charles Darwin, publié en 1839 sous le titre Journal et Remarques (Journal and Remarks) et qui lui valut la célébrité ainsi que le respect de ses pairs.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Voyage_du_Beagle",
+    "revision": "235325557",
+    "timestamp": "2026-04-18T22:56:35Z"
+   }
+  },
+  "works/the-world-as-will-and-representation": {
+   "label": "Le Monde comme Volonté et comme Représentation",
+   "description": "œuvre principale du philosophe allemand Arthur Schopenhauer",
+   "wikipedia": {
+    "title": "Le Monde comme volonté et comme représentation",
+    "extract": "Le Monde comme volonté et comme représentation (Die Welt als Wille und Vorstellung) est l'œuvre principale du philosophe allemand Arthur Schopenhauer, publiée pour la première fois chez Brockhaus à Leipzig en 1819.",
+    "url": "https://fr.wikipedia.org/wiki/Le_Monde_comme_volont%C3%A9_et_comme_repr%C3%A9sentation",
+    "revision": "241042998",
+    "timestamp": "2026-11-05T11:47:14Z"
+   }
+  },
+  "works/theodicy": {
+   "label": "Essais de Théodicée",
+   "description": "livre de Gottfried Wilhelm Leibniz",
+   "wikipedia": {
+    "title": "Essais de Théodicée",
+    "extract": "Les Essais de Théodicée sur la bonté de Dieu, la liberté de l'homme et l'origine du mal, ou plus simplement Essais de Théodicée voire Théodicée forment un livre traitant de théologie, écrit par le philosophe et savant polymathe allemand Gottfried Wilhelm Leibniz et paru en 1710, qui tente de résoudre le problème du mal par le concept de meilleur des mondes possibles. Son explication sera raillée par Voltaire dans son conte philosophique Candide.",
+    "url": "https://fr.wikipedia.org/wiki/Essais_de_Th%C3%A9odic%C3%A9e",
+    "revision": "236847516",
+    "timestamp": "2026-06-07T11:29:41Z"
+   }
+  },
+  "works/theologico-political-treatise": {
+   "label": "Traité théologico-politique",
+   "description": "ouvrage philosophique en latin de Baruch Spinoza (1670)",
+   "wikipedia": {
+    "title": "Traité théologico-politique",
+    "extract": "Le Traité théologico-politique (Tractatus theologico-politicus) ou Traité des autorités théologique et politique (avec le sous-titre :  contenant Plusieurs dissertations qui montrent que la liberté de philosopher non seulement peut être accordée sans dommage pour la piété et la paix de la république, mais aussi qu'on ne peut l'ôter sans ôter en même temps la paix de la république et la piété), souvent abrégé en TTP, est l'un des deux seuls ouvrages que Spinoza publie de son vivant (en 1670), le second étant les Principes de la philosophie de Descartes, en 1663.",
+    "url": "https://fr.wikipedia.org/wiki/Trait%C3%A9_th%C3%A9ologico-politique",
+    "revision": "242605927",
+    "timestamp": "2026-12-22T20:55:41Z"
+   }
+  },
+  "works/thus-spoke-zarathustra": {
+   "label": "Ainsi parlait Zarathoustra",
+   "description": "œuvre de Friedrich Nietzsche",
+   "wikipedia": {
+    "title": "Ainsi parlait Zarathoustra",
+    "extract": "Ainsi parlait Zarathoustra ou Ainsi parla Zarathoustra, sous-titré « Un livre pour tous et pour personne » (en allemand : Also sprach Zarathustra. Ein Buch für Alle und Keinen), est un poème philosophique de Friedrich Nietzsche, publié en quatre volumes entre 1883 et 1885.",
+    "url": "https://fr.wikipedia.org/wiki/Ainsi_parlait_Zarathoustra",
+    "revision": "241041070",
+    "timestamp": "2026-11-05T10:36:12Z"
+   }
+  },
+  "works/totem-and-taboo": {
+   "label": "Totem et Tabou",
+   "description": "livre de Sigmund Freud",
+   "wikipedia": {
+    "title": "Totem et Tabou",
+    "extract": "Totem et Tabou est un ouvrage de Sigmund Freud publié en 1913 sous le titre original allemand de Totem und Tabu.",
+    "url": "https://fr.wikipedia.org/wiki/Totem_et_Tabou",
+    "revision": "236083816",
+    "timestamp": "2026-05-11T02:15:50Z"
+   }
+  },
+  "works/tractatus-logico-philosophicus": {
+   "label": "Tractatus logico-philosophicus",
+   "description": "livre de Ludwig Wittgenstein",
+   "wikipedia": {
+    "title": "Tractatus logico-philosophicus",
+    "extract": "Le Tractatus logico-philosophicus est une œuvre de Ludwig Wittgenstein, d'abord publiée en allemand, sous le titre Logisch-Philosophische Abhandlung en 1921, puis en anglais un an plus tard avec le titre latin actuel, sur les suggestions de George Edward Moore. Avec Investigations philosophiques, ce texte est l’une des pièces majeures de la philosophie de Wittgenstein ; il est inspiré par un logicisme anti-psychologiste, une position que Wittgenstein abandonne par la suite.",
+    "url": "https://fr.wikipedia.org/wiki/Tractatus_logico-philosophicus",
+    "revision": "240220638",
+    "timestamp": "2026-10-09T17:12:47Z"
+   }
+  },
+  "works/two-treatises-of-government": {
+   "label": "Traité du gouvernement civil",
+   "description": "livre de John Locke",
+   "wikipedia": {
+    "title": "Traité du gouvernement civil",
+    "extract": "Le Traité du gouvernement civil (Two Treatises of Government en anglais) est un essai philosophique rédigé par le philosophe anglais John Locke, publié en 1690, consacré à l’origine, à la légitimité et aux problèmes posés par tout gouvernement politique.",
+    "url": "https://fr.wikipedia.org/wiki/Trait%C3%A9_du_gouvernement_civil",
+    "revision": "240902684",
+    "timestamp": "2026-11-01T04:20:27Z"
+   }
+  }
+ }
+}

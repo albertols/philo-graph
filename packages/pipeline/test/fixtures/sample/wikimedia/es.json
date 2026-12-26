@@ -1,0 +1,24 @@
+{
+  "language": "es",
+  "licence": "CC BY-SA 4.0",
+  "entities": {
+    "thinkers/hume": {
+      "label": "David Hume",
+      "description": "filósofo escocés",
+      "wikipedia": {
+        "title": "David Hume",
+        "extract": "David Hume fue un filósofo escocés.",
+        "url": "https://es.wikipedia.org/wiki/David_Hume",
+        "revision": "2001"
+      }
+    },
+    "thinkers/kant": {
+      "label": "Immanuel Kant",
+      "description": "filósofo alemán"
+    },
+    "works/critique-of-pure-reason": {
+      "label": "Crítica de la razón pura",
+      "description": "obra de Immanuel Kant"
+    }
+  }
+}

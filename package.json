@@ -1,6 +1,6 @@
 {
   "name": "philo-graph",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "An e-learning platform for philosophy built around an explorable knowledge graph.",
@@ -11,7 +11,7 @@
   },
   "scripts": {
     "start": "node scripts/start.ts",
-    "dev": "pnpm --filter @philo-graph/web dev",
+    "dev": "node scripts/dev.ts",
     "build": "pnpm --filter @philo-graph/web build",
     "gates": "node scripts/gates.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
@@ -23,6 +23,10 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.12",
     "@types/node": "^22.20.8",
+    "@types/pngjs": "6.0.5",
+    "gifenc": "1.0.3",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   }

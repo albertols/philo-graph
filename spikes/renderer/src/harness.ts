@@ -35,6 +35,25 @@ export interface Adapter {
    * change. Only used before labels are counted or a screenshot is taken, never in a timed run.
    */
   refreshLabels?(): void | Promise<void>;
+  /**
+   * Optional: for a candidate whose content arrives after the first frame (pictures). Resolves
+   * at the end of the first frame that drew all of it, and rejects when a part can not arrive.
+   */
+  contentDrawn?(): Promise<ContentReport>;
+}
+
+/** What a candidate reports about content that arrived after the first frame. */
+export interface ContentReport {
+  wanted: number;
+  drawn: number;
+  failed: number;
+  /** How many times the library built its atlas again while the content arrived. */
+  atlasUpdates: number;
+  atlasTextures: { width: number; height: number }[];
+  /** RGBA bytes of all atlas textures, without their mipmaps, in MB. */
+  atlasMB: number;
+  /** performance.now() at the end of the frame that drew all of it. */
+  at: number;
 }
 
 interface DrawStats {
@@ -282,7 +301,32 @@ export function startBench(adapter: Adapter | null): void {
         const drawCallsUntilFirstFrame = draw.calls;
         await gpuSync();
         firstFrameMs = performance.now() - t0;
-        return { firstFrameMs, commitMs, mountMs, framesWaited, drawCallsUntilFirstFrame };
+        const first = { firstFrameMs, commitMs, mountMs, framesWaited, drawCallsUntilFirstFrame };
+        if (!adapter.contentDrawn) return first;
+        // A second moment, for content that arrives after the first frame: the end of the frame
+        // that drew all of it, after a GPU sync. The longest gap between two animation frames
+        // on the way there shows what the reader feels while the content arrives.
+        let watching = true;
+        let previous = 0;
+        let longestFrameMs = 0;
+        const watch = (ts: number) => {
+          if (!watching) return;
+          if (previous > 0 && ts - previous > longestFrameMs) longestFrameMs = ts - previous;
+          previous = ts;
+          requestAnimationFrame(watch);
+        };
+        requestAnimationFrame(watch);
+        try {
+          const content = await adapter.contentDrawn();
+          await gpuSync();
+          const contentDrawnMs = performance.now() - t0;
+          // Two more frames, so that the gap around the last atlas update is seen as well.
+          await nextFrame();
+          await nextFrame();
+          return { ...first, contentDrawnMs, contentRenderedMs: content.at - t0, longestFrameUntilContentMs: longestFrameMs, content };
+        } finally {
+          watching = false;
+        }
       }
       if (now > deadline) break;
     }

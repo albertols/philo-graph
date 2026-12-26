@@ -10,7 +10,7 @@ describe("the committed fixture", () => {
   it("AC-001-01 passes the content rules without an error", () => {
     const report = validateContent(loadContent(FIXTURE));
     expect(report.findings.filter((finding) => finding.level === "error")).toEqual([]);
-    expect(report.concepts).toBe(3);
+    expect(report.concepts).toBe(5);
   });
 
   it.skipIf(!hasUv)(
@@ -19,5 +19,7 @@ describe("the committed fixture", () => {
       const run = spawnSync(process.execPath, ["scripts/okf-conformance.ts"], { encoding: "utf8" });
       expect(run.stdout.trim().split("\n").at(-1)).toMatch(/^OKF OK: \d+ bundles, 0 not conformant$/);
     },
+    // It reads the whole content, so its time grows with it.
+    60_000,
   );
 });

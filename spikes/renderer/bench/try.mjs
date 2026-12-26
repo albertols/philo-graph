@@ -1,23 +1,30 @@
 // Development helper: run one candidate once and print everything.
-// Usage: node bench/try.mjs <lib> [n] [e] [--no-labels] [--headed] [--shot=path.png] [--skip-hover] [--skip-camera]
+// Usage: node bench/try.mjs <lib> [n] [e] [--no-labels] [--headed] [--shot=path.png] [--skip-hover] [--skip-camera] [--query=&apart=1]
 import { evalWithTimeout, frameStats, launchChrome, openBenchPage, serveDist } from './lib.mjs';
 
 const [lib = 'sigma', nArg = '3000', eArg = '10000'] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const flag = (name) => process.argv.includes(`--${name}`);
 const shot = process.argv.find((a) => a.startsWith('--shot='))?.slice(7);
+const query = process.argv.find((a) => a.startsWith('--query='))?.slice(8) ?? '';
 
 const T0 = Date.now();
 const log = (...a) => console.log(`[${((Date.now() - T0) / 1000).toFixed(1)}s]`, ...a);
 const server = await serveDist();
 const browser = await launchChrome({ headed: flag('headed') });
 try {
-  const { page, consoleErrors, externalRequests } = await openBenchPage(browser, server.url, {
+  const { page, consoleErrors, consoleWarnings, externalRequests } = await openBenchPage(browser, server.url, {
+    query,
     lib,
     n: Number(nArg),
     e: Number(eArg),
     labels: !flag('no-labels'),
   });
-  const load = await evalWithTimeout(page, () => window.__bench.load(), null, 320_000, 'load');
+  const load = await evalWithTimeout(page, () => window.__bench.load(), null, 320_000, 'load').catch(async (err) => {
+    log('console errors', [...new Set(consoleErrors)].slice(0, 10));
+    log('console warnings', consoleWarnings.length, [...new Set(consoleWarnings)].slice(0, 10));
+    if (shot) await page.screenshot({ path: shot.replace('.png', '-failed.png') });
+    throw err;
+  });
   log('load', JSON.stringify(load));
   if (shot) await page.screenshot({ path: shot.replace('.png', '-first.png') });
   await page.evaluate(() => window.__bench.idle(1500));
@@ -38,6 +45,7 @@ try {
   }
   log('heap', JSON.stringify(await page.evaluate(() => window.__bench.heap())));
   log('console errors', consoleErrors.slice(0, 10));
+  log('console warnings', consoleWarnings.length, [...new Set(consoleWarnings)].slice(0, 10));
   log('external requests', externalRequests.slice(0, 10));
 } finally {
   await browser.close();

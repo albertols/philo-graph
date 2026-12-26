@@ -1,0 +1,18 @@
+{
+  "name": "@philo-graph/store",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The database: an embedded PostgreSQL (PGlite) that is built from a dataset and then only read.",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "@philo-graph/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@philo-graph/pipeline": "workspace:*"
+  }
+}

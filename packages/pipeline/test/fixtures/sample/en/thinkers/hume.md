@@ -15,6 +15,7 @@ x-philo-born: 1711
 x-philo-died: 1776
 x-philo-edges:
   - { type: member_of, target: /schools/empiricism.md, sources: [wikidata] }
+x-philo-image: { file: /images/thinkers/hume.png, licence: PD, author: "Allan Ramsay", source: "https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg" }
 ---
 
 # Intro
