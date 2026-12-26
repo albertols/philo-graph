@@ -61,12 +61,15 @@ sources:
   - { id: sep-merleau-ponty-3, resource: "https://plato.stanford.edu/entries/merleau-ponty/#PhenPerc", title: "Maurice Merleau-Ponty (Stanford Encyclopedia of Philosophy), section 3: Phenomenology of Perception", x-philo-author: "Ted Toadvine", x-philo-kind: encyclopedia }
   - { id: sep-merleau-ponty-5, resource: "https://plato.stanford.edu/entries/merleau-ponty/#PoliPhil", title: "Maurice Merleau-Ponty (Stanford Encyclopedia of Philosophy), section 5: Political philosophy", x-philo-author: "Ted Toadvine", x-philo-kind: encyclopedia }
   - { id: sep-camus-3-3, resource: "https://plato.stanford.edu/entries/camus/#CriExi", title: "Albert Camus (Stanford Encyclopedia of Philosophy), section 3.3: Criticism of existentialists", x-philo-author: "Ronald Aronson", x-philo-kind: encyclopedia }
+  - { id: sep-camus-4, resource: "https://plato.stanford.edu/entries/camus/#CamWorVio", title: "Albert Camus (Stanford Encyclopedia of Philosophy), section 4: Camus and the world of violence: The Rebel", x-philo-author: "Ronald Aronson", x-philo-kind: encyclopedia }
   - { id: sep-camus-4-2, resource: "https://plato.stanford.edu/entries/camus/#AgaCom", title: "Albert Camus (Stanford Encyclopedia of Philosophy), section 4.2: Against communism", x-philo-author: "Ronald Aronson", x-philo-kind: encyclopedia }
   - { id: sep-foucault-2, resource: "https://plato.stanford.edu/entries/foucault/#InteBack", title: "Michel Foucault (Stanford Encyclopedia of Philosophy), section 2: Intellectual background", x-philo-author: "Gary Gutting and Johanna Oksala", x-philo-kind: encyclopedia }
   - { id: sep-negritude-4, resource: "https://plato.stanford.edu/entries/negritude/#IneDisEur", title: "Négritude (Stanford Encyclopedia of Philosophy), section 4: The inescapable disappearance of Eurydice", x-philo-author: "Souleymane Bachir Diagne", x-philo-kind: encyclopedia }
   - { id: sep-kierkegaard, resource: "https://plato.stanford.edu/entries/kierkegaard/", title: "Søren Kierkegaard (Stanford Encyclopedia of Philosophy), introduction", x-philo-author: "John Lippitt and C. Stephen Evans", x-philo-kind: encyclopedia }
   - { id: nobel-1964, resource: "https://www.nobelprize.org/prizes/literature/1964/press-release/", title: "Nobel Prize in Literature 1964, announcement and refusal (nobelprize.org)", x-philo-kind: secondary }
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:57:44Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:02:06Z" }
+verified:
+  - { by: "citation-checker/claude-opus-5-6", at: "2026-12-26T15:02:08Z" }
 x-philo-wikidata: Q9364
 x-philo-born: 1905
 x-philo-died: 1980
@@ -102,8 +105,8 @@ x-philo-edges:
     note: Sartre admits that his existential psychoanalysis is indebted to Freud, whose unconscious he rejects.
   - type: influenced_by
     target: /thinkers/beauvoir.md
-    sources: [sep-beauvoir-1, iep-existentialism-2d, sep-existentialism-4-2]
-    note: He relied on her judgement to develop his ideas, and her criticism shaped his later view of relations with others.
+    sources: [sep-beauvoir-1, iep-existentialism-2d]
+    note: He often relied on her judgement to develop his ideas, and her criticism shaped his later view of relations with others.
   - type: criticised
     target: /thinkers/freud.md
     sources: [sep-sartre-4-2, sep-sartre-5]
@@ -122,7 +125,7 @@ x-philo-edges:
     note: The Notebooks for an Ethics reject Kantian ethics as an ethics of demands.
   - type: criticised
     target: /thinkers/camus.md
-    sources: [sep-camus-3-3]
+    sources: [sep-camus-3-3, sep-camus-4]
     note: Sartre rejects the classical pessimism that he finds in Camus.
   - type: develops
     target: /concepts/bad-faith.md
@@ -159,7 +162,7 @@ x-philo-edges:
   - type: develops
     target: /concepts/alienation.md
     sources: [iep-sartre-p-2, iep-sartre-p-4]
-    note: The Critique roots alienation in material scarcity.
+    note: The later political works root alienation in material scarcity.
   - type: develops
     target: /concepts/historical-materialism.md
     sources: [sep-sartre-6, sep-flynn-5]
@@ -187,7 +190,7 @@ x-philo-resources:
 
 # Intro
 
-Jean-Paul Sartre (1905–1980) was a French philosopher, novelist and playwright, and in the public eye the central figure of [existentialism](../schools/existentialism.md).[^sep-sartre][^iep-sartre-p][^iep-existentialism-2d] A chair has a fixed nature; a person, he argued, does not: we exist first, and then make ourselves who we are by what we choose.[^sep-sartre-4-1][^sep-existentialism-3] Such freedom brings anxiety, so we flee from it.[^iep-existentialism-2d] Sartre describes a café waiter who plays his role as if he were nothing but a waiter and had nothing left to decide.[^iep-sartre-ex-4b] He called this self-deception [bad faith](../concepts/bad-faith.md).[^iep-sartre-ex-4b] Later he turned to [Marxism](../schools/marxism.md) and asked how poverty and oppression take freedom away.[^iep-sartre-p-3] In 1964 he refused the Nobel Prize in Literature.[^nobel-1964]
+Jean-Paul Sartre (1905–1980) was a French philosopher, novelist and playwright, and in the public eye the central figure of [existentialism](../schools/existentialism.md).[^sep-sartre][^iep-sartre-p][^iep-existentialism-2d] A chair has a fixed nature; a person, he argued, does not: we exist first, and then make ourselves who we are by what we choose.[^sep-sartre-4-1][^sep-existentialism-3] Such freedom brings anxiety, and people keep fleeing from it.[^iep-existentialism-2d] Sartre describes a café waiter who plays his role as if he were nothing but a waiter and had nothing left to decide.[^iep-sartre-ex-4b] He called this self-deception [bad faith](../concepts/bad-faith.md).[^iep-sartre-ex-4b] Later he turned to [Marxism](../schools/marxism.md) and asked how poverty and oppression take freedom away.[^iep-sartre-p][^iep-sartre-p-3] In 1964 he refused the Nobel Prize in Literature.[^nobel-1964]
 
 # Medium
 
@@ -205,7 +208,7 @@ This is the sense of "[existence precedes essence](../concepts/existence-precede
 
 ## Bad faith and other people
 
-[Bad faith](../concepts/bad-faith.md) is self-deception about this condition, most often by treating oneself as a mere thing.[^sep-authenticity-3-2] Sartre's waiter identifies with his role as though it settled what he must do.[^iep-sartre-ex-4b] Sartre denied that [Freud](freud.md)'s [unconscious](../concepts/unconscious.md) explains such cases: a censor that represses a thought must already know the thought.[^sep-sartre-4-2]
+[Bad faith](../concepts/bad-faith.md) is self-deception about this condition, most often by treating oneself as a mere thing.[^sep-existentialism-5-6][^sep-authenticity-3-2] Sartre's waiter identifies with his role as though it settled what he must do.[^iep-sartre-ex-4b] Sartre denied that [Freud](freud.md)'s [unconscious](../concepts/unconscious.md) explains such cases: a censor that represses a thought must already know the thought.[^sep-sartre-4-2]
 
 Someone peeping through a keyhole hears footsteps and feels shame: he has become an object in another's eyes.[^sep-sartre-4-3] We meet [the other](../concepts/the-other.md) in this way, not by inference.[^sep-sartre-4-3] In this book human relations are at root a conflict, close to [Hegel](hegel.md)'s [master–slave dialectic](../concepts/master-slave-dialectic.md) but with no way beyond it.[^sep-sartre-4-3]
 
@@ -229,27 +232,27 @@ Sartre was born in Paris in 1905 and studied from 1924 to 1929 at the École Nor
 
 *The Transcendence of the Ego* turns the point against Husserl, who had come to posit a transcendental ego that unifies experience.[^sep-sartre-2] Such an ego, Sartre objects, would stand between consciousness and its objects.[^iep-sartre-ex-2b][^sep-sartre-2] When I run after a streetcar I am aware of the streetcar to be caught, and at this level "there is no I".[^sep-sartre-2] The I appears only in reflection, as an object that is "outside, in the world".[^sep-sartre-2] Yet every conscious act is aware of itself without making itself an object, and the [cogito](../concepts/cogito.md) depends on this pre-reflective awareness.[^iep-sartre-ex-2b]
 
-Two studies apply the method. An emotion is a way of relating to the world, a "magical" attempt to transform a situation that we cannot master.[^iep-sartre-ex-2a][^sep-flynn-3] An image is not a picture in the mind but a consciousness that gives its object as absent or unreal; to imagine, consciousness must be able to stand back from the world, and so must be free (*The Imaginary*, 1940).[^iep-sartre-ex-2a][^sep-sartre-3] In the novel [*Nausea*](../works/nausea.md) (1938) Roquentin, staring at a chestnut tree, grasps that there is no reason for anything to exist.[^sep-sartre-3]
+Two studies apply the method. An emotion is a way of relating to the world, a "magical" attempt to transform a situation that we cannot master.[^iep-sartre-ex-2a][^sep-flynn-3] An image is not a picture in the mind but a consciousness that gives its object as absent or unreal; to imagine, consciousness has to take its distance from the world, and so it has to be free (*The Imaginary*, 1940).[^iep-sartre-ex-2a][^sep-sartre-3] In the novel [*Nausea*](../works/nausea.md) (1938) Roquentin, staring at a chestnut tree, grasps that there is no reason for anything to exist.[^sep-sartre][^sep-sartre-3]
 
 ## Being and Nothingness: negation
 
 [*Being and Nothingness*](../works/being-and-nothingness.md) (1943) sets out from a distinction between the in-itself, which exists fully and without justification, and the for-itself, or consciousness, which lacks identity with itself (Introduction; Part One, chapter 1).[^iep-sartre-ex-3][^iep-sartre-ex-3b] Page numbers below are those of Hazel Barnes's 1956 translation, as Reynolds and Renaudie give them.[^sep-sartre-bib]
 
-The argument runs through negation. I expect Pierre in the café, and his absence pervades the whole room; that the Duke of Wellington is absent too is only an abstract truth.[^sep-sartre-4-1] After a storm there is not less being than before, only something else (8): destruction exists for a being that sees things in terms of what they are not.[^sep-sartre-4-1] Whoever asks a question allows for a negative answer, and so detaches himself from the causal series; this power to "secrete a nothingness" Sartre calls freedom.[^iep-sartre-ex-3c] Reynolds and Renaudie read the case as, on balance, an inference to the best explanation, joined to the direct evidence of anguish ([angst](../terms/angst.md)).[^sep-sartre-4-1]
+The argument runs through negation. I expect Pierre in the café, and his absence pervades the whole room; that the Duke of Wellington is absent too is only an abstract truth.[^sep-sartre-4-1] After a storm there is not less being than before, only something else (8): destruction exists for a being that sees things in terms of what they are not.[^sep-sartre-4-1] Whoever asks a question allows for a negative answer, and so detaches himself from the causal series; this power to "secrete a nothingness" Sartre calls freedom.[^iep-sartre-ex-3c] Reynolds and Renaudie read the whole case as mainly an inference to the best explanation, joined to the direct evidence of anguish ([angst](../terms/angst.md)).[^sep-sartre-4-1]
 
 The for-itself is therefore a "being which is what it is not and is not what it is" (79).[^sep-sartre-4-1] I am no longer my past and not yet my future (Part Two, chapter 1).[^iep-sartre-ex-4a] The past belongs to my [facticity](../concepts/facticity.md), what is already given about me; the future opens my possibilities.[^iep-sartre-ex-4a]
 
 ## Freedom
 
-The lecture [*Existentialism Is a Humanism*](../works/existentialism-is-a-humanism.md) (given in 1945) calls this the first principle of [existentialism](../schools/existentialism.md): "[existence precedes essence](../concepts/existence-precedes-essence.md)".[^sep-sartre][^sep-existentialism-3] The human being "exists, turns up, appears on the scene, and, only afterwards, defines himself".[^sep-existentialism-3] The line repackages a sentence of [Heidegger](heidegger.md)'s: the essence of [Dasein](../terms/dasein.md) lies in its existence.[^sep-existentialism-3]
+The lecture [*Existentialism Is a Humanism*](../works/existentialism-is-a-humanism.md) (given in 1945) calls this the first principle of [existentialism](../schools/existentialism.md): "[existence precedes essence](../concepts/existence-precedes-essence.md)".[^sep-sartre][^sep-existentialism-3] The human being "exists, turns up, appears on the scene, and, only afterwards, defines himself".[^sep-existentialism-3] The line reworks a sentence of [Heidegger](heidegger.md)'s, who had placed the essence of [Dasein](../terms/dasein.md) in its existence.[^sep-existentialism-3]
 
 The treatise applies the idea to action (Part Four, chapter 1).[^iep-sartre-ex-6a][^sep-sartre-4-1] No state of affairs, not even poverty, produces an act by itself: suffering becomes the worker's motive for revolt once revolution is seen as possible and desired (437).[^sep-sartre-4-1] A tired hiker who gives in has made his fatigue the centre of his attention, and things could have been otherwise.[^sep-sartre-4-1] Freedom here is not the power to achieve anything one likes, and it is not the same as a voluntary act ([free will](../concepts/free-will.md)): it is the spontaneity of a consciousness that has not yet reflected, and it is always in a situation.[^sep-sartre-4-1][^iep-sartre-ex-2c][^iep-sartre-ex-6a] We are "condemned" to it and responsible for what we make of our situation.[^sep-sartre-4-1]
 
 ## Bad faith
 
-[Bad faith](../concepts/bad-faith.md) (Part One, chapter 2) affirms one side of this condition and hides the other.[^iep-sartre-ex-4b][^sep-sartre-4-2] Most often it denies freedom ("I can't do anything about it"); less often it denies the facts.[^sep-flynn-4] The waiter with his precise, mannered movements tries to be a waiter as a thing is a thing.[^iep-sartre-ex-4b] He is one, Sartre says, but only "in the mode of being what I am not" (60).[^sep-sartre-4-2] Sincerity is no cure, because no one can strictly be what he is.[^sep-sartre-4-2]
+[Bad faith](../concepts/bad-faith.md) (Part One, chapter 2) affirms one side of this condition at the expense of the other.[^iep-sartre-ex-4b][^sep-sartre-4-2] Most often it denies freedom ("I can't do anything about it"); less often it denies the facts.[^sep-flynn-4] The waiter with his precise, mannered movements tries to be a waiter as a thing is a thing.[^iep-sartre-ex-4b] He is one, Sartre says, but only "in the mode of being what I am not" (60).[^sep-sartre-4-2] Sincerity is no cure, because no one can strictly be what he is.[^sep-sartre-4-2]
 
-How can one mind be both liar and dupe? [Freud](freud.md) divides the mind; Sartre answers that the censor must then know what it represses and also not know it, so the puzzle has only moved.[^sep-sartre-4-2] He rejects the [unconscious](../concepts/unconscious.md) and proposes an "existential psychoanalysis" (Part Four, chapter 2), which looks for the fundamental project that unifies a life, a choice that is lived but not known.[^sep-sartre-5][^iep-sartre-ex-4c] Behind every project lies a desire for being: to be free and yet complete like a thing, which is to be God, and which cannot be achieved.[^iep-sartre-ex-4c][^sep-flynn-4]
+How can one mind be both liar and dupe? [Freud](freud.md) divides the mind; Sartre answers that the censor must then know what it represses and also not know it, so the puzzle has only moved.[^sep-sartre-4-2] He rejects the [unconscious](../concepts/unconscious.md) and proposes an "existential psychoanalysis" (Part Four, chapter 2), which looks for the fundamental project that unifies a life, a choice that can be lived without being known.[^sep-sartre-5][^iep-sartre-ex-4c] Behind every project lies a desire for being: to be free and yet complete like a thing, which is to be God, and which cannot be achieved.[^iep-sartre-ex-4c][^sep-flynn-4]
 
 ## Other people
 
@@ -257,11 +260,11 @@ Part Three asks how I can be conscious of another mind.[^iep-sartre-ex-5a] Someo
 
 ## Ethics
 
-The treatise promises an ethics, but Sartre never published a systematic one.[^sep-sartre-4-2][^iep-sartre-p-1] There are no values prior to choice, yet whoever chooses commits all humanity.[^iep-sartre-ex-6c] The lecture adds that to will my own freedom I must will that of others.[^iep-sartre-p-4] The posthumous *Notebooks for an Ethics* (written in 1947–48) revise the earlier view: mutual recognition is possible, as between an artist and an audience.[^iep-sartre-p-2] Authenticity, the opposite of bad faith, is "a true and lucid consciousness of the situation", with its responsibilities and risks (*Anti-Semite and Jew*, 90).[^iep-sartre-p-4]
+The treatise promises an ethics, but Sartre never published a systematic one.[^sep-sartre-4-2][^iep-sartre-p-1] There are no values prior to choice, yet whoever chooses commits all humanity.[^iep-sartre-ex-6c] The lecture adds that to will my own freedom I must will that of others.[^iep-sartre-p-4] The posthumous *Notebooks for an Ethics* (composed 1947–48) revise the earlier view: mutual recognition is possible, as between an artist and an audience.[^iep-sartre-p-2] Authenticity, the opposite of bad faith, is "a true and lucid consciousness of the situation", with its responsibilities and risks (*Anti-Semite and Jew*, 90).[^iep-sartre-p-4]
 
 ## The turn to Marxism
 
-The war and the Occupation made Sartre political.[^sep-flynn-5] He supported the French Communist Party from 1952 to 1956 without joining it, drew away after the Soviet invasion of Hungary, and in his last years was close to Maoist groups.[^iep-sartre-p-2] *Search for a Method* (1957) holds that [historical materialism](../concepts/historical-materialism.md) gives "the only valid interpretation of history" and existentialism "the only concrete approach to reality".[^sep-sartre-6] Sartre opposed a [Marxism](../schools/marxism.md) that reduces persons to their class: "Valery is a petit bourgeois intellectual, no doubt about it. But not every petit bourgeois intellectual is Valery."[^sep-sartre-6][^iep-sartre-p-2] Nor is [class struggle](../concepts/class-struggle.md) the only force in history.[^sep-sartre-6] His "progressive-regressive" method works back from a life to its social conditions, then forward to what the person made of them; the study of Flaubert, *The Family Idiot*, applies it at length.[^sep-flynn-6]
+The war and the Occupation made Sartre political.[^sep-flynn-5] He supported the French Communist Party from 1952 to 1956 without joining it, drew away after the Soviet invasion of Hungary, and in his last years was close to Maoist groups.[^iep-sartre-p-2] *Search for a Method* (1957) holds that [historical materialism](../concepts/historical-materialism.md) gives "the only valid interpretation of history" and existentialism "the only concrete approach to reality".[^sep-sartre-6] Sartre opposed a [Marxism](../schools/marxism.md) that reduces persons to their class: "Valery is a petit bourgeois intellectual, no doubt about it. But not every petit bourgeois intellectual is Valery."[^sep-sartre-6][^iep-sartre-p-2] Nor is [class struggle](../concepts/class-struggle.md) the only force in history.[^sep-sartre-6] His "progressive-regressive" method works back from a life to its social conditions, then forward to what the person made of them; the study of Flaubert, *The Family Idiot*, applies it at length.[^sep-flynn-6][^iep-sartre-p-2]
 
 In the [*Critique of Dialectical Reason*](../works/critique-of-dialectical-reason.md) (1960) [praxis](../terms/praxis.md) takes the place of consciousness, and the "practico-inert", the sediment of past action, that of the in-itself.[^sep-flynn-2] People in a bus queue form a series, each replaceable by any other, and scarcity makes them rivals.[^sep-sartre-6] Under threat a series can fuse into a group, as the rioters of the Bastille did.[^iep-sartre-p-2][^sep-sartre-6] Such groups harden into institutions, with a sovereign, authority and bureaucracy.[^sep-sartre-6] [Alienation](../concepts/alienation.md) is now rooted in scarcity and no longer an unavoidable condition.[^iep-sartre-p-2] Freedom requires that basic needs be met, and "it is important not to conclude that one can be free in chains" (*Critique*, 578).[^iep-sartre-p-3]
 
@@ -273,7 +276,7 @@ Racism, for Sartre, is bad faith, since it believes in fixed essences.[^sep-sart
 
 **Is this freedom too absolute?** Merleau-Ponty held that freedom emerges only against a background of meanings, habits and past choices.[^sep-merleau-ponty-3] In 1955 he added that pure freedom leaves no middle ground for history, and called Sartre's defence of the Party "ultrabolshevism"; Beauvoir replied that he misrepresented Sartre.[^sep-merleau-ponty-5][^sep-merleau-ponty-1]
 
-**Revolt or revolution?** In [*The Rebel*](../works/the-rebel.md) [Camus](camus.md) charged that the existentialists, led by Sartre, had fled from absurdity into history.[^sep-camus-4-2] The book's reception in *Les Temps modernes* ended the friendship.[^sep-sartre-1]
+**Revolt or revolution?** In [*The Rebel*](../works/the-rebel.md) [Camus](camus.md) charged that the existentialists, led by Sartre, had fled from absurdity into history.[^sep-camus-4-2] The way *Les Temps modernes* received the book led to a public break between the two.[^sep-sartre-1]
 
 **Is the subject the right starting point?** Heidegger saw in Sartre's humanism one more metaphysics.[^iep-sartre-ex-2d] [Foucault](foucault.md) mocked his starting point as "transcendental narcissism".[^sep-foucault-2]
 
