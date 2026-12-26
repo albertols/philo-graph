@@ -2,7 +2,8 @@
 
 A measured comparison of sigma, cytoscape (Canvas 2D and its WebGL mode), reagraph and cosmos.gl
 on one generated knowledge graph, plus 3d-force-graph for the future 3D toggle.
-The outcome is in [RESULTS.md](RESULTS.md); every number is in [results.json](results.json).
+The outcome is in [RESULTS.md](RESULTS.md); [MARKS.md](MARKS.md) adds arrow heads and portraits
+in sigma. Every number is in [results.json](results.json).
 
 ## Reproduce
 
@@ -26,14 +27,16 @@ node bench/gpu-probe.mjs                              # WebGL renderer string an
 node bench/run.mjs --only=sigma,cosmos --sizes=small  # some candidates, one size
 node bench/run.mjs --passes=labels --runs=3           # one pass, fewer runs
 node bench/collect.mjs                                # rebuild results.json from raw/
-node bench/report.mjs --write                         # write the tables of RESULTS.md from results.json
+node bench/report.mjs --write                         # write the tables of RESULTS.md and MARKS.md
 node bench/try.mjs sigma 30000 100000 --shot=/tmp/s.png   # one candidate once, verbose
 node bench/check-min.mjs                              # screenshot every minimal build
 pnpm run typecheck
 ```
 
 Candidate ids: `sigma`, `cytoscape-canvas`, `cytoscape-webgl`, `reagraph`, `cosmos`,
-`3d-force-graph`, `3d-force-graph-instanced`, `baseline` (data only, no library).
+`3d-force-graph`, `3d-force-graph-instanced`, `baseline` (data only, no library). For MARKS.md:
+`sigma-plain`, `sigma-arrows`, `sigma-portraits` (512 px), `sigma-portraits-128`; use
+`--passes=labels`.
 
 ## What is where
 

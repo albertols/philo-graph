@@ -19,6 +19,7 @@
     "@luma.gl/engine": "9.3.6",
     "@luma.gl/shadertools": "9.3.6",
     "@luma.gl/webgl": "9.3.6",
+    "@sigma/node-image": "4.0.3",
     "cytoscape": "3.35.1",
     "graphology": "0.26.0",
     "graphology-types": "0.24.8",

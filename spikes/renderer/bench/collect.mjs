@@ -11,6 +11,7 @@ const require = createRequire(import.meta.url);
 
 const PACKAGES = [
   'sigma',
+  '@sigma/node-image',
   'graphology',
   'cytoscape',
   'reagraph',
@@ -96,7 +97,9 @@ export async function collect(meta = { viewport: VIEWPORT, deviceScaleFactor: DE
       errors: r.errors,
       measuredAt: r.measuredAt,
       loadavgAtStart: r.loadavgAtStart,
+      power: r.power ?? null,
       consoleErrors: uniq(okRuns.flatMap((x) => x.consoleErrors ?? [])),
+      consoleWarnings: uniq(okRuns.flatMap((x) => x.consoleWarnings ?? [])),
       externalRequests: uniq(okRuns.flatMap((x) => x.externalRequests ?? [])),
       genMs: okRuns.map((x) => Math.round(x.info.genMs * 10) / 10),
       ...r.summary,
@@ -139,6 +142,8 @@ export async function collect(meta = { viewport: VIEWPORT, deviceScaleFactor: DE
       camera: '5 s scripted move through the library camera API, set every requestAnimationFrame: 2.5 s zoom from fit to 4x on one cluster, then 2.5 s pan to another cluster; frame time = delta of consecutive rAF timestamps',
       hover: '5 s at the fit view; every 100 ms a seeded random non-isolated node is emphasised with its neighbours and incident edges and the rest is dimmed; frame time as above; updateCost = synchronous JS time of the highlight call',
       mainThreadBusyPct: 'renderer main-thread task time during the run / wall time (CDP Performance.getMetrics TaskDuration); GPU time is not included',
+      contentDrawnMs:
+        'portrait candidates only: from just before adapter.mount() to the end of the frame that drew every picture, after a GPU sync; longestFrameUntilContentMs is the longest gap between two animation frames on the way there; atlasMB is the RGBA size of the atlas textures without mipmaps',
       heapAfterLoadMB: 'performance.memory.usedJSHeapSize 1.5 s after the first frame, after two gc() calls (--expose-gc, --enable-precise-memory-info); the baseline candidate is the same page with the data only',
       labels: 'node labels on screen at the fit view and at the 4x stop of the camera script, counted through each library (see notes.labels of each candidate)',
       passes: 'labels = labels on (primary); nolabels = same page with labels off (camera and hover only matter)',

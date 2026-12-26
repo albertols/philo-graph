@@ -22,6 +22,7 @@ import {
   launchChrome,
   median,
   openBenchPage,
+  powerState,
   serveDist,
 } from './lib.mjs';
 import { collect } from './collect.mjs';
@@ -33,6 +34,8 @@ export const SIZES = {
 
 // kind 2d: both sizes, both passes. kind 3d: small size, load + camera only (future 3D toggle).
 // kind baseline: generator only, gives the heap that is not the library's.
+// The four `marks` candidates compare sigma with itself: plain, with arrow heads, with portraits.
+// They run in one session, labels on only, so `sigma-plain` is not the older `sigma` run.
 export const CANDIDATES = [
   { id: 'sigma', kind: '2d' },
   { id: 'cytoscape-canvas', kind: '2d' },
@@ -41,6 +44,10 @@ export const CANDIDATES = [
   { id: 'cosmos', kind: '2d' },
   { id: '3d-force-graph', kind: '3d' },
   { id: '3d-force-graph-instanced', kind: '3d' },
+  { id: 'sigma-plain', lib: 'sigma', kind: '2d', marks: true },
+  { id: 'sigma-arrows', kind: '2d', marks: true },
+  { id: 'sigma-portraits', kind: '2d', marks: true },
+  { id: 'sigma-portraits-128', kind: '2d', marks: true },
   { id: 'baseline', kind: 'baseline' },
 ];
 
@@ -89,8 +96,8 @@ async function oneRun({ cand, size, pass, runIndex, baseUrl, shots }) {
   try {
     out.chrome = browser.version();
     phase = 'open';
-    const { context, page, consoleErrors, externalRequests } = await openBenchPage(browser, baseUrl, {
-      lib: cand.id,
+    const { context, page, consoleErrors, consoleWarnings, externalRequests } = await openBenchPage(browser, baseUrl, {
+      lib: cand.lib ?? cand.id,
       n,
       e,
       labels: pass === 'labels',
@@ -114,6 +121,13 @@ async function oneRun({ cand, size, pass, runIndex, baseUrl, shots }) {
         mountMs: round1(load.mountMs),
         framesWaited: load.framesWaited,
         drawCallsUntilFirstFrame: load.drawCallsUntilFirstFrame,
+        ...(load.content
+          ? {
+              contentDrawnMs: round1(load.contentDrawnMs),
+              longestFrameUntilContentMs: round1(load.longestFrameUntilContentMs),
+              content: load.content,
+            }
+          : {}),
       };
     }
 
@@ -164,6 +178,7 @@ async function oneRun({ cand, size, pass, runIndex, baseUrl, shots }) {
     phase = 'info';
     out.info = await page.evaluate(() => window.__bench.info());
     out.consoleErrors = consoleErrors.slice(0, 20);
+    out.consoleWarnings = consoleWarnings.slice(0, 20);
     out.externalRequests = externalRequests.slice(0, 20);
     out.wallMs = Date.now() - t0;
     return out;
@@ -204,6 +219,10 @@ function summarise(ok) {
     firstFrameMs: stat(ok, (r) => r.load?.firstFrameMs),
     commitMs: stat(ok, (r) => r.load?.commitMs),
     mountMs: stat(ok, (r) => r.load?.mountMs),
+    contentDrawnMs: stat(ok, (r) => r.load?.contentDrawnMs),
+    longestFrameUntilContentMs: stat(ok, (r) => r.load?.longestFrameUntilContentMs),
+    atlasMB: stat(ok, (r) => r.load?.content?.atlasMB),
+    picturesDrawn: stat(ok, (r) => r.load?.content?.drawn),
     heapAfterLoadMB: stat(ok, (r) => r.heapAfterLoad?.usedMB),
     camera: frameSummary(ok, 'camera'),
     hover: frameSummary(ok, 'hover'),
@@ -238,9 +257,10 @@ try {
     for (const size of sizes) {
       if (cand.kind === '3d' && size !== 'small') continue;
       for (const pass of passes) {
-        if (pass === 'nolabels' && cand.kind !== '2d') continue;
+        if (pass === 'nolabels' && (cand.kind !== '2d' || cand.marks)) continue;
         const wanted = pass === 'labels' ? runsLabels : runsNoLabels;
         const loadavgAtStart = os.loadavg().map(round2);
+        const power = powerState();
         const runs = [];
         let failures = 0;
         for (let i = 1; runs.filter((r) => !r.error).length < wanted && failures < MAX_FAILURES; i++) {
@@ -272,6 +292,7 @@ try {
           pass,
           measuredAt: new Date().toISOString(),
           loadavgAtStart,
+          power,
           headed,
           runsWanted: wanted,
           runsOk: ok.length,
