@@ -76,7 +76,7 @@ this table differ, the table wins.
 | recollection (*anamnesis*) | reminiscencia | réminiscence |
 | Cartesian doubt | duda metódica | doute méthodique |
 | evil demon | genio maligno | malin génie |
-| thinking thing | cosa pensante | chose pensante |
+| thinking thing | cosa pensante | chose qui pense |
 | will to live | voluntad de vivir | volonté de vivre |
 | striving (Schopenhauer) | afán | effort |
 | compassion (*Mitleid*) | compasión | compassion |
@@ -88,6 +88,40 @@ this table differ, the table wins.
 | "God is dead" | «Dios ha muerto» | « Dieu est mort » |
 | drives (Nietzsche) | impulsos | pulsions |
 | Apollonian, Dionysian | apolíneo, dionisíaco | apollinien, dionysiaque |
+| complete notion (Leibniz) | noción completa | notion complète |
+| appetition, apperception | apetición, apercepción | appétition, aperception |
+| polity (Aristotle) | república | république |
+| reputable opinions (*endoxa*) | opiniones reputadas (*éndoxa*) | opinions admises (*endoxa*) |
+| agent intellect | intelecto agente | intellect agent |
+| virtues of character | virtudes del carácter | vertus du caractère |
+| weakness of will (*akrasia*) | debilidad de la voluntad (*akrasía*) | faiblesse de la volonté (*akrasia*) |
+| craft (*techne*) | arte (*téchne*) | art (*technè*) |
+| elenchus | *élenchos* | *elenchos* |
+| Socratic problem | problema socrático | question socratique |
+| mind–body problem | problema mente-cuerpo | problème corps-esprit |
+| *epoché*, bracketing | epojé, puesta entre paréntesis | épochè, mise entre parenthèses |
+| lived experience (*Erlebnis*) | vivencia | vécu |
+| fulfilment (Husserl) | cumplimiento | remplissement |
+| mass man | hombre-masa | homme-masse |
+| radical reality | realidad radical | réalité radicale |
+| thrownness | condición de arrojado | être-jeté |
+| drive (Freud's *Trieb*) | pulsión | pulsion |
+| id, ego, super-ego | ello, yo, superyó | ça, moi, surmoi |
+| repression (Freud) | represión | refoulement |
+| surplus repression (Marcuse) | represión excedente | sur-répression |
+| anxiety (Kierkegaard) | angustia | angoisse |
+| stages (Kierkegaard) | estadios | stades |
+| leap of faith | salto de fe | saut de la foi |
+| knight of faith | caballero de la fe | chevalier de la foi |
+| offence (Kierkegaard) | escándalo | scandale |
+| surplus value | plusvalor | plus-value |
+| species-being | ser genérico | être générique |
+| base and superstructure | infraestructura y superestructura | infrastructure et superstructure |
+| relations of production | relaciones de producción | rapports de production |
+| actual entity (Whitehead) | entidad actual | entité actuelle |
+| misplaced concreteness | concreción fuera de lugar | concret mal placé |
+| presentational immediacy | inmediatez presentativa | immédiateté de présentation |
+| logical positivists | empiristas lógicos | empiristes logiques |
 
 **Names of people** follow the language: Platón and Platon, Aristóteles and Aristote,
 Sócrates and Socrate, Immanuel Kant and Emmanuel Kant.
