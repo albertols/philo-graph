@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Platon"
-description: "philosophe grec du IVe siècle avant notre ère"
+description: "Philosophe grec du IVe siècle avant notre ère"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:49:47Z" }
 x-philo-translation-of: { sha256: "7b9719ec84fb58a3590aa2235ceb701330e28f1f852a81510565dd61507e2368" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Arthur Schopenhauer"
-description: "philosophe allemand"
+description: "Philosophe allemand"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:46:51Z" }
 x-philo-translation-of: { sha256: "55c44484ace8c9bd493849a91d081533cbd6206f4b2fd1949bffb30e5451ca4d" }

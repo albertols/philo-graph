@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "René Descartes"
-description: "philosophe et mathématicien français"
+description: "Philosophe et mathématicien français"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T16:42:14Z" }
 x-philo-translation-of: { sha256: "cc91d41b3e21656f4551d16bb4226d195552e0868f3753a3b410c6d51cc986dc" }

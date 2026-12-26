@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Herbert Marcuse"
-description: "philosophe et sociologue marxiste américain d'origine allemande"
+description: "Philosophe et sociologue marxiste américain d'origine allemande"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:16:14Z" }
 x-philo-translation-of: { sha256: "133c3f715f793af59a7526f450e4b8b3010ed31d271130f2586bc3570bab56d4" }

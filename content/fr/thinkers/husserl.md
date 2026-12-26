@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Edmund Husserl"
-description: "philosophe et logicien allemand"
+description: "Philosophe et logicien allemand"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:51:39Z" }
 x-philo-translation-of: { sha256: "200cc18f5db1868b37cb40f80dab60bf4e9598a993f7b1360e23569c46b0d8ba" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Socrate"
-description: "philosophe de la Grèce antique"
+description: "Philosophe de la Grèce antique"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T16:42:14Z" }
 x-philo-translation-of: { sha256: "0b0fd0a31a3a4a9f425cd1358472f3b38defa46a478d8aaee86328b1f4d1a97d" }

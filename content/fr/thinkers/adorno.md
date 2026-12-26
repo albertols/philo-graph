@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Theodor W. Adorno"
-description: "philosophe, sociologue, compositeur et musicologue allemand (1903–1969)"
+description: "Philosophe, sociologue, compositeur et musicologue allemand (1903–1969)"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:15:47Z" }
 x-philo-translation-of: { sha256: "4167cadfc59d796436c514ebfbcd72a8a173edec7492637b5b19dbfa87100aea" }

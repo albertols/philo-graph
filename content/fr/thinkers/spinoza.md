@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Baruch Spinoza"
-description: "philosophe néerlandais du XVIIe siècle"
+description: "Philosophe néerlandais du XVIIe siècle"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:49:53Z" }
 x-philo-translation-of: { sha256: "87641d65a85ec69b8beff7b6edd3aa47cee6ad9ade4010b970926b9f206c99b0" }

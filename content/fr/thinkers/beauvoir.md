@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Simone de Beauvoir"
-description: "philosophe, romancière, épistolière, mémorialiste et essayiste française"
+description: "Philosophe, romancière, épistolière, mémorialiste et essayiste française"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:09:08Z" }
 x-philo-translation-of: { sha256: "3b1a53a342a2d550f313fdb8ed6f77882b3b66cc948c4c13e0e12d9b3e489cda" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Aristote"
-description: "philosophe grec de l'Antiquité"
+description: "Philosophe grec de l'Antiquité"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T16:42:14Z" }
 x-philo-translation-of: { sha256: "897320060ced956c185617ba7275b0ee801790028c7a73fae9b085082fac19f2" }

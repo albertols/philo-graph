@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Alfred North Whitehead"
-description: "mathématicien, logicien et philosophe britannique"
+description: "Mathématicien, logicien et philosophe britannique"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:00:03Z" }
 x-philo-translation-of: { sha256: "20d7cca51b99b91a18b3cba4781fab896cacacabcbdc286fb12933de57ace2e8" }

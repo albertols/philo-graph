@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Jean-Paul Sartre"
-description: "philosophe, dramaturge, romancier, nouvelliste et essayiste français"
+description: "Philosophe, dramaturge, romancier, nouvelliste et essayiste français"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:06:38Z" }
 x-philo-translation-of: { sha256: "1558203ddba72f7aaebcffb3627e8fd5ee07cd4286721b75a0aadc069021accb" }

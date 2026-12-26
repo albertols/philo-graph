@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "José Ortega y Gasset"
-description: "philosophe, sociologue, essayiste, homme de presse et homme politique espagnol"
+description: "Philosophe, sociologue, essayiste, homme de presse et homme politique espagnol"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:51:38Z" }
 x-philo-translation-of: { sha256: "b9801036331c1ba31c658f77181f0ad064d0a70ff348ad9d03f5ad82c874fdf6" }

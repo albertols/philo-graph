@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Charles Darwin"
-description: "naturaliste anglais, pionnier de la théorie moderne de l'évolution"
+description: "Naturaliste anglais, pionnier de la théorie moderne de l'évolution"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:01:48Z" }
 x-philo-translation-of: { sha256: "87018ea329d8c7d779e370a7bb1a68d1f692e16731263d20423dc6ac26cd0fda" }

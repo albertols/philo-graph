@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Martin Heidegger"
-description: "philosophe allemand"
+description: "Philosophe allemand"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:07:08Z" }
 x-philo-translation-of: { sha256: "d15d40d18873a32027edb2e625128f0d0ec76edebb8af30a63c654cd3b633728" }

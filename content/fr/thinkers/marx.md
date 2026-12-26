@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Karl Marx"
-description: "philosophe, sociologue, historien et économiste allemand"
+description: "Philosophe, sociologue, historien et économiste allemand"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:59:32Z" }
 x-philo-translation-of: { sha256: "254047860cd582593690e158edc41653a948579f3a83f3d9159ca3dd545dcc0b" }

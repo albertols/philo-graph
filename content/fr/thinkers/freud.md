@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Sigmund Freud"
-description: "neurologue et psychanalyste autrichien"
+description: "Neurologue et psychanalyste autrichien"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:58:59Z" }
 x-philo-translation-of: { sha256: "b08f3b3635a03eaa830cbab865072cba1efde27efebe607ac73c2c709e245b85" }

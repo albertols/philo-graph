@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Emmanuel Kant"
-description: "philosophe allemand"
+description: "Philosophe allemand"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:47:05Z" }
 x-philo-translation-of: { sha256: "12b438bf5512d6a3a592e09d4ea6ec21232c5a6b1bf1ddbb1d11b84a3f3e7064" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Hannah Arendt"
-description: "philosophe américaine d'origine allemande"
+description: "Philosophe américaine d'origine allemande"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:11:00Z" }
 x-philo-translation-of: { sha256: "2f64e9aca0c32a1b3b9cbc3a90c6f36064be059d117048553fd1946bd599046e" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Gottfried Wilhelm Leibniz"
-description: "philosophe, mathématicien et scientifique allemand"
+description: "Philosophe, mathématicien et scientifique allemand"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T16:47:58Z" }
 x-philo-translation-of: { sha256: "06392c28c0804f5501b723680cb44de46cfe1a83e4161fc1d881aa355d48780c" }

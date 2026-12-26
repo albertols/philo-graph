@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "John Locke"
-description: "philosophe anglais"
+description: "Philosophe anglais"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T16:48:33Z" }
 x-philo-translation-of: { sha256: "6bebc017763bda53bbfc527b71e0b58eaab8fed57232abb35019eb740badbaf5" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Bertrand Russell"
-description: "mathématicien, logicien, philosophe, épistémologue et homme politique britannique"
+description: "Mathématicien, logicien, philosophe, épistémologue et homme politique britannique"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:57:59Z" }
 x-philo-translation-of: { sha256: "dc6b91779a8f3500d6ec66aac752f9911cb1ebfe79d69be46f2f40afb7c0b6dd" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "David Hume"
-description: "philosophe écossais, économiste et historien"
+description: "Philosophe écossais, économiste et historien"
 status: draft
 generated: { by: "claude-code/claude-fable-5-2", at: "2026-12-25T11:45:04Z" }
 x-philo-translation-of: { sha256: "c7ea156111cb76ea27f8fa9a5d8473786b599782bb3195913255c3c242f4d39b" }

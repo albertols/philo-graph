@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Ludwig Wittgenstein"
-description: "philosophe et logicien autrichien, puis britannique"
+description: "Philosophe et logicien autrichien, puis britannique"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:09:57Z" }
 x-philo-translation-of: { sha256: "f68311922c7ad4271087586abbc3323881df031018055e29d36656d8208f64e9" }

@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Søren Kierkegaard"
-description: "écrivain, théologien protestant et philosophe danois"
+description: "Écrivain, théologien protestant et philosophe danois"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T14:58:46Z" }
 x-philo-translation-of: { sha256: "62a79cb65e5ebe4500f0a4cc39d5fef669df24b2ebaa36cb02837e6f6147ef6c" }
