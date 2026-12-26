@@ -30,6 +30,17 @@ describe("the stack", () => {
     if (process.env.PHILO_OUTPUT !== undefined) expect(basename(BUILD)).not.toBe(".output");
   });
 
+  it("AC-003-10 ends on one stop signal after it has read the database", async () => {
+    const own = await startServer(join(data, "stop"));
+    expect((await fetch(`${own.origin}/api/health`)).status).toBe(200);
+    const ended = await Promise.race([
+      own.stop().then(() => true),
+      new Promise((late) => setTimeout(() => late(false), 5_000)),
+    ]);
+    if (!ended) own.kill();
+    expect(ended).toBe(true);
+  });
+
   it("AC-003-05 answers /api/health on the port of the web server", async () => {
     const response = await fetch(`${origin}/api/health`);
     expect(response.status).toBe(200);

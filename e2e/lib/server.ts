@@ -21,7 +21,10 @@ const FIXTURE = join(ROOT, "packages/pipeline/test/fixtures/sample");
 
 export interface Running {
   readonly origin: string;
+  /** Sends one stop signal and waits until the process has ended. */
   stop(): Promise<void>;
+  /** Ends the process at once. */
+  kill(): void;
 }
 
 function freePort(): Promise<number> {
@@ -56,7 +59,16 @@ export async function startServer(data: string): Promise<Running> {
   const origin = `http://127.0.0.1:${port}`;
   let log = "";
   const server: ChildProcess = spawn(process.execPath, [SERVER], {
-    env: { ...process.env, PORT: String(port), HOST: "127.0.0.1", PHILO_DATA: data },
+    // The server library skips its own shutdown when TEST or CI is set. Without them the server
+    // stops here in the way it stops for a person.
+    env: {
+      ...process.env,
+      TEST: undefined,
+      CI: undefined,
+      PORT: String(port),
+      HOST: "127.0.0.1",
+      PHILO_DATA: data,
+    },
     stdio: ["ignore", "pipe", "pipe"],
   });
   server.stdout?.on("data", (chunk) => {
@@ -79,7 +91,7 @@ export async function startServer(data: string): Promise<Running> {
       (response) => response.ok,
       () => false,
     );
-    if (up) return { origin, stop };
+    if (up) return { origin, stop, kill: () => server.kill("SIGKILL") };
     await new Promise((wait) => setTimeout(wait, 100));
   }
   await stop();

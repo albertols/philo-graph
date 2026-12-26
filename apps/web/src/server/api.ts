@@ -4,17 +4,25 @@
 import { createApp, type Health, healthSchema, openStore, VERSION } from "@philo-graph/api";
 import type { EntityDocument, GraphDocument, Language } from "@philo-graph/schema";
 
-type Api = ReturnType<typeof createApp>;
+type Store = Awaited<ReturnType<typeof openStore>>;
+type Api = { readonly app: ReturnType<typeof createApp>; readonly store: Store };
 
 // The dev server reloads modules. The database directory takes one owner, so the
 // application is kept on the global object and opened once per process.
 const holder = globalThis as typeof globalThis & { __philoApi?: Promise<Api> };
 
-function api(): Promise<Api> {
-  holder.__philoApi ??= openStore(process.env.PHILO_DATA ?? ".philo/db").then((store) =>
-    createApp({ store, version: VERSION }),
-  );
-  return holder.__philoApi;
+async function api(): Promise<Api["app"]> {
+  holder.__philoApi ??= openStore(process.env.PHILO_DATA ?? ".philo/db").then((store) => ({
+    app: createApp({ store, version: VERSION }),
+    store,
+  }));
+  return (await holder.__philoApi).app;
+}
+
+/** Closes the database, if a request has opened it. An open database keeps the process alive. */
+export async function closeApi(): Promise<void> {
+  const opened = await holder.__philoApi?.catch(() => undefined);
+  await opened?.store.close();
 }
 
 /** Answers a request under /api/. */

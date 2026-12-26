@@ -17,6 +17,7 @@ export default defineConfig({
       // The database is WebAssembly with data files next to it. It stays a package,
       // copied whole into the output, so that it finds them.
       traceDeps: ["@electric-sql/pglite*"],
+      plugins: [resolve(import.meta.dirname, "src/server/shutdown.ts")],
       ...(output === undefined ? {} : { output: { dir: resolve(import.meta.dirname, output) } }),
     }),
     // The React plugin comes after the Start plugin.
