@@ -24,7 +24,6 @@ sources:
   - { id: sep-critical-theory-1-2, resource: "https://plato.stanford.edu/entries/critical-theory/#Infl", title: "Critical Theory (Frankfurt School) (Stanford Encyclopedia of Philosophy), section 1.2: Influences", x-philo-author: "Robin Celikates and Jeffrey Flynn", x-philo-kind: encyclopedia }
   - { id: sep-critical-theory-1-5, resource: "https://plato.stanford.edu/entries/critical-theory/#DialEnli", title: "Critical Theory (Frankfurt School) (Stanford Encyclopedia of Philosophy), section 1.5: The Dialectic of Enlightenment", x-philo-author: "Robin Celikates and Jeffrey Flynn", x-philo-kind: encyclopedia }
   - { id: sep-critical-theory-2-5, resource: "https://plato.stanford.edu/entries/critical-theory/#CurrChal", title: "Critical Theory (Frankfurt School) (Stanford Encyclopedia of Philosophy), section 2.5: Current challenges", x-philo-author: "Robin Celikates and Jeffrey Flynn", x-philo-kind: encyclopedia }
-  - { id: sep-critical-theory-3-1, resource: "https://plato.stanford.edu/entries/critical-theory/#Alie", title: "Critical Theory (Frankfurt School) (Stanford Encyclopedia of Philosophy), section 3.1: Alienation", x-philo-author: "Robin Celikates and Jeffrey Flynn", x-philo-kind: encyclopedia }
   - { id: sep-critical-theory-4-1-2, resource: "https://plato.stanford.edu/entries/critical-theory/#Race", title: "Critical Theory (Frankfurt School) (Stanford Encyclopedia of Philosophy), section 4.1.2: Race", x-philo-author: "Robin Celikates and Jeffrey Flynn", x-philo-kind: encyclopedia }
   - { id: sep-horkheimer-3, resource: "https://plato.stanford.edu/entries/horkheimer/#TraCriTheSumDisEarPro", title: "Max Horkheimer (Stanford Encyclopedia of Philosophy), section 3: 'Traditional and Critical Theory'", x-philo-author: "J. C. Berendzen", x-philo-kind: encyclopedia }
   - { id: sep-alienation-3-3, resource: "https://plato.stanford.edu/entries/alienation/#Appl", title: "Alienation (Stanford Encyclopedia of Philosophy), section 3.3: Applications", x-philo-author: "David Leopold", x-philo-kind: encyclopedia }
@@ -37,7 +36,6 @@ sources:
   - { id: repressive-tolerance, resource: "https://www.marcuse.org/herbert/publications/1960s/1965-repressive-tolerance-fulltext.html", title: "Repressive Tolerance (1965), in A Critique of Pure Tolerance (site of the Marcuse family)", x-philo-author: "Herbert Marcuse", x-philo-kind: primary }
   - { id: repressive-tolerance-postscript, resource: "https://www.marcuse.org/herbert/publications/1960s/1965-repressive-tolerance-fulltext.html#postscript", title: "Repressive Tolerance, postscript of 1968 (site of the Marcuse family)", x-philo-author: "Herbert Marcuse", x-philo-kind: primary }
   - { id: violence-1967, resource: "https://www.marcuse.org/herbert/pubs/60spubs/67endutopia/67EndUtopiaProbViol.htm#probvio", title: "The Problem of Violence and the Radical Opposition, lecture in West Berlin, July 1967 (site of the Marcuse family)", x-philo-author: "Herbert Marcuse", x-philo-kind: primary }
-  - { id: essay-liberation-3, resource: "https://www.marxists.org/reference/archive/marcuse/works/1969/essay-liberation.htm#s3", title: "An Essay on Liberation (1969), chapter 3: Subverting Forces, in Transition (Marxists Internet Archive)", x-philo-author: "Herbert Marcuse", x-philo-kind: primary }
   - { id: letter-heidegger-1947, resource: "https://www.marcuse.org/herbert/pubs/40spubs/47MarcuseHeidegger.htm#hm1", title: "Letter to Martin Heidegger, 28 August 1947, translated by Richard Wolin (site of the Marcuse family)", x-philo-author: "Herbert Marcuse", x-philo-kind: primary }
   - { id: letter-from-heidegger-1948, resource: "https://www.marcuse.org/herbert/pubs/40spubs/47MarcuseHeidegger.htm#mh2", title: "Letter to Herbert Marcuse, 20 January 1948, translated by Richard Wolin (site of the Marcuse family)", x-philo-author: "Martin Heidegger", x-philo-kind: primary }
   - { id: letter-heidegger-1948, resource: "https://www.marcuse.org/herbert/pubs/40spubs/47MarcuseHeidegger.htm#hm3", title: "Letter to Martin Heidegger, May 1948, translated by Richard Wolin (site of the Marcuse family)", x-philo-author: "Herbert Marcuse", x-philo-kind: primary }
@@ -46,7 +44,9 @@ sources:
   - { id: walzer-1966, resource: "https://dissentmagazine.org/article/on-the-nature-of-freedom/", title: "On the Nature of Freedom (Dissent, November–December 1966), opening paragraphs", x-philo-author: "Michael Walzer", x-philo-kind: secondary }
   - { id: macintyre-1969, resource: "https://www.nybooks.com/articles/1969/10/23/on-marcuse/", title: "On Marcuse (The New York Review of Books, 23 October 1969)", x-philo-author: "Alasdair MacIntyre", x-philo-kind: secondary }
   - { id: ingram-2024, resource: "https://ecommons.luc.edu/philosophy_facpubs/71/", title: "Revisiting Marcuse on Repressive Tolerance: A Twenty-First Century Retrospective (2024), abstract", x-philo-author: "David Ingram", x-philo-kind: secondary }
-generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:06:34Z" }
+generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:12:47Z" }
+verified:
+  - { by: "citation-checker/claude-opus-5-6", at: "2026-12-26T15:12:49Z" }
 x-philo-wikidata: Q60030
 x-philo-born: 1898
 x-philo-died: 1979
@@ -76,7 +76,7 @@ x-philo-edges:
   - type: influenced_by
     target: /thinkers/marx.md
     sources: [sep-marcuse-1, sep-marcuse-3-2, sep-marcuse-3-3]
-    note: He began to study Marxism after the First World War and took from Marx the theory of alienated labour.
+    note: The First World War and the German Revolution led him to study Marxism, and he took from Marx the theory of alienated labour.
   - type: influenced_by
     target: /works/economic-and-philosophic-manuscripts-of-1844.md
     sources: [sep-marcuse-3-2]
@@ -99,7 +99,7 @@ x-philo-edges:
     note: He separates the basic repression that life together needs from the surplus repression that serves domination.
   - type: develops
     target: /concepts/alienation.md
-    sources: [sep-marcuse-3-2, sep-critical-theory-3-1]
+    sources: [sep-marcuse-3-2]
     note: He reads alienated labour as the reversal of an activity in which human beings should form themselves.
   - type: develops
     target: /concepts/dialectic.md
@@ -112,7 +112,7 @@ x-philo-edges:
   - type: criticised
     target: /thinkers/heidegger.md
     sources: [sep-marcuse-3-1, letter-heidegger-1947, letter-heidegger-1948]
-    note: He objected that Heidegger's account of existence leaves out class and domination, and in 1947 asked him to disavow Nazism in public.
+    note: He objected that Heidegger's account of existence leaves out class and domination, and in 1947 urged him to avow in public that his views on Nazism had changed.
   - type: criticised
     target: /works/civilization-and-its-discontents.md
     sources: [sep-marcuse-4-1]
@@ -132,7 +132,7 @@ x-philo-resources:
 
 # Intro
 
-Herbert Marcuse (1898–1979) was a German philosopher of the [Frankfurt School](../schools/frankfurt-school.md), a circle that joined philosophy with the study of society.[^sep-marcuse][^sep-critical-theory-1-1] He came from a Jewish family, left Germany when the Nazis took power, and spent the rest of his life in the United States.[^sep-marcuse-1] His book [*One-Dimensional Man*](../works/one-dimensional-man.md) (1964) argues that a rich society can keep people unfree without terror, by making them comfortable.[^odm-intro][^odm-1] People "find their soul in their automobile", he wrote, and stop asking whether life could be different.[^odm-1] In the 1960s he became one of the best-known philosophers in the world, and people called him the guru of the student protests, a title he refused.[^sep-marcuse][^sep-marcuse-7]
+Herbert Marcuse (1898–1979) was a German philosopher of the [Frankfurt School](../schools/frankfurt-school.md), a circle that joined philosophy with the study of society.[^sep-marcuse][^sep-critical-theory-1-1] He came from a Jewish family, left Germany as the Nazis rose to power, and made his home in the United States from 1934.[^sep-marcuse-1] His book [*One-Dimensional Man*](../works/one-dimensional-man.md) (1964) argues that a rich society can keep people unfree without terror, by making them comfortable.[^odm-intro][^odm-1] People "find their soul in their automobile", he wrote, and stop asking whether life could be different.[^odm-1] In the 1960s he became one of the best-known philosophers in the world, and people called him the guru of the student protests, a title he refused.[^sep-marcuse][^sep-marcuse-7]
 
 # Medium
 
@@ -156,7 +156,7 @@ Freud had argued that civilization demands ever more [repression](../concepts/re
 
 Marcuse thought that most American workers had been absorbed into the system.[^violence-1967] He looked instead to outsiders, and later to students and to the women's movement, for a "Great Refusal".[^sep-critical-theory-1-5] Unlike [Adorno](adorno.md), he supported the student protests.[^sep-adorno-7-2][^sep-critical-theory-1-5]
 
-His essay "Repressive Tolerance" appeared in [*A Critique of Pure Tolerance*](../works/a-critique-of-pure-tolerance.md) (1965).[^repressive-tolerance] It argues that equal tolerance for all opinions, in a society where power is unequal, protects those who already hold power.[^repressive-tolerance] It therefore asks for "intolerance against movements from the Right and toleration of movements from the Left".[^repressive-tolerance] Marcuse granted that this meant censorship, and argued that an emergency justified it.[^repressive-tolerance]
+His essay "Repressive Tolerance" appeared in [*A Critique of Pure Tolerance*](../works/a-critique-of-pure-tolerance.md) (1965).[^repressive-tolerance] It argues that equal tolerance for all opinions, in a society where power is unequal, protects those who already hold power.[^repressive-tolerance] A liberating tolerance, it concludes, would mean "intolerance against movements from the Right and toleration of movements from the Left".[^repressive-tolerance] Marcuse granted that this meant censorship, and argued that an emergency justified it.[^repressive-tolerance]
 
 ## Critics
 
@@ -174,9 +174,9 @@ With no hope of a chair under the Nazis, he was hired by the Institute for Socia
 
 Between 1928 and 1932 Marcuse tried to join Heidegger's phenomenology to [Marxism](../schools/marxism.md).[^sep-marcuse-3-1] The expected revolution had failed, and the official theory taught that capitalism would collapse by itself, which left human agency with nothing to do.[^sep-marcuse-3-1] In *Being and Time* he found a call to radical action and a protest against treating human beings as things.[^sep-marcuse-3-1]
 
-He later called Heidegger's concreteness "to a great extent a phony, false concreteness".[^sep-marcuse-3-1] [Dasein](../terms/dasein.md), Heidegger's name for the human way of being, appears as a neutral category, without class or work, so the analysis never reaches domination.[^sep-marcuse-3-1] [Marx's](marx.md) [manuscripts of 1844](../works/economic-and-philosophic-manuscripts-of-1844.md), first published in 1932, gave him what he had missed in Heidegger.[^sep-marcuse-3-1][^sep-marcuse-3-2] His review of them reads labour as the activity in which human beings form themselves, and [alienation](../concepts/alienation.md) as the reversal of that activity under capitalism.[^sep-marcuse-3-2]
+He later called Heidegger's concreteness "to a great extent a phony, false concreteness".[^sep-marcuse-3-1] [Dasein](../terms/dasein.md), Heidegger's name for the human way of being, appears as a neutral category, without class or work, so the analysis never reaches domination.[^sep-marcuse-3-1] [Marx's](marx.md) [manuscripts of 1844](../works/economic-and-philosophic-manuscripts-of-1844.md), first published in 1932, made it easier to leave Heidegger and gave him the means for a critical account of human nature.[^sep-marcuse-3-1][^sep-marcuse-3-2] His review of them reads labour as the activity in which human beings form themselves, and [alienation](../concepts/alienation.md) as the reversal of that activity under capitalism.[^sep-marcuse-3-2]
 
-In August 1947 Marcuse wrote to Heidegger that a philosopher may err in politics, but not about a regime that killed millions of Jews, and asked him for a public avowal that his views had changed.[^letter-heidegger-1947] Heidegger replied in January 1948 that such an avowal had been impossible for him, and that the same charge held for one of the Allies if one wrote "East Germans" for "Jews".[^letter-from-heidegger-1948] Marcuse asked whether that sentence did not place him "outside of Logos", beyond the reach of any conversation, and refused to equate the annihilation of millions with forced relocation.[^letter-heidegger-1948]
+In August 1947 Marcuse wrote to Heidegger that a philosopher may err in politics, but not about a regime that killed millions of Jews, and that only a public avowal of changed views could free his name and work from Nazism.[^letter-heidegger-1947] Heidegger replied in January 1948 that an avowal after 1945 had been impossible for him, and that the same charge held for one of the Allies if one wrote "East Germans" for "Jews".[^letter-from-heidegger-1948] Marcuse asked whether that sentence did not place him "outside of Logos", beyond the reach of any conversation, and refused to equate the annihilation of millions with forced relocation.[^letter-heidegger-1948]
 
 ## Negative thinking
 
@@ -184,9 +184,9 @@ In an essay of 1937 Marcuse asked what becomes of critical theory if the forces 
 
 ## Freud and the performance principle
 
-[*Eros and Civilization*](../works/eros-and-civilization.md) (1955) answers the pessimism of [Freud's](freud.md) [*Civilization and Its Discontents*](../works/civilization-and-its-discontents.md).[^sep-marcuse-4-1]
+[*Eros and Civilization*](../works/eros-and-civilization.md) (1955) answers the bleak picture that [Freud](freud.md) had drawn in [*Civilization and Its Discontents*](../works/civilization-and-its-discontents.md).[^sep-marcuse-4-1]
 
-First, he argues, human drives are shaped by society and change with it, so Freud's account of [repression](../concepts/repression.md) describes a history and not a fate.[^sep-marcuse-4-1] Second, repression is of two kinds.[^sep-marcuse-4-2] Basic repression is the control of the drives that human life together requires; surplus repression is "the restrictions necessitated by social domination" (p. 35).[^sep-marcuse-4-2] In modern society the surplus enforces the "performance principle", under which people carry out set functions for an apparatus that they do not control (p. 45).[^sep-marcuse-4-2] Third, the productivity reached under this principle would allow much of that labour to be cut (p. 129).[^sep-marcuse-4-4] The problem is no longer a lack of resources but their distribution, and talk of scarcity now serves domination.[^sep-marcuse-4-4]
+First, he argues, human drives are not fixed by biology alone: society shapes them, and they change with it.[^sep-marcuse-4-1] Second, [repression](../concepts/repression.md) is of two kinds.[^sep-marcuse-4-2] Basic repression is the control of the drives that human life together requires; surplus repression is "the restrictions necessitated by social domination" (p. 35).[^sep-marcuse-4-2] In modern society the surplus enforces the "performance principle", under which people carry out set functions for an apparatus that they do not control (p. 45).[^sep-marcuse-4-2] Third, the productivity reached under this principle would allow much of that labour to be cut (p. 129).[^sep-marcuse-4-4] The problem is no longer a lack of resources but their distribution, and talk of scarcity now serves domination.[^sep-marcuse-4-4]
 
 What is repressed survives in fantasy and art, and Marcuse treats imagination as a guide to a society in which reason and gratification are reconciled (p. 224).[^sep-marcuse-4-5]
 
@@ -206,21 +206,21 @@ Art occupied Marcuse from his doctoral thesis of 1922, on the German artist nove
 
 ## Refusal and the 1960s
 
-The book ends with those outside the system, "the outcasts and outsiders, the exploited and persecuted of other races and other colors".[^odm-10] Their refusal may mark the beginning of an end, but it is "nothing but a chance".[^odm-10]
+The book ends with those outside the system, "the outcasts and outsiders, the exploited and persecuted of other races and other colors".[^odm-10] Their refusal may mark the beginning of the end of a period, but the book promises nothing: that they and the most advanced thought will meet is "nothing but a chance".[^odm-10]
 
-In West Berlin in July 1967 Marcuse called the student opposition "a decisive factor of transformation", though not a revolutionary force by itself.[^violence-1967] He defended civil disobedience as an old right of resistance, and argued that preaching nonviolence on principle reproduces the violence of existing institutions; to seek confrontation for its own sake he called irresponsible.[^violence-1967]
+In West Berlin in July 1967 Marcuse called the student opposition "a decisive factor of transformation", though not an immediate revolutionary force.[^violence-1967] He defended civil disobedience as an old right of resistance, and argued that preaching nonviolence on principle reproduces the violence of existing institutions; to seek confrontation for its own sake he called irresponsible.[^violence-1967]
 
-By 1969, as Alasdair MacIntyre observed, the perspective had changed, and utopia seemed to be at hand.[^macintyre-1969] *An Essay on Liberation* (1969) calls it "nonsense" to say that the middle-class opposition is replacing the proletariat.[^essay-liberation-3] It hopes for a "new sensibility", in which the life instincts gain the upper hand over aggression.[^sep-marcuse-7] In 1974 he called women's liberation perhaps the most important political movement of the time, and potentially the most radical.[^sep-marcuse-8] Angela Davis, who had studied with him, joined his demand to unite theory and practice to a critique of racism.[^sep-critical-theory-4-1-2]
+By 1969, as Alasdair MacIntyre observed, the perspective had changed, and utopia seemed to be at hand.[^macintyre-1969] *An Essay on Liberation* (1969) hopes for a "new sensibility", in which the life instincts gain the upper hand over aggression.[^sep-marcuse-7] In 1974 he called women's liberation perhaps the most important political movement of the time, and potentially the most radical.[^sep-marcuse-8] Angela Davis, who had studied with him, joined his demand to unite theory and practice to a critique of racism.[^sep-critical-theory-4-1-2]
 
 ## Repressive tolerance
 
 "Repressive Tolerance" was published in [*A Critique of Pure Tolerance*](../works/a-critique-of-pure-tolerance.md) (1965), with essays by Robert Paul Wolff and Barrington Moore.[^repressive-tolerance] The liberal case for tolerance, it argues, assumes a free and equal discussion among people who think independently.[^repressive-tolerance] Where power is unequal and opinion is managed, that condition fails, and impartial tolerance favours what is already established.[^repressive-tolerance] For Marcuse "the telos of tolerance is truth", and tolerance existed first of all for the sake of heretics.[^repressive-tolerance]
 
-Toleration of speech and assembly would therefore be withdrawn from groups that promote aggression, armament or discrimination by race and religion, or that oppose the extension of public services.[^repressive-tolerance] "Liberating tolerance, then, would mean intolerance against movements from the Right and toleration of movements from the Left."[^repressive-tolerance] He admits that this is censorship, and justifies it by an emergency: had tolerance been withdrawn from the Nazi leaders in time, there would have been a chance of avoiding Auschwitz and a world war.[^repressive-tolerance] He adds that no existing power would put the proposal into practice.[^repressive-tolerance] A postscript of 1968 says that the alternative is not the dictatorship of an elite but "the struggle for a real democracy".[^repressive-tolerance-postscript]
+Toleration of speech and assembly would therefore be withdrawn from groups that promote aggression, armament or discrimination by race and religion, or that oppose the extension of public services.[^repressive-tolerance] In education, restoring freedom of thought may even require "new and rigid restrictions on teachings and practices", namely on those that close the mind to alternatives.[^repressive-tolerance] "Liberating tolerance, then, would mean intolerance against movements from the Right and toleration of movements from the Left."[^repressive-tolerance] He admits that this is censorship, and justifies it by an emergency in which he sees the society of his own day.[^repressive-tolerance] Had tolerance been withdrawn from the Fascist and Nazi leaders in time, he argues, there would have been a chance of avoiding Auschwitz and a world war.[^repressive-tolerance] He adds that no existing power would put the proposal into practice.[^repressive-tolerance] A postscript of 1968 says that the alternative is not a dictatorship or an elite but "the struggle for a real democracy".[^repressive-tolerance-postscript]
 
 ## Debates
 
-**Is liberating tolerance a defence of freedom or an attack on it?** Henry David Aiken judged in 1966 that suppressing the Right was a cure "which would probably kill the patient".[^aiken-1966] David Spitz defended tolerance as the most basic rule of political life, one that dictatorships exclude.[^spitz-1966] Against Marcuse's idea of liberty as self-determination he set Hobbes's absence of chains, a dispute that Michael Walzer took up.[^walzer-1966] MacIntyre argued in 1969 that "the telos of tolerance is not truth, but rationality": whoever shuts out criticism loses the means of finding his own errors.[^macintyre-1969] In his view Marcuse makes the majority a passive object of re-education by a minority, and so repeats "part of the experience of Stalinism".[^macintyre-1969] David Ingram reads the essay differently, as provocation and irony in defence of dissent, which asks less for silencing the Right than for encouraging voices on the Left.[^ingram-2024]
+**Is liberating tolerance a defence of freedom or an attack on it?** Henry David Aiken judged in 1966 that suppressing the Right was a cure "which would probably kill the patient".[^aiken-1966] David Spitz opened his reply by calling tolerance the fundamental rule, the one that settles how all other rules are made, and one that dictatorships exclude.[^spitz-1966] Against Marcuse's idea of liberty as self-determination he set Hobbes's absence of chains; Michael Walzer began an article of the same year with these two definitions.[^walzer-1966] MacIntyre argued in 1969 that "the telos of tolerance is not truth, but rationality": whoever shuts out criticism loses the means of finding his own errors.[^macintyre-1969] In his view Marcuse makes the majority a passive object of re-education by a minority, and so invites us to repeat "part of the experience of Stalinism".[^macintyre-1969] David Ingram reads the essay differently, as provocation and irony in defence of dissent, which asks less for silencing the Right than for encouraging voices on the Left.[^ingram-2024]
 
 **How much of Heidegger remained?** Martin Jay holds that Marcuse dropped Heidegger's vocabulary when he joined the Institute; a letter by Adorno of 1935 still treats him as a Heideggerian, and Richard Wolin finds a muted trace even in the post-war work.[^sep-marcuse-3-1]
 
@@ -228,11 +228,11 @@ Toleration of speech and assembly would therefore be withdrawn from groups that 
 
 **Who kept faith with Freud?** Marcuse charged Erich Fromm and other revisionists with removing the critical force of psychoanalysis when they gave up the theory of the drives.[^sep-marcuse-4-5] Fromm answered that he had been misread, and Arnold Farr thinks that the two men wanted much the same.[^sep-marcuse-4-5] Jessica Benjamin and Nancy Chodorow object to the drive theory itself, since it leaves out how individuals develop through one another.[^sep-marcuse-8]
 
-**Is the theory elitist?** Farr sees a drift towards elitism in the idea of an "educational dictatorship", which appears in *Eros and Civilization* and in the essay on tolerance.[^sep-marcuse-3-1] The essay itself says that the problem is not such a dictatorship but "breaking the tyranny of public opinion and its makers".[^repressive-tolerance]
+**Is the theory elitist?** Farr sees a drift towards elitism in the idea of an "educational dictatorship", which he finds in *Eros and Civilization* and in the essay on tolerance.[^sep-marcuse-3-1] The essay answers Plato with "the democratic educational dictatorship of free men", all who have learned to think rationally and for themselves, and grants that in an indoctrinated society they would be few.[^repressive-tolerance] Yet it puts the problem elsewhere, in "breaking the tyranny of public opinion and its makers".[^repressive-tolerance]
 
 ## Open problems
 
-If domination is as complete as some pages suggest, it is hard to say where criticism could begin.[^sep-critical-theory-2-5] Marcuse left the matter undecided: the book "will vacillate throughout" between the view that society can contain all change and the view that forces exist which may break it open.[^odm-intro] The standard for true needs is disputed too: one objection is that a theory which rests so much on biology cannot tell true social needs from false ones.[^iep-frankfurt-2b] Another is that an objective account of needs, joined to a total diagnosis, invites paternalism or worse.[^sep-critical-theory-1-5] Finally, if people are content in their alienation, as Marcuse describes them, it no longer produces the conflict from which change could come.[^sep-alienation-3-3]
+If domination is as complete as some pages suggest, it is hard to say where criticism could begin.[^sep-critical-theory-2-5] Marcuse left the matter undecided: the book "will vacillate throughout" between the view that society can contain all change and the view that forces exist which may break it open.[^odm-intro] The standard for true needs is disputed too: one objection is that a theory which rests so much on biology cannot tell true social needs from false ones.[^iep-frankfurt-2b] Another is that an objective account of needs, joined to a total diagnosis, may lead to paternalism or even authoritarianism.[^sep-critical-theory-1-5] Finally, if people are content in their alienation, as Marcuse describes them, it no longer produces the conflict from which change could come.[^sep-alienation-3-3]
 
 [^sep-marcuse]: Farr, "Herbert Marcuse", SEP, introduction.
 [^sep-marcuse-1]: Farr, "Herbert Marcuse", SEP, section 1.
@@ -263,7 +263,6 @@ If domination is as complete as some pages suggest, it is hard to say where crit
 [^repressive-tolerance]: Marcuse, "Repressive Tolerance", 1965.
 [^repressive-tolerance-postscript]: Marcuse, "Repressive Tolerance", postscript of 1968.
 [^violence-1967]: Marcuse, "The Problem of Violence and the Radical Opposition", lecture, West Berlin, July 1967.
-[^essay-liberation-3]: Marcuse, *An Essay on Liberation*, 1969, chapter 3.
 [^letter-heidegger-1947]: Marcuse to Heidegger, 28 August 1947, trans. Wolin.
 [^letter-from-heidegger-1948]: Heidegger to Marcuse, 20 January 1948, trans. Wolin.
 [^letter-heidegger-1948]: Marcuse to Heidegger, May 1948, trans. Wolin (the page dates the German text 13 May and the English text 12 May).
