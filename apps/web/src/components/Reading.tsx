@@ -128,6 +128,11 @@ export function Reading({ entity, depth: asked, t, links, level, actions }: Read
             })}
           </nav>
           <Trust entity={entity} t={t} />
+          {entity.textLanguage !== "en" && (
+            <p className="small" data-testid="translated">
+              {t.translatedQuotes}
+            </p>
+          )}
         </>
       )}
 
