@@ -1,7 +1,7 @@
 ---
 type: Thinker
 title: "Albert Camus"
-description: "Escritor, periodista y filósofo francés,"
+description: "Escritor, periodista y filósofo francés"
 status: draft
 generated: { by: "claude-code/claude-opus-5-6", at: "2026-12-26T15:12:20Z" }
 x-philo-translation-of: { sha256: "ac723a241a5023ec28e21a39fbb74a42211453f1dfd1f59fcaf9659543edeb0f" }
