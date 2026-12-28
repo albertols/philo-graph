@@ -207,6 +207,13 @@ function canonicalFindings(bundle: Bundle, parsed: ReadonlyMap<string, Parsed>):
         );
       } else if (!isEdgeAllowed(edge.type, data.type, target)) {
         error("edge-not-allowed", `"${edge.type}" cannot join a ${data.type} to a ${target}`);
+      } else if (edge.type === "authored") {
+        const work = parsed.get(edge.target)?.data;
+        const year = work?.type === "Work" ? work["x-philo-year"]?.year : undefined;
+        const born = data.type === "Thinker" ? data["x-philo-born"]?.year : undefined;
+        if (year !== undefined && born !== undefined && year < born) {
+          error("work-before-author", `"${edge.target}" has the year ${year}, before the birth in ${born}`);
+        }
       }
     }
 

@@ -120,6 +120,18 @@ describe("canonical bundle", () => {
     expect(codes(root)).toEqual(["source-unknown"]);
   });
 
+  it("AC-001-23 reports a work that is older than its author", () => {
+    const work = (year: string) => ({
+      "en/thinkers/hume.md": concept(`${SOURCED_HUME}
+x-philo-born: 1711
+x-philo-edges: [{ type: authored, target: /works/treatise.md, sources: [w] }]`),
+      "en/works/treatise.md": concept(`type: Work\ntitle: A Treatise\ndescription: A book.\n${year}`),
+    });
+    expect(codes(content(work("x-philo-year: { year: 1700, circa: true }")))).toEqual(["work-before-author"]);
+    expect(codes(content(work("x-philo-year: 1739")))).toEqual([]);
+    expect(codes(content(work("")))).toEqual([]);
+  });
+
   it("AC-001-07 reports an edge that is written twice and an edge to its own file", () => {
     const twice = KANT.replace(
       "x-philo-edges:",
