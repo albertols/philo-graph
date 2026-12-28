@@ -16,6 +16,23 @@
   position: static;
 }
 
+.copy-words {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.copy-words:hover {
+  color: var(--text);
+}
+
 .view-switch {
   display: inline-flex;
   padding: 2px;
@@ -199,6 +216,7 @@
   border-radius: 50%;
   background: color-mix(in srgb, var(--dot) 30%, var(--surface));
   object-fit: cover;
+  object-position: 50% 20%;
 }
 
 .life-name {
@@ -288,5 +306,21 @@
   /* The place of the button that folds the list. */
   .stage-bar {
     max-width: calc(100% - 60px);
+  }
+}
+
+@media (max-width: 520px) {
+  .stage-bar .counts small {
+    display: none;
+  }
+
+  /* The icon alone, until there is something to say. A screen reader still gets the name. */
+  .copy-words:not([data-copied]) span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

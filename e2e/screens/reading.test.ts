@@ -104,7 +104,7 @@ describe("the reading pane", () => {
   it("AC-006-09 shows the author and the licence of a portrait, with a link to its source", async () => {
     await open("/en/explore?node=thinkers%2Fhume");
     const portrait = screen.page.locator(".portrait");
-    expect(await portrait.locator("figcaption").textContent()).toBe("Portrait: Allan Ramsay, PD");
+    expect(await portrait.locator("figcaption").textContent()).toBe("Portrait: Allan Ramsay, public domain");
     expect(await portrait.locator("a").getAttribute("href")).toBe(
       "https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg",
     );

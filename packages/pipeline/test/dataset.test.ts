@@ -96,7 +96,11 @@ describe("the dataset", () => {
     const medium = entity("en", "thinkers/kant").texts.medium;
     expect(medium?.notes).toEqual([
       { number: 1, source: "prolegomena", html: "Kant, <em>Prolegomena</em>, preface." },
-      { number: 2, source: "wikidata", html: "Wikidata, item Q9312." },
+      {
+        number: 2,
+        source: "sep",
+        html: "Stanford Encyclopedia of Philosophy, <em>Immanuel Kant</em>, section 1.",
+      },
     ]);
     // The same note is cited twice and keeps its number.
     expect(medium?.html.match(/data-note="1"/g)).toHaveLength(2);
@@ -222,6 +226,13 @@ describe("the dataset", () => {
     expect(dataset.graphs.en.nodes.find((node) => node.id === "works/critique-of-pure-reason")?.era).toBe(
       "eras/early-modern",
     );
+  });
+
+  it("AC-004-14 leaves the years of a life out of the description", () => {
+    const written = loadContent(FIXTURE).bundles.get("en")?.concepts.get("/thinkers/kant.md")
+      ?.frontmatter?.description;
+    expect(written).toMatch(/ \(1724-1804\)$/);
+    expect(entity("en", "thinkers/kant").description).toBe(String(written).replace(" (1724-1804)", ""));
   });
 
   it("AC-009-02 gives the graph the end of each life, for the timeline", () => {

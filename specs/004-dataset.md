@@ -28,6 +28,7 @@ committed in `content/wikimedia/`, so a start needs no network.
 - **AC-004-11** The dataset has a version: a hash of the content, the Wikimedia files and the builder. `pnpm start` builds a new database only when no database of that version exists.
 - **AC-004-12** An image of an entity is stored with its type, author, licence and source.
 - **AC-004-13** In a French text the space before `:`, `;`, `?`, `!` and `»`, and the space after `«`, never breaks a line.
+- **AC-004-14** The description of a thinker does not repeat the years of the life: they are facts of their own. Wikidata often writes "German philosopher (1724-1804)".
 
 ## Out of scope
 

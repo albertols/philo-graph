@@ -1,10 +1,12 @@
 // The API as a value: `createApp` takes a store and gives a Hono application. The web server
 // mounts it under its own port, and `server.ts` runs it alone. It only reads.
-// Decision: docs/adr/0007-api.md. Specs: specs/005-api.md, specs/007-search.md, specs/008-paths.md
+// Decision: docs/adr/0007-api.md. Specs: specs/005-api.md, specs/007-search.md, specs/008-paths.md, specs/010-hover-cards.md, specs/011-credits.md
 
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   CANONICAL_LANGUAGE,
+  cardDocument,
+  creditsDocument,
   ENTITY_DIRECTORIES,
   ENTITY_ID,
   type EntityType,
@@ -17,6 +19,8 @@ import {
   searchDocument,
 } from "@philo-graph/schema";
 import type { Store } from "@philo-graph/store";
+import { cardOf } from "./card.ts";
+import { createCredits } from "./credits.ts";
 import { createPathFinder } from "./paths.ts";
 
 export const healthSchema = z
@@ -86,23 +90,34 @@ const graphRoute = createRoute({
   },
 });
 
+/** The two parts of the id of an entity, as its address has them. */
+const entityPath = z.object({
+  directory: z
+    .enum(Object.values(ENTITY_DIRECTORIES) as [string, ...string[]])
+    .openapi({ example: "thinkers" }),
+  slug: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9-]*$/)
+    .openapi({ example: "kant" }),
+});
+
 const entityRoute = createRoute({
   method: "get",
   path: "/api/entities/{directory}/{slug}",
   summary: "One entity: its facts, its texts at three depths, its sources and its links.",
   request: {
-    params: z.object({
-      directory: z
-        .enum(Object.values(ENTITY_DIRECTORIES) as [string, ...string[]])
-        .openapi({ example: "thinkers" }),
-      slug: z
-        .string()
-        .regex(/^[a-z0-9][a-z0-9-]*$/)
-        .openapi({ example: "kant" }),
-    }),
+    params: entityPath,
     query: z.object({ lang: language }),
   },
   responses: { 200: json("The entity.", entityDocument), ...failures },
+});
+
+const cardRoute = createRoute({
+  method: "get",
+  path: "/api/entities/{directory}/{slug}/card",
+  summary: "One entity in one look: its facts, its picture and the first sentences about it.",
+  request: { params: entityPath, query: z.object({ lang: language }) },
+  responses: { 200: json("The card.", cardDocument), ...failures },
 });
 
 const searchRoute = createRoute({
@@ -144,6 +159,14 @@ const pathsRoute = createRoute({
     }),
   },
   responses: { 200: json("The chains, best first.", pathsDocument), ...failures },
+});
+
+const creditsRoute = createRoute({
+  method: "get",
+  path: "/api/credits",
+  summary: "Every image with its author and licence, and everything that the texts cite.",
+  request: { query: z.object({ lang: language }) },
+  responses: { 200: json("The credits.", creditsDocument), ...failures },
 });
 
 const assetRoute = createRoute({
@@ -201,6 +224,13 @@ export function createApp({ store, version }: AppOptions): OpenAPIHono {
     return context.json(entity, 200);
   });
 
+  app.openapi(cardRoute, async (context) => {
+    const { directory, slug } = context.req.valid("param");
+    const entity = await store.entity(`${directory}/${slug}`, context.req.valid("query").lang);
+    if (entity === undefined) return context.json({ error: "not_found" } as const, 404);
+    return context.json(cardOf(entity), 200);
+  });
+
   app.openapi(searchRoute, async (context) => {
     const { q, lang, kind, limit } = context.req.valid("query");
     const options = { language: lang, limit, ...(kind === undefined ? {} : { types: kind }) };
@@ -215,6 +245,11 @@ export function createApp({ store, version }: AppOptions): OpenAPIHono {
     if (found === undefined) return context.json({ error: "not_found" } as const, 404);
     return context.json(found, 200);
   });
+
+  const credits = createCredits(store);
+  app.openapi(creditsRoute, async (context) =>
+    context.json(await credits(context.req.valid("query").lang), 200),
+  );
 
   app.openapi(assetRoute, async (context) => {
     const { kind, directory, file } = context.req.valid("param");

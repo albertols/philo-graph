@@ -1,7 +1,7 @@
 ---
 id: "011"
 title: Credits
-status: planned
+status: accepted
 milestone: M2
 adr: ["0014"]
 ---

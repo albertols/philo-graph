@@ -161,6 +161,7 @@
 img.hit-mark {
   border: 2px solid var(--dot, var(--node-other));
   object-fit: cover;
+  object-position: 50% 20%;
 }
 
 .hit-text {

@@ -1,7 +1,7 @@
 ---
 id: "010"
 title: Hover cards
-status: planned
+status: accepted
 milestone: M2
 adr: ["0016"]
 ---
@@ -21,6 +21,7 @@ look and opens the entity in a tab of its own.
 - **AC-010-06** The card opens the entity as a page in a new tab.
 - **AC-010-07** The card is never cut by the edge of the window, and never stands under the pointer.
 - **AC-010-08** A touch opens the entity at once, without a card.
+- **AC-010-09** The card of a name in a list stands beside the list where the window has room, so that the next names stay visible.
 
 ## Out of scope
 

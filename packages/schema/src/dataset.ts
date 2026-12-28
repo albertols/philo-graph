@@ -163,6 +163,42 @@ export const entityDocument = z.object({
 });
 export type EntityDocument = z.infer<typeof entityDocument>;
 
+/** Enough to say who or what an entity is, in one look. */
+export const cardDocument = entityDocument
+  .pick({
+    id: true,
+    type: true,
+    title: true,
+    description: true,
+    born: true,
+    died: true,
+    living: true,
+    year: true,
+    era: true,
+    image: true,
+  })
+  .extend({
+    /** The first sentences, as plain text. "own" is a text of the platform. */
+    text: z
+      .discriminatedUnion("origin", [
+        z.object({
+          origin: z.literal("own"),
+          words: z.string(),
+          language,
+          trust: trustDocument.pick({ tier: true, humanAuthored: true }),
+        }),
+        z.object({
+          origin: z.literal("wikipedia"),
+          words: z.string(),
+          language,
+          licence: z.string(),
+          url: z.string(),
+        }),
+      ])
+      .optional(),
+  });
+export type CardDocument = z.infer<typeof cardDocument>;
+
 /** An entity as a step of a path or a line of a list shows it. */
 export const entitySummary = graphNode.pick({
   id: true,
@@ -196,6 +232,34 @@ export const pathsDocument = z.object({
   elsewhere: z.object({ any: z.boolean(), back: z.boolean() }).optional(),
 });
 export type PathsDocument = z.infer<typeof pathsDocument>;
+
+const cited = z.object({
+  title: z.string(),
+  author: z.string().optional(),
+  url: z.string(),
+  /** The number of footnotes in the English texts. */
+  citations: z.int().positive(),
+});
+
+/** Whom the platform credits. */
+export const creditsDocument = z.object({
+  images: z.array(
+    z.object({
+      entity: graphNode.pick({ id: true, type: true, label: true }),
+      path: z.string(),
+      author: z.string(),
+      licence: z.string(),
+      source: z.string(),
+    }),
+  ),
+  /** The number of entities with an identity from Wikidata, and with a summary from Wikipedia. */
+  counts: z.object({ wikidata: z.int(), wikipedia: z.int() }),
+  encyclopedias: z.array(
+    z.object({ name: z.string(), url: z.string(), citations: z.int(), articles: z.array(cited) }),
+  ),
+  works: z.array(cited),
+});
+export type CreditsDocument = z.infer<typeof creditsDocument>;
 
 /** How a search found an entity: by its name, by a name spelt almost so, or by the words of a text. */
 export const SEARCH_MATCHES = ["name", "close", "text"] as const;

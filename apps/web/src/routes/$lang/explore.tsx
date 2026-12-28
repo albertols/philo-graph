@@ -15,7 +15,7 @@ import { ClientOnly, createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GraphCanvas } from "../../components/GraphCanvas.tsx";
 import { PathPane } from "../../components/PathPane.tsx";
-import { Reading, type ReadingLinks } from "../../components/Reading.tsx";
+import { CopyButton, Reading, type ReadingLinks } from "../../components/Reading.tsx";
 import { SearchDialog } from "../../components/SearchDialog.tsx";
 import { Timeline } from "../../components/Timeline.tsx";
 import { STRINGS, type Strings } from "../../i18n.ts";
@@ -221,6 +221,7 @@ function Explore() {
         to="."
         search={(previous) => ({ ...previous, node: id, depth: undefined, ...leaving(id) })}
         resetScroll={false}
+        data-entity={id}
       >
         {children}
       </Link>
@@ -317,8 +318,11 @@ function Explore() {
               </>
             ) : (
               <>
-                <span data-testid="count-nodes">{shown.nodes.length}</span> {t.nodes} ·{" "}
-                <span data-testid="count-links">{shown.edges.length}</span> {t.links}
+                <span data-testid="count-nodes">{shown.nodes.length}</span> {t.nodes}
+                <small>
+                  {" · "}
+                  <span data-testid="count-links">{shown.edges.length}</span> {t.links}
+                </small>
               </>
             )}
           </p>
@@ -337,12 +341,13 @@ function Explore() {
               </Link>
             ))}
           </nav>
+          <CopyButton value={() => location.href} t={t} words={[t.copyView, t.copiedView]} />
+          {shownText === undefined && search.view === undefined && (
+            <p className="hint" data-testid="hint">
+              {t.pickBody}
+            </p>
+          )}
         </div>
-        {shownText === undefined && search.view === undefined && (
-          <p className="hint" data-testid="hint">
-            {t.pickBody}
-          </p>
-        )}
         {search.view === undefined && <Legend graph={graph} t={t} />}
       </section>
 
@@ -549,6 +554,7 @@ function EntityList({
                       depth: undefined,
                       ...leaving(node.id),
                     })}
+                    data-entity={node.id}
                     aria-current={node.id === selected ? "true" : undefined}
                     data-kind={node.type}
                     data-era={kind === "Thinker" ? node.era : undefined}

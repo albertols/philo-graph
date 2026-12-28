@@ -83,8 +83,9 @@ const en = {
   legendDashed: "from Wikidata, not yet verified",
   legendTime: "Thinkers stand in the order of their birth, from left to right.",
   pick: "Choose a thinker, a school or an idea",
-  pickBody: "Click a node in the graph or a name in the list. Its text opens here.",
+  pickBody: "Click a node in the graph or a name in the list to read about it.",
   openPage: "Open as a page",
+  openTab: "Open in a new tab",
   seeInGraph: "See in the graph",
   noGraph: "The graph needs JavaScript. The list on the left has every entity.",
 
@@ -160,7 +161,36 @@ const en = {
   lives: "lives",
   foldYears: (count: number) => `${count} years`,
   timelineEmpty: "The timeline shows lives. Tick “Thinkers” to see them.",
-  timelineHint: "Click a bar for a life or a mark for a work. Its text opens here.",
+  timelineHint: "Click a bar for a life or a mark for a work to read about it.",
+
+  // Credits
+  credits: "Credits",
+  creditsLead:
+    "This platform stands on the work of others. Here you see whom to credit, and how each part may be used.",
+  creditsUse: "Use it yourself",
+  creditsTexts: "The texts",
+  creditsTextsBody:
+    "An AI (Claude) drafted them from the sources below. Each one says so until a person has reviewed it. You may share and adapt them with the credit “philo-graph contributors” and under the same licence.",
+  creditsCode: "The code",
+  creditsCodeBody: "It is free software: you may run it, change it and share it.",
+  creditsData: "Open data",
+  creditsWikidata: (count: number) =>
+    `Identity, names, dates and a part of the links, for ${count} entries. A link that nobody else confirms is marked “unverified”.`,
+  creditsWikipedia: (count: number) =>
+    `The summaries marked “From Wikipedia”, in ${count} entries. Each one links the version that it was taken from.`,
+  creditsCommons: "The portraits. Each one has its own author and its own licence.",
+  creditsEachLicence: "See each image",
+  creditsEncyclopedias: "Encyclopedias",
+  creditsNotCopied:
+    "The texts cite these articles and never copy them. They belong to their authors, and they are the best place to read on.",
+  creditsCitations: (count: number) => (count === 1 ? "1 citation" : `${count} citations`),
+  creditsArticles: (count: number) => (count === 1 ? "1 article" : `${count} articles`),
+  creditsWorks: "Books and papers",
+  creditsImages: "Images",
+  creditsSource: "Source",
+  publicDomain: "public domain",
+  copyView: "Copy link",
+  copiedView: "Link copied",
 
   // Path finder
   findPath: "Find a path",
@@ -268,8 +298,9 @@ const es: Strings = {
   legendDashed: "de Wikidata, aún sin verificar",
   legendTime: "Los pensadores aparecen por orden de nacimiento, de izquierda a derecha.",
   pick: "Elige un pensador, una escuela o una idea",
-  pickBody: "Haz clic en un nodo del grafo o en un nombre de la lista. Su texto se abre aquí.",
+  pickBody: "Haz clic en un nodo del grafo o en un nombre de la lista para leer su texto.",
   openPage: "Abrir como página",
+  openTab: "Abrir en otra pestaña",
   seeInGraph: "Ver en el grafo",
   noGraph: "El grafo necesita JavaScript. La lista de la izquierda contiene todas las entidades.",
 
@@ -343,8 +374,35 @@ const es: Strings = {
   lives: "vidas",
   foldYears: (count) => `${count} años`,
   timelineEmpty: "La cronología muestra vidas. Marca «Pensadores» para verlas.",
-  timelineHint:
-    "Haz clic en una barra para ver una vida o en una marca para ver una obra. Su texto se abre aquí.",
+  timelineHint: "Haz clic en una barra (una vida) o en una marca (una obra) para leer su texto.",
+
+  credits: "Créditos",
+  creditsLead:
+    "Esta plataforma se apoya en el trabajo de otros. Aquí ves a quién citar y cómo se puede usar cada parte.",
+  creditsUse: "Úsalo tú también",
+  creditsTexts: "Los textos",
+  creditsTextsBody:
+    "Los redactó una IA (Claude) a partir de las fuentes de abajo. Cada uno lo dice hasta que una persona lo revise. Puedes compartirlos y adaptarlos con el crédito «philo-graph contributors» y bajo la misma licencia.",
+  creditsCode: "El código",
+  creditsCodeBody: "Es software libre: puedes ejecutarlo, cambiarlo y compartirlo.",
+  creditsData: "Datos abiertos",
+  creditsWikidata: (count) =>
+    `Identidad, nombres, fechas y una parte de los vínculos, en ${count} entradas. Un vínculo que nadie más confirma lleva la marca «sin verificar».`,
+  creditsWikipedia: (count) =>
+    `Los resúmenes con la marca «De Wikipedia», en ${count} entradas. Cada uno enlaza la versión de la que se tomó.`,
+  creditsCommons: "Los retratos. Cada uno tiene su autor y su licencia.",
+  creditsEachLicence: "Ver cada imagen",
+  creditsEncyclopedias: "Enciclopedias",
+  creditsNotCopied:
+    "Los textos citan estos artículos y nunca los copian. Pertenecen a sus autores y son el mejor lugar para seguir leyendo.",
+  creditsCitations: (count) => (count === 1 ? "1 cita" : `${count} citas`),
+  creditsArticles: (count) => (count === 1 ? "1 artículo" : `${count} artículos`),
+  creditsWorks: "Libros y artículos",
+  creditsImages: "Imágenes",
+  creditsSource: "Fuente",
+  publicDomain: "dominio público",
+  copyView: "Copiar enlace",
+  copiedView: "Enlace copiado",
 
   findPath: "Buscar un camino",
   pathTo: (name) => `Camino desde ${name} hasta…`,
@@ -451,8 +509,9 @@ const fr: Strings = {
   legendDashed: "de Wikidata, pas encore vérifié",
   legendTime: "Les penseurs sont placés par ordre de naissance, de gauche à droite.",
   pick: "Choisissez un penseur, une école ou une idée",
-  pickBody: "Cliquez sur un nœud du graphe ou sur un nom de la liste. Son texte s’ouvre ici.",
+  pickBody: "Cliquez sur un nœud du graphe ou sur un nom de la liste pour lire son texte.",
   openPage: "Ouvrir comme page",
+  openTab: "Ouvrir dans un autre onglet",
   seeInGraph: "Voir dans le graphe",
   noGraph: "Le graphe a besoin de JavaScript. La liste à gauche contient toutes les entités.",
 
@@ -525,8 +584,36 @@ const fr: Strings = {
   viewTimeline: "Chronologie",
   lives: "vies",
   foldYears: (count) => `${count} ans`,
-  timelineEmpty: "La chronologie montre des vies. Cochez « Penseurs » pour les voir.",
-  timelineHint: "Cliquez sur une barre pour une vie ou sur une marque pour une œuvre. Son texte s’ouvre ici.",
+  timelineEmpty: "La chronologie montre des vies. Cochez «\u00a0Penseurs\u00a0» pour les voir.",
+  timelineHint: "Cliquez sur une barre (une vie) ou sur une marque (une œuvre) pour lire son texte.",
+
+  credits: "Crédits",
+  creditsLead:
+    "Cette plateforme s’appuie sur le travail d’autrui. Voici qui citer, et comment chaque partie peut être utilisée.",
+  creditsUse: "À vous de l’utiliser",
+  creditsTexts: "Les textes",
+  creditsTextsBody:
+    "Une IA (Claude) les a rédigés à partir des sources ci-dessous. Chacun le dit tant qu’une personne ne l’a pas relu. Vous pouvez les partager et les adapter avec la mention «\u00a0philo-graph contributors\u00a0» et sous la même licence.",
+  creditsCode: "Le code",
+  creditsCodeBody: "C’est un logiciel libre\u00a0: vous pouvez l’exécuter, le modifier et le partager.",
+  creditsData: "Données ouvertes",
+  creditsWikidata: (count) =>
+    `Identité, noms, dates et une partie des liens, pour ${count} entrées. Un lien que personne d’autre ne confirme porte la marque «\u00a0non vérifié\u00a0».`,
+  creditsWikipedia: (count) =>
+    `Les résumés marqués «\u00a0De Wikipédia\u00a0», dans ${count} entrées. Chacun renvoie à la version dont il est tiré.`,
+  creditsCommons: "Les portraits. Chacun a son auteur et sa licence.",
+  creditsEachLicence: "Voir chaque image",
+  creditsEncyclopedias: "Encyclopédies",
+  creditsNotCopied:
+    "Les textes citent ces articles et ne les copient jamais. Ils appartiennent à leurs auteurs, et c’est là qu’il faut poursuivre la lecture.",
+  creditsCitations: (count) => (count === 1 ? "1 citation" : `${count} citations`),
+  creditsArticles: (count) => (count === 1 ? "1 article" : `${count} articles`),
+  creditsWorks: "Livres et articles",
+  creditsImages: "Images",
+  creditsSource: "Source",
+  publicDomain: "domaine public",
+  copyView: "Copier le lien",
+  copiedView: "Lien copié",
 
   findPath: "Chercher un chemin",
   pathTo: (name) => `Chemin depuis ${name} jusqu’à…`,

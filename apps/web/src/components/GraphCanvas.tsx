@@ -10,8 +10,9 @@ import { useEffect, useRef, useState } from "react";
 import type Sigma from "sigma";
 import type { FragmentLayer } from "sigma/rendering";
 import type { Strings } from "../i18n.ts";
-import { type Candidate, frame, placeNames, type Side } from "../lib/stage.ts";
+import { type Box, type Candidate, frame, placeNames, type Side } from "../lib/stage.ts";
 import type { Theme } from "../lib/theme.ts";
+import { usePointAt } from "./HoverCards.tsx";
 
 /** Nodes and links that stand in the foreground. */
 interface Marked {
@@ -62,6 +63,9 @@ interface Live {
   framed: View | undefined;
 }
 type View = { x: number; y: number; ratio: number };
+
+/** The room of a name under its node, in pixels. */
+const NAME_HEIGHT = 20;
 
 const SHAPES: Partial<Record<EntityType, string>> = {
   School: "diamond",
@@ -133,6 +137,7 @@ export function GraphCanvas({ graph, hidden, selected, path, theme, t, onSelect 
   const live = useRef<Live | null>(null);
   const select = useRef(onSelect);
   select.current = onSelect;
+  const pointing = useRef(usePointAt());
   const wanted = useRef({ chosen: selected, path });
   wanted.current = { chosen: selected, path };
   const [failed, setFailed] = useState(false);
@@ -289,10 +294,12 @@ export function GraphCanvas({ graph, hidden, selected, path, theme, t, onSelect 
       renderer.on("enterNode", ({ node }) => {
         state.hovered = node;
         focus(state);
+        pointing.current({ id: node, box: () => boxOf(state, node, element) });
       });
       renderer.on("leaveNode", () => {
         state.hovered = undefined;
         focus(state);
+        pointing.current(undefined);
       });
       focus(state);
       if (camera === undefined) centre(state, 0);
@@ -415,6 +422,17 @@ export function GraphCanvas({ graph, hidden, selected, path, theme, t, onSelect 
       </div>
     </div>
   );
+}
+
+/** Where a node and its name are in the window, for the card beside it. */
+function boxOf({ renderer }: Live, node: string, element: HTMLElement): Box | undefined {
+  const at = renderer.getNodeDisplayData(node);
+  if (at === undefined) return undefined;
+  const { x, y } = renderer.framedGraphToViewport(at);
+  const stage = element.getBoundingClientRect();
+  const radius = renderer.scaleSize(at.size, renderer.getCamera().getState().ratio);
+  const [left, top] = [stage.left + x, stage.top + y];
+  return { left: left - radius, right: left + radius, top: top - radius, bottom: top + radius + NAME_HEIGHT };
 }
 
 /** What stands in the foreground when the pointer is on no node: the path, or the chosen entity. */

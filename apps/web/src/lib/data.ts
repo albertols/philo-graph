@@ -3,7 +3,15 @@
 
 import { ENTITY_ID, LANGUAGES, type Language, type PathVia, SEARCH_LIMIT } from "@philo-graph/schema";
 import { createServerFn } from "@tanstack/react-start";
-import { readEntity, readGraph, readHealth, readPaths, readSearch } from "../server/api.ts";
+import {
+  readCard,
+  readCredits,
+  readEntity,
+  readGraph,
+  readHealth,
+  readPaths,
+  readSearch,
+} from "../server/api.ts";
 
 const isLanguage = (value: unknown): value is Language => LANGUAGES.some((language) => language === value);
 
@@ -18,12 +26,22 @@ export const getGraph = createServerFn({ method: "GET" })
   .validator(language)
   .handler(({ data }) => readGraph(data));
 
+export const getCredits = createServerFn({ method: "GET" })
+  .validator(language)
+  .handler(({ data }) => readCredits(data));
+
+const entityInLanguage = (input: { id: string; language: Language }) => {
+  if (!ENTITY_ID.test(input.id)) throw new Error("Unknown entity");
+  return { id: input.id, language: language(input.language) };
+};
+
 export const getEntity = createServerFn({ method: "GET" })
-  .validator((input: { id: string; language: Language }) => {
-    if (!ENTITY_ID.test(input.id)) throw new Error("Unknown entity");
-    return { id: input.id, language: language(input.language) };
-  })
+  .validator(entityInLanguage)
   .handler(({ data }) => readEntity(data.id, data.language));
+
+export const getCard = createServerFn({ method: "GET" })
+  .validator(entityInLanguage)
+  .handler(({ data }) => readCard(data.id, data.language));
 
 export const getSearch = createServerFn({ method: "GET" })
   .validator((input: { query: string; language: Language; kind?: string }) => {

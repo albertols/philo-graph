@@ -3,6 +3,8 @@
 
 import { createApp, type Health, healthSchema, openStore, VERSION } from "@philo-graph/api";
 import type {
+  CardDocument,
+  CreditsDocument,
   EntityDocument,
   GraphDocument,
   Language,
@@ -64,6 +66,16 @@ export async function readSearch(query: string, language: Language, kind?: strin
   const found = await read<SearchDocument>(`/api/search?${parameters}`);
   if (found === null) throw new Error("The search was refused");
   return found;
+}
+
+/** What a hover card says of an entity, or null when there is no such entity. */
+export function readCard(id: string, language: Language): Promise<CardDocument | null> {
+  return read<CardDocument>(`/api/entities/${id}/card?lang=${language}`);
+}
+
+/** Whom the platform credits. */
+export function readCredits(language: Language): Promise<CreditsDocument | null> {
+  return read<CreditsDocument>(`/api/credits?lang=${language}`);
 }
 
 /** The shortest chains between two entities, or null when one of them does not exist. */

@@ -209,15 +209,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+.counts small {
+  font-size: inherit;
+}
+
 .counts span {
   color: var(--text);
   font-weight: 700;
 }
 
 .hint {
-  position: absolute;
-  top: 12px;
-  left: 50%;
   margin: 0;
   padding: 4px 14px;
   border-radius: var(--radius-pill);
@@ -225,8 +226,6 @@
   color: var(--accent-text);
   font-size: 13px;
   font-weight: 500;
-  transform: translateX(-50%);
-  white-space: nowrap;
 }
 
 .legend {
@@ -347,15 +346,5 @@
   /* Until the browser has taken over, the list that will start folded is not shown. */
   .explore[data-filters="auto"] .filters .pane-body {
     display: none;
-  }
-
-  .hint {
-    top: 52px;
-    right: 12px;
-    left: 12px;
-    border-radius: var(--radius);
-    text-align: center;
-    transform: none;
-    white-space: normal;
   }
 }

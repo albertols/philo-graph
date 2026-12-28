@@ -1,6 +1,7 @@
 import { LANGUAGES, type Language } from "@philo-graph/schema";
 import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { HoverCards } from "../../components/HoverCards.tsx";
 import { SearchDialog, SearchIcon } from "../../components/SearchDialog.tsx";
 import { STRINGS, type Strings } from "../../i18n.ts";
 import { setTheme, useTheme } from "../../lib/theme.ts";
@@ -19,7 +20,7 @@ function LanguageLayout() {
   const { lang } = Route.useParams();
   const t = STRINGS[lang];
   return (
-    <>
+    <HoverCards language={lang} t={t}>
       <header className="top">
         <Link className="brand" to="/$lang" params={{ lang }} aria-label="philo-graph">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
@@ -33,6 +34,14 @@ function LanguageLayout() {
         <nav className="top-nav">
           <Link to="/$lang/explore" params={{ lang }} activeProps={{ "aria-current": "page" }}>
             {t.explore}
+          </Link>
+          <Link
+            className="to-credits"
+            to="/$lang/credits"
+            params={{ lang }}
+            activeProps={{ "aria-current": "page" }}
+          >
+            {t.credits}
           </Link>
         </nav>
         <Search language={lang} t={t} />
@@ -54,7 +63,12 @@ function LanguageLayout() {
         </nav>
       </header>
       <Outlet />
-    </>
+      <footer className="site-foot">
+        <Link to="/$lang/credits" params={{ lang }}>
+          {t.credits}
+        </Link>
+      </footer>
+    </HoverCards>
   );
 }
 

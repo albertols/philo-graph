@@ -32,6 +32,8 @@ export interface Store {
   info(): Promise<StoreInfo>;
   graph(language: Language): Promise<GraphDocument | undefined>;
   entity(id: string, language: Language): Promise<EntityDocument | undefined>;
+  /** Every entity in one language, in the order of the ids. */
+  entities(language: Language): Promise<EntityDocument[]>;
   asset(path: string): Promise<AssetDocument | undefined>;
   search(query: string, options: SearchOptions): Promise<SearchDocument>;
   close(): Promise<void>;
@@ -117,6 +119,13 @@ function wrap(database: PGlite): Store {
         [id, language],
       );
       return result.rows[0]?.document;
+    },
+    async entities(language) {
+      const result = await database.query<{ document: EntityDocument }>(
+        "select document from entity where language = $1 order by id",
+        [language],
+      );
+      return result.rows.map((row) => row.document);
     },
     async asset(path) {
       const result = await database.query<{ media_type: string; bytes: Uint8Array }>(

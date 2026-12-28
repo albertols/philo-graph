@@ -14,6 +14,7 @@ import {
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { formatYear, lifeYears, type Strings } from "../i18n.ts";
 import { chosenDepth } from "../lib/entities.ts";
+import { licenceOf } from "../lib/licence.ts";
 
 export interface ReadingLinks {
   /** A link to the same entity at another depth. */
@@ -71,7 +72,7 @@ export function Reading({ entity, depth: asked, t, links, level, actions }: Read
               <a href={entity.image.source} target="_blank" rel="noopener noreferrer">
                 {entity.image.author}
               </a>
-              , {entity.image.licence}
+              , {licenceOf(entity.image.licence, t).name}
             </figcaption>
           </figure>
         )}
@@ -261,17 +262,26 @@ export function Source({ source, t }: { source: SourceDocument; t: Strings }) {
   );
 }
 
-export function CopyButton({ value, t }: { value: string; t: Strings }) {
+interface CopyButtonProps {
+  /** What to copy, or where to look when the reader presses. */
+  readonly value: string | (() => string);
+  readonly t: Strings;
+  /** Words beside the icon, before and after. Without them the button is the icon alone. */
+  readonly words?: readonly [before: string, after: string];
+}
+
+export function CopyButton({ value, t, words }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   return (
     <button
       type="button"
-      className="copy"
-      data-copy={value}
-      aria-label={copied ? t.copied : t.copy}
-      title={copied ? t.copied : t.copy}
+      className={words === undefined ? "copy" : "copy-words"}
+      data-copied={copied || undefined}
+      data-copy={typeof value === "string" ? value : undefined}
+      aria-label={words === undefined ? (copied ? t.copied : t.copy) : undefined}
+      title={words === undefined ? (copied ? t.copied : t.copy) : undefined}
       onClick={() => {
-        void navigator.clipboard.writeText(value).then(() => {
+        void navigator.clipboard.writeText(typeof value === "string" ? value : value()).then(() => {
           setCopied(true);
           setTimeout(() => setCopied(false), 1600);
         });
@@ -296,6 +306,7 @@ export function CopyButton({ value, t }: { value: string; t: Strings }) {
           <path d="M3.5 10.5v-7a1 1 0 0 1 1-1h6" fill="none" stroke="currentColor" strokeWidth="1.4" />
         </svg>
       )}
+      {words !== undefined && <span aria-live="polite">{words[copied ? 1 : 0]}</span>}
     </button>
   );
 }

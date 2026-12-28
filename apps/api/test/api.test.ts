@@ -113,8 +113,8 @@ describe("the API", () => {
       trust: { tier: "human-reviewed" },
       wikipedia: { language: "en", revision: "1002", licence: "CC BY-SA 4.0" },
     });
-    expect(kant.texts.medium?.notes.map((note) => note.source)).toEqual(["prolegomena", "wikidata"]);
-    expect(kant.sources.map((source) => source.id)).toEqual(["wikidata", "prolegomena"]);
+    expect(kant.texts.medium?.notes.map((note) => note.source)).toEqual(["prolegomena", "sep"]);
+    expect(kant.sources.map((source) => source.id)).toEqual(["wikidata", "prolegomena", "sep"]);
     expect(kant.resources[0]?.url).toBe("https://plato.stanford.edu/entries/kant/");
   });
 
@@ -183,7 +183,9 @@ describe("the API", () => {
     const document = (await get("/api/openapi.json")).body as { paths: Record<string, unknown> };
     expect(Object.keys(document.paths).sort()).toEqual([
       "/api/assets/{kind}/{directory}/{file}",
+      "/api/credits",
       "/api/entities/{directory}/{slug}",
+      "/api/entities/{directory}/{slug}/card",
       "/api/graph",
       "/api/health",
       "/api/paths",

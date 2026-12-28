@@ -60,6 +60,8 @@ export function useScreen(dataset?: Dataset): Screen {
       permissions: ["clipboard-read", "clipboard-write"],
     });
     page = await context.newPage();
+    // Sooner than the limit of the test, so that a failure names the element that is missing.
+    page.setDefaultTimeout(12_000);
   });
 
   afterEach(async () => {
