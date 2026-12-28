@@ -1,5 +1,7 @@
-import { LANGUAGES } from "@philo-graph/schema";
-import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { LANGUAGES, type Language } from "@philo-graph/schema";
+import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { SearchDialog, SearchIcon } from "../../components/SearchDialog.tsx";
 import { STRINGS, type Strings } from "../../i18n.ts";
 import { setTheme, useTheme } from "../../lib/theme.ts";
 import { isLanguage } from "../__root.tsx";
@@ -33,6 +35,7 @@ function LanguageLayout() {
             {t.explore}
           </Link>
         </nav>
+        <Search language={lang} t={t} />
         <ThemeToggle t={t} />
         <nav className="languages" aria-label={t.language}>
           {LANGUAGES.map((language) => (
@@ -51,6 +54,61 @@ function LanguageLayout() {
         </nav>
       </header>
       <Outlet />
+    </>
+  );
+}
+
+const isWriting = (target: EventTarget | null): boolean =>
+  target instanceof HTMLElement &&
+  (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+
+/** The search button. `Ctrl K`, `⌘ K` and `/` do the same from anywhere on the page. */
+function Search({ language, t }: { language: Language; t: Strings }) {
+  const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const press = (event: KeyboardEvent) => {
+      const isShortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+      const isSlash = event.key === "/" && !event.ctrlKey && !event.metaKey && !isWriting(event.target);
+      // One dialog at a time: the path finder may have opened its own.
+      if ((!isShortcut && !isSlash) || document.querySelector("dialog[open]") !== null) return;
+      event.preventDefault();
+      setOpen(true);
+    };
+    document.addEventListener("keydown", press);
+    return () => document.removeEventListener("keydown", press);
+  }, []);
+
+  return (
+    <>
+      <button
+        type="button"
+        className="open-search"
+        data-testid="open-search"
+        aria-label={t.search}
+        aria-keyshortcuts="Control+K Meta+K /"
+        onClick={() => setOpen(true)}
+      >
+        <SearchIcon />
+        <span>{t.search}</span>
+        <kbd>/</kbd>
+      </button>
+      {open && (
+        <SearchDialog
+          language={language}
+          t={t}
+          onClose={() => setOpen(false)}
+          onPick={(hit) => {
+            const depth = hit.passage === undefined ? {} : { depth: hit.passage.depth };
+            void navigate({
+              to: "/$lang/explore",
+              params: { lang: language },
+              search: { node: hit.id, ...depth },
+            });
+          }}
+        />
+      )}
     </>
   );
 }

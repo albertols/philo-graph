@@ -2,7 +2,7 @@
 // This file runs on the server only.
 
 import { createApp, type Health, healthSchema, openStore, VERSION } from "@philo-graph/api";
-import type { EntityDocument, GraphDocument, Language } from "@philo-graph/schema";
+import type { EntityDocument, GraphDocument, Language, SearchDocument } from "@philo-graph/schema";
 
 type Store = Awaited<ReturnType<typeof openStore>>;
 type Api = { readonly app: ReturnType<typeof createApp>; readonly store: Store };
@@ -46,6 +46,18 @@ export async function readHealth(): Promise<Health> {
 /** The graph in one language, or null when no database was built. */
 export function readGraph(language: Language): Promise<GraphDocument | null> {
   return read<GraphDocument>(`/api/graph?lang=${language}`);
+}
+
+/** What a search finds. It throws when the question is refused. */
+export async function readSearch(query: string, language: Language, kind?: string): Promise<SearchDocument> {
+  const parameters = new URLSearchParams({
+    q: query,
+    lang: language,
+    ...(kind === undefined ? {} : { kind }),
+  });
+  const found = await read<SearchDocument>(`/api/search?${parameters}`);
+  if (found === null) throw new Error("The search was refused");
+  return found;
 }
 
 /** One entity in one language, or null when there is none with this id. */

@@ -80,7 +80,7 @@ const GATES: readonly Gate[] = [
   },
   {
     name: "screens",
-    what: "the screens in Chrome (spec 006)",
+    what: "the screens in Chrome (specs 006 to 011)",
     commands: [
       "pnpm --filter @philo-graph/web build",
       "pnpm exec vitest run --config e2e/vitest.config.ts screens",

@@ -14,6 +14,19 @@ const en = {
   themeLight: "Switch to the light theme",
   notFound: "This page does not exist.",
 
+  // Search
+  search: "Search",
+  searchLabel: "Search thinkers, ideas, works and texts",
+  searchHint: "A name in any of the three languages, also misspelt, or the words of a passage.",
+  searchKeys: "↑ ↓ to move, Enter to open, Esc to close",
+  searchAll: "All",
+  searchResults: (count: number) => (count === 1 ? "1 result" : `${count} results`),
+  searchFirst: (count: number) => `the first ${count} are shown`,
+  searchNone: (query: string) => `Nothing found for “${query}”.`,
+  searchFailed: "The server does not answer. Is the platform still running?",
+  searchClose: "similar name",
+  close: "Close",
+
   // Landing page
   heroTitle: "Philosophy as a map you can walk",
   heroLead:
@@ -139,6 +152,19 @@ const es: Strings = {
   themeLight: "Cambiar al tema claro",
   notFound: "Esta página no existe.",
 
+  search: "Buscar",
+  searchLabel: "Buscar pensadores, ideas, obras y textos",
+  searchHint:
+    "Un nombre en cualquiera de los tres idiomas, aunque tenga erratas, o las palabras de un pasaje.",
+  searchKeys: "↑ ↓ para moverse, Intro para abrir, Esc para cerrar",
+  searchAll: "Todo",
+  searchResults: (count) => (count === 1 ? "1 resultado" : `${count} resultados`),
+  searchFirst: (count) => `se muestran los ${count} primeros`,
+  searchNone: (query) => `No hay nada para «${query}».`,
+  searchFailed: "El servidor no responde. ¿Sigue en marcha la plataforma?",
+  searchClose: "nombre parecido",
+  close: "Cerrar",
+
   heroTitle: "La filosofía como un mapa que se puede recorrer",
   heroLead:
     "Elige un pensador y sigue las líneas: quién enseñó a quién, qué idea responde a cuál, dónde empieza una escuela. Lee cada uno en un minuto, en diez o a fondo.",
@@ -260,6 +286,18 @@ const fr: Strings = {
   themeDark: "Passer au thème sombre",
   themeLight: "Passer au thème clair",
   notFound: "Cette page n’existe pas.",
+
+  search: "Rechercher",
+  searchLabel: "Rechercher des penseurs, des idées, des œuvres et des textes",
+  searchHint: "Un nom dans l’une des trois langues, même mal orthographié, ou les mots d’un passage.",
+  searchKeys: "↑ ↓ pour se déplacer, Entrée pour ouvrir, Échap pour fermer",
+  searchAll: "Tout",
+  searchResults: (count) => (count === 1 ? "1 résultat" : `${count} résultats`),
+  searchFirst: (count) => `les ${count} premiers sont affichés`,
+  searchNone: (query) => `Rien trouvé pour «\u00a0${query}\u00a0».`,
+  searchFailed: "Le serveur ne répond pas. La plateforme tourne-t-elle encore\u00a0?",
+  searchClose: "nom proche",
+  close: "Fermer",
 
   heroTitle: "La philosophie comme une carte à parcourir",
   heroLead:
