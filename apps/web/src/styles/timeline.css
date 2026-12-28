@@ -1,0 +1,292 @@
+/* The timeline. The page gives places in years; --year says how wide a year is. It fills the stage
+   and never gets so narrow that lives cannot be told apart: then the stage scrolls. */
+
+.stage-bar {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: calc(100% - 28px);
+}
+
+.stage-bar .counts {
+  position: static;
+}
+
+.view-switch {
+  display: inline-flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.view-switch a {
+  padding: 2px 12px;
+  border-radius: var(--radius-pill);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-switch a:hover {
+  color: var(--text);
+}
+
+.view-switch a[aria-current] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.timeline {
+  position: absolute;
+  inset: 52px 0 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  container-type: inline-size;
+}
+
+.timeline-empty {
+  margin: 0;
+  padding: 120px 24px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.timeline-canvas {
+  --before: 24px;
+  --after: 110px;
+  --fold: 126px;
+  --head: 48px;
+  --year: max(
+    1.4px,
+    calc((100cqw - var(--before) - var(--after) - var(--folds) * var(--fold)) / var(--years))
+  );
+  position: relative;
+  width: calc(var(--before) + var(--years) * var(--year) + var(--folds) * var(--fold) + var(--after));
+}
+
+.timeline-canvas :is(.band, .tick, .fold, .life-link, .life-tail, .work-mark) {
+  position: absolute;
+  left: calc(var(--before) + var(--at) * var(--year) + var(--at-folds) * var(--fold));
+}
+
+.timeline-canvas :is(.band, .life-tail) {
+  width: calc((var(--to) - var(--at)) * var(--year) + (var(--to-folds) - var(--at-folds)) * var(--fold));
+}
+
+/* The names of the eras and the years stay in sight. */
+.timeline-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: var(--head);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12px;
+}
+
+.timeline-head .band {
+  top: 5px;
+  height: 20px;
+  border-top: 3px solid var(--dot);
+}
+
+.timeline-head .band b {
+  position: sticky;
+  left: 8px;
+  display: inline-block;
+  overflow: hidden;
+  max-width: 100%;
+  padding: 0 6px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The last era has the room after it. */
+.timeline-head .band:not(:has(+ .band)) b {
+  overflow: visible;
+}
+
+.timeline-head .tick {
+  bottom: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.timeline-canvas .fold {
+  width: var(--fold);
+}
+
+.timeline-head .fold {
+  top: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.timeline-head .fold > * {
+  display: block;
+  overflow: hidden;
+  padding: 0 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline-ground {
+  position: absolute;
+  inset: var(--head) 0 0;
+  pointer-events: none;
+}
+
+.timeline-ground > * {
+  top: 0;
+  bottom: 0;
+}
+
+.timeline-ground .band {
+  background: color-mix(in srgb, var(--dot) 6%, transparent);
+}
+
+.timeline-ground .tick {
+  border-left: 1px solid var(--line);
+}
+
+.timeline-ground .fold {
+  background: repeating-linear-gradient(135deg, var(--line) 0 1px, transparent 1px 7px);
+}
+
+.lives {
+  position: relative;
+  margin: 0;
+  padding: 10px 0 60px;
+  list-style: none;
+}
+
+.life {
+  position: relative;
+  height: calc(36px + var(--lanes) * 10px);
+}
+
+.life-link {
+  min-width: calc((var(--to) - var(--at)) * var(--year));
+  padding: 4px 0 2px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 18px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.life-face {
+  position: absolute;
+  top: 5px;
+  right: calc(100% + 6px);
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--dot);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dot) 30%, var(--surface));
+  object-fit: cover;
+}
+
+.life-name {
+  display: block;
+}
+
+.life-name b {
+  font-weight: 600;
+}
+
+.life-name > span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.life-name small {
+  padding-left: 6px;
+  color: var(--accent-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.life-link:hover b {
+  text-decoration: underline;
+}
+
+.life-bar {
+  display: block;
+  width: calc((var(--to) - var(--at)) * var(--year));
+  height: 8px;
+  margin-top: 2px;
+  border-radius: 4px;
+  background: var(--dot);
+}
+
+/* A life that goes on. */
+.life-bar[data-open] {
+  border-radius: 4px 0 0 4px;
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+.life-tail {
+  top: 27px;
+  border-top: 2px dotted var(--dot);
+}
+
+.work-mark {
+  top: calc(20px + var(--lane) * 10px);
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+}
+
+.work-mark::before {
+  position: absolute;
+  inset: 3px;
+  border: 1.5px solid var(--node-work);
+  border-radius: 1px;
+  background: var(--surface);
+  content: "";
+  transform: rotate(45deg);
+}
+
+.work-mark:hover::before,
+[data-role="chosen"] > .work-mark::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.timeline-canvas[data-focus] .life:not([data-role]) {
+  opacity: 0.32;
+}
+
+.timeline-canvas[data-focus] .life:not([data-role]):is(:hover, :focus-within) {
+  opacity: 1;
+}
+
+.life[data-role="chosen"] .life-face {
+  outline: 3px solid var(--accent-soft);
+}
+
+.life[data-role="chosen"] .life-name b {
+  color: var(--accent-text);
+}
+
+@media (max-width: 900px) {
+  /* The place of the button that folds the list. */
+  .stage-bar {
+    max-width: calc(100% - 60px);
+  }
+}

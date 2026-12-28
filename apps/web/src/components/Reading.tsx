@@ -12,7 +12,7 @@ import {
   type SourceDocument,
 } from "@philo-graph/schema";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { formatYear, type Strings } from "../i18n.ts";
+import { formatYear, lifeYears, type Strings } from "../i18n.ts";
 import { chosenDepth } from "../lib/entities.ts";
 
 export interface ReadingLinks {
@@ -207,14 +207,13 @@ export function Reading({ entity, depth: asked, t, links, level, actions }: Read
 }
 
 function Years({ entity, t }: { entity: EntityDocument; t: Strings }) {
-  let text: string | undefined;
-  if (entity.born !== undefined && entity.died !== undefined) {
-    text = `${formatYear(entity.born, t)} – ${formatYear(entity.died, t)}`;
-  } else if (entity.born !== undefined) {
-    text = `${t.born} ${formatYear(entity.born, t)}${entity.living === true ? `, ${t.living}` : ""}`;
-  } else if (entity.year !== undefined) {
-    text = formatYear(entity.year, t);
-  }
+  const { born, year } = entity;
+  const text =
+    born !== undefined
+      ? lifeYears({ ...entity, born }, t)
+      : year !== undefined
+        ? formatYear(year, t)
+        : undefined;
   return text === undefined ? null : (
     <p className="years" data-testid="years">
       {text}

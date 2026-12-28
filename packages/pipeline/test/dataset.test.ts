@@ -224,6 +224,12 @@ describe("the dataset", () => {
     );
   });
 
+  it("AC-009-02 gives the graph the end of each life, for the timeline", () => {
+    const nodeOf = (id: string) => dataset.graphs.en.nodes.find((node) => node.id === id);
+    expect(nodeOf("thinkers/kant")).toMatchObject({ year: 1724, died: { year: 1804 } });
+    expect(nodeOf("works/critique-of-pure-reason")).not.toHaveProperty("died");
+  });
+
   it("AC-004-08 names a stub in Spanish and French from Wikidata, and falls back to English", () => {
     expect(entity("es", "works/critique-of-pure-reason")).toMatchObject({
       title: "Crítica de la razón pura",

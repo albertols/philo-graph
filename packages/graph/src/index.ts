@@ -4,7 +4,7 @@
 import type { GraphEdge, GraphNode } from "@philo-graph/schema";
 import { MultiDirectedGraph } from "graphology";
 
-export { type GraphPath, type PathOptions, shortestPaths } from "./paths.ts";
+export { type GraphPath, INFLUENCE_LINKS, type PathOptions, shortestPaths } from "./paths.ts";
 
 export type PhiloGraph = MultiDirectedGraph<GraphNode, GraphEdge>;
 

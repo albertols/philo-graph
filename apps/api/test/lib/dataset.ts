@@ -19,7 +19,13 @@ export interface EntityInput {
   readonly type: EntityType;
   readonly slug: string;
   readonly title: PerLanguage;
+  /** The birth, the publication or the start of an era. */
   readonly year?: number;
+  /** The death, or the end of an era. */
+  readonly until?: number;
+  readonly circa?: boolean;
+  readonly living?: boolean;
+  readonly era?: string;
   readonly texts?: Partial<Record<Language, Partial<Record<Depth, string>>>>;
 }
 
@@ -63,6 +69,10 @@ export function makeDataset(inputs: readonly EntityInput[], edges: readonly Edge
         degree: edges.filter((edge) => edge.subject === id || edge.object === id).length,
         stub: false,
         ...(input.year === undefined ? {} : { year: input.year }),
+        ...(input.until === undefined || input.type === "Era" ? {} : { died: { year: input.until } }),
+        ...(input.circa === undefined ? {} : { circa: input.circa }),
+        ...(input.living === undefined ? {} : { living: input.living }),
+        ...(input.era === undefined ? {} : { era: input.era }),
       };
     }),
     edges: edges.map((edge) => {
@@ -76,7 +86,14 @@ export function makeDataset(inputs: readonly EntityInput[], edges: readonly Edge
         ...(edge.contested === undefined ? {} : { contested: edge.contested }),
       };
     }),
-    eras: [],
+    eras: inputs
+      .filter((input) => input.type === "Era")
+      .map((input) => ({
+        id: idOf(input),
+        label: label(idOf(input), language),
+        from: input.year ?? 0,
+        ...(input.until === undefined ? {} : { to: input.until }),
+      })),
   });
 
   const documentOf = (input: EntityInput, language: Language): EntityDocument => {

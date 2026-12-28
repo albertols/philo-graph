@@ -15,6 +15,8 @@ const language = z.enum(LANGUAGES);
 /** Words a minute of a careful reader of philosophy. */
 export const READING_SPEED = 220;
 
+const yearDocument = z.object({ year: z.int(), circa: z.boolean().optional() });
+
 export const graphNode = z.object({
   id: entityId,
   type: z.enum(ENTITY_TYPES),
@@ -27,6 +29,11 @@ export const graphNode = z.object({
   era: entityId.optional(),
   /** The year that places the entity in time: birth, publication or the start of an era. */
   year: z.int().optional(),
+  /** True when that year is not certain. */
+  circa: z.boolean().optional(),
+  /** The end of a life. */
+  died: yearDocument.optional(),
+  living: z.boolean().optional(),
   /** The path of the portrait under /api/assets. */
   image: z.string().optional(),
   stub: z.boolean(),
@@ -95,8 +102,6 @@ export const trustDocument = z.object({
   verifiedBy: z.array(z.string()),
 });
 export type TrustDocument = z.infer<typeof trustDocument>;
-
-const yearDocument = z.object({ year: z.int(), circa: z.boolean().optional() });
 
 export const linkDocument = z.object({
   relation: z.enum(EDGE_TYPE_IDS),

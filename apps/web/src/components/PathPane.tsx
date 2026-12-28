@@ -3,7 +3,7 @@
 
 import type { EntitySummary, PathStep, PathsDocument, PathVia } from "@philo-graph/schema";
 import type { ReactNode } from "react";
-import { formatYear, type Strings } from "../i18n.ts";
+import { formatYear, joint, type Strings } from "../i18n.ts";
 import { Source } from "./Reading.tsx";
 
 interface PathPaneProps {
@@ -149,8 +149,7 @@ function Step({ step, from, to, t }: { step: PathStep; from: EntitySummary; to: 
     <div className="path-step" data-testid="path-step">
       <p data-testid="path-sentence">
         {from.label} <b>{words}</b>
-        {/* "d’Aristote" is one word. */}
-        {words.endsWith("’") ? "" : " "}
+        {joint(words)}
         {to.label}
       </p>
       {(step.unverified || step.contested === true) && (

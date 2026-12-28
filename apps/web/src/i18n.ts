@@ -153,6 +153,15 @@ const en = {
     part_of: { out: "Part of", in: "Includes" },
   } satisfies Relations,
 
+  // Timeline
+  view: "View",
+  viewGraph: "Graph",
+  viewTimeline: "Timeline",
+  lives: "lives",
+  foldYears: (count: number) => `${count} years`,
+  timelineEmpty: "The timeline shows lives. Tick “Thinkers” to see them.",
+  timelineHint: "Click a bar for a life or a mark for a work. Its text opens here.",
+
   // Path finder
   findPath: "Find a path",
   pathTo: (name: string) => `Path from ${name} to…`,
@@ -328,6 +337,15 @@ const es: Strings = {
     part_of: { out: "Parte de", in: "Incluye" },
   },
 
+  view: "Vista",
+  viewGraph: "Grafo",
+  viewTimeline: "Cronología",
+  lives: "vidas",
+  foldYears: (count) => `${count} años`,
+  timelineEmpty: "La cronología muestra vidas. Marca «Pensadores» para verlas.",
+  timelineHint:
+    "Haz clic en una barra para ver una vida o en una marca para ver una obra. Su texto se abre aquí.",
+
   findPath: "Buscar un camino",
   pathTo: (name) => `Camino desde ${name} hasta…`,
   pathFromTo: (name) => `Camino hasta ${name} desde…`,
@@ -464,7 +482,7 @@ const fr: Strings = {
   contested: "discuté",
   resources: "Pour aller plus loin",
   portraitBy: "Portrait",
-  born: "né en",
+  born: "naissance en",
   circa: "v.",
   bce: "av. n. è.",
   living: "en vie",
@@ -501,6 +519,14 @@ const fr: Strings = {
     opposes: { out: "S’oppose à", in: "A pour adversaire" },
     part_of: { out: "Fait partie de", in: "Comprend" },
   },
+
+  view: "Vue",
+  viewGraph: "Graphe",
+  viewTimeline: "Chronologie",
+  lives: "vies",
+  foldYears: (count) => `${count} ans`,
+  timelineEmpty: "La chronologie montre des vies. Cochez « Penseurs » pour les voir.",
+  timelineHint: "Cliquez sur une barre pour une vie ou sur une marque pour une œuvre. Son texte s’ouvre ici.",
 
   findPath: "Chercher un chemin",
   pathTo: (name) => `Chemin depuis ${name} jusqu’à…`,
@@ -548,3 +574,17 @@ export function formatYear(value: { year: number; circa?: boolean | undefined },
   const year = value.year < 0 ? `${-value.year} ${t.bce}` : String(value.year);
   return value.circa === true ? `${t.circa} ${year}` : year;
 }
+
+type Moment = { year: number; circa?: boolean | undefined };
+
+/** A life as a reader says it: "1724 – 1804", "born 1928, living". */
+export function lifeYears(
+  { born, died, living }: { born: Moment; died?: Moment | undefined; living?: boolean | undefined },
+  t: Strings,
+): string {
+  if (died !== undefined) return `${formatYear(born, t)} – ${formatYear(died, t)}`;
+  return `${t.born} ${formatYear(born, t)}${living === true ? `, ${t.living}` : ""}`;
+}
+
+/** What stands between the words of a link and the name after them: "influenced Kant", "d’Aristote". */
+export const joint = (words: string): "" | " " => (words.endsWith("’") ? "" : " ");

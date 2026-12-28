@@ -1,7 +1,7 @@
 ---
 id: "009"
 title: Timeline
-status: planned
+status: accepted
 milestone: M2
 adr: ["0015", "0016"]
 ---

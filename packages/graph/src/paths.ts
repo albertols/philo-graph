@@ -18,7 +18,8 @@ export interface PathOptions {
   readonly limit?: number;
 }
 
-const INFLUENCE: ReadonlySet<EdgeType> = new Set(["influenced_by", "student_of"]);
+/** The links that carry an idea from one thinker to another. */
+export const INFLUENCE_LINKS: ReadonlySet<EdgeType> = new Set(["influenced_by", "student_of"]);
 
 interface Partial extends GraphPath {
   readonly unverified: number;
@@ -66,7 +67,7 @@ export function shortestPaths(
             edges: [...chain.edges, link],
             unverified: chain.unverified + Number(unverified),
             contested: chain.contested + Number(contested === true),
-            influence: chain.influence + Number(INFLUENCE.has(type)),
+            influence: chain.influence + Number(INFLUENCE_LINKS.has(type)),
           });
         }
         next.set(other, reached);
@@ -86,11 +87,11 @@ function bestLinks(graph: PhiloGraph, node: string, via: "any" | "influence"): M
   const best = new Map<string, string>();
   const doubt = (edge: string): [number, string] => {
     const { type, unverified, contested } = graph.getEdgeAttributes(edge);
-    const other = Number(!INFLUENCE.has(type));
+    const other = Number(!INFLUENCE_LINKS.has(type));
     return [Number(unverified) * 4 + Number(contested === true) * 2 + other, edge];
   };
   graph.forEachEdge(node, (edge, attributes, source, target) => {
-    if (via === "influence" && (source !== node || !INFLUENCE.has(attributes.type))) return;
+    if (via === "influence" && (source !== node || !INFLUENCE_LINKS.has(attributes.type))) return;
     const other = source === node ? target : source;
     const known = best.get(other);
     if (known !== undefined) {

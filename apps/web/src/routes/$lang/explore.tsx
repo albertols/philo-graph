@@ -1,6 +1,6 @@
 // The explorer: what to show, the graph, the text. The address holds the whole state
 // (the entity, the depth, the hidden types), so every view is a link.
-// Specs: specs/006-explorer.md, specs/008-paths.md
+// Specs: specs/006-explorer.md, specs/008-paths.md, specs/009-timeline.md
 
 import {
   type Depth,
@@ -17,6 +17,7 @@ import { GraphCanvas } from "../../components/GraphCanvas.tsx";
 import { PathPane } from "../../components/PathPane.tsx";
 import { Reading, type ReadingLinks } from "../../components/Reading.tsx";
 import { SearchDialog } from "../../components/SearchDialog.tsx";
+import { Timeline } from "../../components/Timeline.tsx";
 import { STRINGS, type Strings } from "../../i18n.ts";
 import { getEntity, getGraph, getPaths } from "../../lib/data.ts";
 import { entityParams, isDepth } from "../../lib/entities.ts";
@@ -29,6 +30,8 @@ interface ExploreSearch {
   depth?: Depth;
   /** The directories of the types that are not shown, separated by commas: "works,terms". */
   hide?: string;
+  /** What stands on the stage: the graph, or the timeline. */
+  view?: "timeline";
   /** The two ends of a path. With `node` too, the pane shows an entity that stands on it. */
   from?: string;
   to?: string;
@@ -70,6 +73,7 @@ export const Route = createFileRoute("/$lang/explore")({
     if (isDepth(search.depth)) result.depth = search.depth;
     const hidden = hiddenKinds(typeof search.hide === "string" ? search.hide : undefined);
     if (hidden.length > 0) result.hide = hidden.map((kind) => ENTITY_DIRECTORIES[kind]).join(",");
+    if (search.view === "timeline") result.view = search.view;
     if (isEntity(search.from) && isEntity(search.to) && search.from !== search.to) {
       result.from = search.from;
       result.to = search.to;
@@ -79,7 +83,14 @@ export const Route = createFileRoute("/$lang/explore")({
     }
     return result;
   },
-  loaderDeps: ({ search: { node, from, to, via, hide } }) => ({ node, from, to, via, hide }),
+  // Only a path depends on the hidden types. Without one, a tick in the list asks the server nothing.
+  loaderDeps: ({ search: { node, from, to, via, hide } }) => ({
+    node,
+    from,
+    to,
+    via,
+    hide: from === undefined ? undefined : hide,
+  }),
   loader: async ({ params, deps: { node, from, to, via, hide } }) => {
     const language = params.lang;
     const [graph, entity, found] = await Promise.all([
@@ -97,7 +108,8 @@ export const Route = createFileRoute("/$lang/explore")({
             },
           }),
     ]);
-    return { graph, entity, found };
+    // The page is drawn on the server and again in the browser: both must know the same year.
+    return { graph, entity, found, now: new Date().getUTCFullYear() };
   },
   head: ({ params }) => ({ meta: [{ title: `${STRINGS[params.lang].explore} · philo-graph` }] }),
   component: Explore,
@@ -106,7 +118,7 @@ export const Route = createFileRoute("/$lang/explore")({
 function Explore() {
   const { lang } = Route.useParams();
   const search = Route.useSearch();
-  const { graph, entity, found } = Route.useLoaderData();
+  const { graph, entity, found, now } = Route.useLoaderData();
   const navigate = Route.useNavigate();
   const theme = useTheme();
   const t = STRINGS[lang];
@@ -260,27 +272,78 @@ function Explore() {
       </aside>
 
       <section className="stage" aria-label={t.explore}>
-        <ClientOnly fallback={<p className="graph-failed">{t.noGraph}</p>}>
-          <GraphCanvas
+        {search.view === "timeline" ? (
+          <Timeline
             graph={drawn}
             hidden={hidden}
             selected={search.node}
-            path={drawnPath}
-            theme={theme}
+            path={drawnPath?.nodes}
+            now={now}
             t={t}
-            onSelect={select}
+            link={(id, children, more) => (
+              <Link
+                to="."
+                search={(previous) => ({ ...previous, node: id, depth: undefined, ...leaving(id) })}
+                resetScroll={false}
+                data-entity={id}
+                activeOptions={{ exact: true }}
+                {...more}
+              >
+                {children}
+              </Link>
+            )}
           />
-        </ClientOnly>
-        <p className="counts" data-testid="counts">
-          <span data-testid="count-nodes">{shown.nodes.length}</span> {t.nodes} ·{" "}
-          <span data-testid="count-links">{shown.edges.length}</span> {t.links}
-        </p>
-        {shownText === undefined && (
+        ) : (
+          <ClientOnly fallback={<p className="graph-failed">{t.noGraph}</p>}>
+            <GraphCanvas
+              graph={drawn}
+              hidden={hidden}
+              selected={search.node}
+              path={drawnPath}
+              theme={theme}
+              t={t}
+              onSelect={select}
+            />
+          </ClientOnly>
+        )}
+        <div className="stage-bar">
+          <p className="counts" data-testid="counts">
+            {search.view === "timeline" ? (
+              <>
+                <span data-testid="count-lives">
+                  {shown.nodes.filter((node) => node.type === "Thinker" && node.year !== undefined).length}
+                </span>{" "}
+                {t.lives}
+              </>
+            ) : (
+              <>
+                <span data-testid="count-nodes">{shown.nodes.length}</span> {t.nodes} ·{" "}
+                <span data-testid="count-links">{shown.edges.length}</span> {t.links}
+              </>
+            )}
+          </p>
+          <nav className="view-switch" aria-label={t.view}>
+            {([undefined, "timeline"] as const).map((view) => (
+              <Link
+                key={view ?? "graph"}
+                to="."
+                search={(previous) => ({ ...previous, view })}
+                resetScroll={false}
+                data-testid={`view-${view ?? "graph"}`}
+                // The router marks the link that leads to the same address, and no other.
+                activeOptions={{ exact: true }}
+              >
+                {view === undefined ? t.viewGraph : t.viewTimeline}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        {shownText === undefined && search.view === undefined && (
           <p className="hint" data-testid="hint">
             {t.pickBody}
           </p>
         )}
-        <Legend graph={graph} t={t} />
+        {search.view === undefined && <Legend graph={graph} t={t} />}
       </section>
 
       <aside ref={reader} className="pane reader" aria-label={t.openReading}>
@@ -350,7 +413,7 @@ function Explore() {
             ) : entity === null ? (
               <div className="pick">
                 <h2>{t.pick}</h2>
-                <p>{t.pickBody}</p>
+                <p>{search.view === "timeline" ? t.timelineHint : t.pickBody}</p>
               </div>
             ) : (
               <Reading
