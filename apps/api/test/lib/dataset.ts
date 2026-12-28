@@ -73,6 +73,7 @@ export function makeDataset(inputs: readonly EntityInput[], edges: readonly Edge
         source: back ? edge.object : edge.subject,
         target: back ? edge.subject : edge.object,
         unverified: edge.unverified ?? false,
+        ...(edge.contested === undefined ? {} : { contested: edge.contested }),
       };
     }),
     eras: [],

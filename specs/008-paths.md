@@ -16,7 +16,7 @@ between them, each step with its sentence and its source.
 ### The walk
 
 - **AC-008-01** `GET /api/paths?from=thinkers/plato&to=thinkers/marx` returns the shortest chains between the two, at most five, each as a list of nodes and the link between each pair. A link counts in both directions.
-- **AC-008-02** Among chains of the same length, the one with the fewest unverified links comes first, then the one with the fewest contested links. The same question always has the same answer.
+- **AC-008-02** Among chains of the same length, the one with the fewest unverified links comes first, then the one with the fewest contested links, then the one with the most links of influence or teaching. The same question always has the same answer.
 - **AC-008-03** `via=influence` follows only the links of influence and of teaching, and only forward. It answers "did it reach?", so the answer from Marx to Plato is empty.
 - **AC-008-04** `hide=works,terms` leaves those types out of the middle of a chain. The two ends may be of a hidden type.
 - **AC-008-05** Each step carries the relation, its direction, its note, its sources and whether it is unverified or contested.

@@ -1,19 +1,23 @@
 // The API as a value: `createApp` takes a store and gives a Hono application. The web server
 // mounts it under its own port, and `server.ts` runs it alone. It only reads.
-// Decision: docs/adr/0007-api.md. Specs: specs/005-api.md, specs/007-search.md
+// Decision: docs/adr/0007-api.md. Specs: specs/005-api.md, specs/007-search.md, specs/008-paths.md
 
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   CANONICAL_LANGUAGE,
   ENTITY_DIRECTORIES,
+  ENTITY_ID,
   type EntityType,
   entityDocument,
   graphDocument,
   LANGUAGES,
+  PATH_VIAS,
+  pathsDocument,
   SEARCH_LIMIT,
   searchDocument,
 } from "@philo-graph/schema";
 import type { Store } from "@philo-graph/store";
+import { createPathFinder } from "./paths.ts";
 
 export const healthSchema = z
   .object({
@@ -120,6 +124,28 @@ const searchRoute = createRoute({
   responses: { 200: json("The hits, best first.", searchDocument), 400: failures[400] },
 });
 
+const pathsRoute = createRoute({
+  method: "get",
+  path: "/api/paths",
+  summary: "The shortest chains of links between two entities, at most five.",
+  request: {
+    query: z.object({
+      from: z.string().regex(ENTITY_ID).openapi({ example: "thinkers/plato" }),
+      to: z.string().regex(ENTITY_ID).openapi({ example: "thinkers/marx" }),
+      lang: language,
+      via: z.enum(PATH_VIAS).default("any").openapi({
+        description: 'With "influence", only the links of influence and of teaching, forward in time.',
+      }),
+      hide: kinds.openapi({
+        type: "string",
+        description: "Types that may not stand between the two ends, separated by commas.",
+        example: "works,terms",
+      }),
+    }),
+  },
+  responses: { 200: json("The chains, best first.", pathsDocument), ...failures },
+});
+
 const assetRoute = createRoute({
   method: "get",
   path: "/api/assets/{kind}/{directory}/{file}",
@@ -179,6 +205,15 @@ export function createApp({ store, version }: AppOptions): OpenAPIHono {
     const { q, lang, kind, limit } = context.req.valid("query");
     const options = { language: lang, limit, ...(kind === undefined ? {} : { types: kind }) };
     return context.json(await store.search(q, options), 200);
+  });
+
+  const findPaths = createPathFinder(store);
+  app.openapi(pathsRoute, async (context) => {
+    const { from, to, lang, via, hide = [] } = context.req.valid("query");
+    if (from === to) return context.json({ error: "bad_request" } as const, 400);
+    const found = await findPaths({ from, to, language: lang, via, avoid: new Set(hide) });
+    if (found === undefined) return context.json({ error: "not_found" } as const, 404);
+    return context.json(found, 200);
   });
 
   app.openapi(assetRoute, async (context) => {

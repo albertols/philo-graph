@@ -37,7 +37,7 @@ import { entityIdOf, renderDepth } from "./render.ts";
 import { WIKIMEDIA_DIRECTORY, type Wikimedia } from "./wikimedia.ts";
 
 /** Change this when the builder changes what it writes, so that every database is rebuilt. */
-export const BUILDER_VERSION = "4";
+export const BUILDER_VERSION = "5";
 /** A thinker belongs to the era that holds this many years after the birth. */
 export const ERA_OFFSET = 45;
 
@@ -156,6 +156,7 @@ export function buildDataset({ content, wikimedia, version }: DatasetInput): Dat
           source: forward ? entity.id : object,
           target: forward ? object : entity.id,
           unverified: cited.length === 0 || cited.every((source) => source.kind === "wikidata"),
+          ...(edge.contested === undefined ? {} : { contested: edge.contested }),
         },
         relation: edge.type,
         subject: entity.id,

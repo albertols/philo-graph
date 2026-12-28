@@ -41,6 +41,8 @@ export const graphEdge = z.object({
   target: entityId,
   /** True when Wikidata is the only source. */
   unverified: z.boolean(),
+  /** True when scholars disagree about the link. */
+  contested: z.boolean().optional(),
 });
 export type GraphEdge = z.infer<typeof graphEdge>;
 
@@ -155,6 +157,40 @@ export const entityDocument = z.object({
   wikipedia: wikipediaDocument.optional(),
 });
 export type EntityDocument = z.infer<typeof entityDocument>;
+
+/** An entity as a step of a path or a line of a list shows it. */
+export const entitySummary = graphNode.pick({
+  id: true,
+  type: true,
+  label: true,
+  era: true,
+  year: true,
+  image: true,
+});
+export type EntitySummary = z.infer<typeof entitySummary>;
+
+export const pathStep = linkDocument.omit({ entity: true }).extend({
+  /** The id of the link in the graph. */
+  edge: z.string(),
+  /** "out" when the upper entity of the step is the subject of the relation. */
+  direction: z.enum(["out", "in"]),
+});
+export type PathStep = z.infer<typeof pathStep>;
+
+/** How a path may go: by any link, or by influence and teaching, forward only. */
+export const PATH_VIAS = ["any", "influence"] as const;
+export type PathVia = (typeof PATH_VIAS)[number];
+
+export const pathsDocument = z.object({
+  from: entitySummary,
+  to: entitySummary,
+  via: z.enum(PATH_VIAS),
+  /** The shortest chains, best first. The step at a place joins the nodes at that place and the next. */
+  paths: z.array(z.object({ nodes: z.array(entitySummary), steps: z.array(pathStep) })),
+  /** Without a chain: would every kind of link give one, and would the way back? */
+  elsewhere: z.object({ any: z.boolean(), back: z.boolean() }).optional(),
+});
+export type PathsDocument = z.infer<typeof pathsDocument>;
 
 /** How a search found an entity: by its name, by a name spelt almost so, or by the words of a text. */
 export const SEARCH_MATCHES = ["name", "close", "text"] as const;
