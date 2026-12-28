@@ -1,9 +1,9 @@
 // What a screen asks the server for. Each function runs on the server, also when the browser
 // navigates: the browser then calls it over HTTP.
 
-import { ENTITY_ID, LANGUAGES, type Language, SEARCH_LIMIT } from "@philo-graph/schema";
+import { ENTITY_ID, LANGUAGES, type Language, type PathVia, SEARCH_LIMIT } from "@philo-graph/schema";
 import { createServerFn } from "@tanstack/react-start";
-import { readEntity, readGraph, readHealth, readSearch } from "../server/api.ts";
+import { readEntity, readGraph, readHealth, readPaths, readSearch } from "../server/api.ts";
 
 const isLanguage = (value: unknown): value is Language => LANGUAGES.some((language) => language === value);
 
@@ -35,3 +35,16 @@ export const getSearch = createServerFn({ method: "GET" })
     };
   })
   .handler(({ data }) => readSearch(data.query, data.language, data.kind));
+
+export const getPaths = createServerFn({ method: "GET" })
+  .validator((input: { from: string; to: string; language: Language; via?: PathVia; hide?: string }) => {
+    if (!ENTITY_ID.test(input.from) || !ENTITY_ID.test(input.to)) throw new Error("Unknown entity");
+    return {
+      from: input.from,
+      to: input.to,
+      lang: language(input.language),
+      via: input.via === "influence" ? "influence" : "any",
+      ...(typeof input.hide === "string" && input.hide !== "" ? { hide: input.hide } : {}),
+    };
+  })
+  .handler(({ data }) => readPaths(data));

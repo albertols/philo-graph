@@ -1,7 +1,7 @@
 ---
 id: "008"
 title: Path finder
-status: planned
+status: accepted
 milestone: M2
 adr: ["0003", "0007"]
 ---

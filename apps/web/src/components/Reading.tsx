@@ -251,7 +251,7 @@ function Trust({ entity, t }: { entity: EntityDocument; t: Strings }) {
   );
 }
 
-function Source({ source, t }: { source: SourceDocument; t: Strings }) {
+export function Source({ source, t }: { source: SourceDocument; t: Strings }) {
   return (
     <span className="source">
       <a href={source.resource} target="_blank" rel="noopener noreferrer">
@@ -333,7 +333,11 @@ function Connections({ entity, t, links }: { entity: EntityDocument; t: Strings;
                 )}
                 {link.unverified && <span className="mark unverified">{t.unverified}</span>}
                 {link.contested === true && <span className="mark">{t.contested}</span>}
-                {link.note !== undefined && <span className="link-note">{link.note}</span>}
+                {link.note !== undefined && (
+                  <span className="link-note" lang="en">
+                    {link.note}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

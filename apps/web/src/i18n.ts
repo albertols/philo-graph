@@ -1,9 +1,22 @@
 // Interface strings. English is the canonical language (docs/adr/0004-languages.md).
 // The texts of the entities are not here: they come from content/ through the API.
 
-import type { Depth, EdgeType, EntityType, Language } from "@philo-graph/schema";
+import type { Depth, EdgeType, EntitySummary, EntityType, Language } from "@philo-graph/schema";
 
 type Relations = Record<EdgeType, { out: string; in: string }>;
+
+/**
+ * The words between two entities of a path, "Plato [influenced] Hegel". "out" is for the subject of
+ * the relation first. The entity that follows decides on small words: "d’Aristote", "a Hume".
+ */
+type Follows = (next: Pick<EntitySummary, "label" | "type">) => string;
+type Phrases = Record<EdgeType, { out: Follows; in: Follows }>;
+
+/** "criticised Hume", but "criticised the idea of substance". */
+const byType =
+  (thinker: string, idea: string, school: string, work: string): Follows =>
+  ({ type }) =>
+    type === "Thinker" ? thinker : type === "School" ? school : type === "Work" ? work : idea;
 
 const en = {
   tagline: "An open map of philosophy: thinkers, ideas, schools and the links between them.",
@@ -139,6 +152,44 @@ const en = {
     opposes: { out: "Opposes", in: "Opposed by" },
     part_of: { out: "Part of", in: "Includes" },
   } satisfies Relations,
+
+  // Path finder
+  findPath: "Find a path",
+  pathTo: (name: string) => `Path from ${name} to…`,
+  pathFromTo: (name: string) => `Path to ${name} from…`,
+  pathTitle: "Path",
+  pathFrom: "From",
+  pathEnd: "To",
+  pathChange: "Choose another entity",
+  pathSwap: "Swap the two ends",
+  pathLeave: "Leave the path",
+  pathBack: "Back to the path",
+  pathAny: "Any link",
+  pathInfluence: "Influence only",
+  pathInfluenceHint: "Only influence and teaching, forward in time.",
+  pathCount: (place: number, count: number) => `Path ${place} of ${count}, all equally short`,
+  pathPrevious: "The path before",
+  pathNext: "The next path",
+  pathLength: (count: number) => (count === 1 ? "1 step" : `${count} steps`),
+  pathNone: "No chain of links joins these two.",
+  pathNoneInfluence: "No line of influence leads from the first to the second.",
+  pathTryAny: "Look at every kind of link",
+  pathTryBack: "Look the other way round",
+  phrases: {
+    influenced_by: { out: () => "was influenced by", in: () => "influenced" },
+    student_of: { out: () => "studied under", in: () => "taught" },
+    criticised: {
+      out: byType("criticised", "criticised the idea of", "criticised", "criticised"),
+      in: () => "was criticised by",
+    },
+    member_of: { out: () => "belongs to", in: () => "counts among its members" },
+    founded: { out: () => "founded", in: () => "was founded by" },
+    authored: { out: () => "wrote", in: () => "was written by" },
+    coined: { out: () => "coined the term", in: () => "is a term coined by" },
+    develops: { out: () => "develops the idea of", in: () => "is an idea developed by" },
+    opposes: { out: () => "is opposed to", in: () => "is opposed to" },
+    part_of: { out: () => "is part of", in: () => "includes" },
+  } satisfies Phrases as Phrases,
 };
 
 export type Strings = typeof en;
@@ -276,7 +327,47 @@ const es: Strings = {
     opposes: { out: "Se opone a", in: "Tiene enfrente a" },
     part_of: { out: "Parte de", in: "Incluye" },
   },
+
+  findPath: "Buscar un camino",
+  pathTo: (name) => `Camino desde ${name} hasta…`,
+  pathFromTo: (name) => `Camino hasta ${name} desde…`,
+  pathTitle: "Camino",
+  pathFrom: "Desde",
+  pathEnd: "Hasta",
+  pathChange: "Elegir otra entidad",
+  pathSwap: "Intercambiar los extremos",
+  pathLeave: "Salir del camino",
+  pathBack: "Volver al camino",
+  pathAny: "Cualquier vínculo",
+  pathInfluence: "Solo influencia",
+  pathInfluenceHint: "Solo influencia y enseñanza, hacia delante en el tiempo.",
+  pathCount: (place, count) => `Camino ${place} de ${count}, todos igual de cortos`,
+  pathPrevious: "El camino anterior",
+  pathNext: "El camino siguiente",
+  pathLength: (count) => (count === 1 ? "1 paso" : `${count} pasos`),
+  pathNone: "Ninguna cadena de vínculos une a estos dos.",
+  pathNoneInfluence: "Ninguna línea de influencia lleva del primero al segundo.",
+  pathTryAny: "Mirar todos los vínculos",
+  pathTryBack: "Mirar en sentido contrario",
+  phrases: {
+    influenced_by: { out: () => "recibió la influencia de", in: () => "influyó en" },
+    student_of: { out: () => "estudió con", in: () => "enseñó a" },
+    criticised: {
+      out: byType("criticó a", "criticó la idea de", "criticó la corriente", "criticó la obra"),
+      in: () => "recibió las críticas de",
+    },
+    member_of: { out: () => "pertenece a la corriente", in: () => "cuenta entre sus miembros a" },
+    founded: { out: () => "fundó la corriente", in: () => "debe su fundación a" },
+    authored: { out: () => "escribió", in: () => "es obra de" },
+    coined: { out: () => "acuñó el término", in: () => "es un término acuñado por" },
+    develops: { out: () => "desarrolla la idea de", in: () => "es una idea que desarrolla" },
+    opposes: { out: () => "tiene por contrario", in: () => "tiene por contrario" },
+    part_of: { out: () => "forma parte de", in: () => "incluye" },
+  },
 };
+
+/** "de Platon", but "d’Aristote". The word that follows decides. */
+const de = ({ label }: { label: string }): string => (/^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(label) ? "d’" : "de");
 
 const fr: Strings = {
   tagline: "Une carte ouverte de la philosophie\u00a0: penseurs, idées, écoles et les liens entre eux.",
@@ -409,6 +500,44 @@ const fr: Strings = {
     develops: { out: "Développe", in: "Développé par" },
     opposes: { out: "S’oppose à", in: "A pour adversaire" },
     part_of: { out: "Fait partie de", in: "Comprend" },
+  },
+
+  findPath: "Chercher un chemin",
+  pathTo: (name) => `Chemin depuis ${name} jusqu’à…`,
+  pathFromTo: (name) => `Chemin jusqu’à ${name} depuis…`,
+  pathTitle: "Chemin",
+  pathFrom: "De",
+  pathEnd: "À",
+  pathChange: "Choisir une autre entité",
+  pathSwap: "Inverser les deux bouts",
+  pathLeave: "Quitter le chemin",
+  pathBack: "Retour au chemin",
+  pathAny: "Tout lien",
+  pathInfluence: "Influence seulement",
+  pathInfluenceHint: "Seulement l’influence et l’enseignement, dans le sens du temps.",
+  pathCount: (place, count) => `Chemin ${place} sur ${count}, tous aussi courts`,
+  pathPrevious: "Le chemin précédent",
+  pathNext: "Le chemin suivant",
+  pathLength: (count) => (count === 1 ? "1 étape" : `${count} étapes`),
+  pathNone: "Aucune chaîne de liens ne relie ces deux entités.",
+  pathNoneInfluence: "Aucune ligne d’influence ne mène de la première à la seconde.",
+  pathTryAny: "Regarder tous les liens",
+  pathTryBack: "Regarder dans l’autre sens",
+  phrases: {
+    influenced_by: { out: (next) => `a subi l’influence ${de(next)}`, in: () => "a influencé" },
+    student_of: { out: (next) => `a suivi l’enseignement ${de(next)}`, in: () => "a eu pour élève" },
+    criticised: {
+      out: (next) =>
+        next.type === "Concept" || next.type === "Term" ? `a critiqué l’idée ${de(next)}` : "a critiqué",
+      in: (next) => `a reçu les critiques ${de(next)}`,
+    },
+    member_of: { out: () => "appartient au courant", in: () => "compte parmi ses membres" },
+    founded: { out: () => "a fondé le courant", in: () => "doit sa fondation à" },
+    authored: { out: () => "a écrit", in: (next) => `est l’œuvre ${de(next)}` },
+    coined: { out: () => "a forgé le terme", in: () => "est un terme forgé par" },
+    develops: { out: (next) => `développe l’idée ${de(next)}`, in: () => "est une idée que développe" },
+    opposes: { out: () => "a pour contraire", in: () => "a pour contraire" },
+    part_of: { out: (next) => `fait partie ${de(next)}`, in: () => "comprend" },
   },
 };
 

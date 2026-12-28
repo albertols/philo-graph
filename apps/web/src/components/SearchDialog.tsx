@@ -22,12 +22,16 @@ interface SearchDialogProps {
   readonly language: Language;
   readonly t: Strings;
   /** What the box asks for. Without it, the general question. */
-  readonly label?: string;
+  /** What the search is for, when it is not a plain search. It stays in sight while the reader types. */
+  readonly purpose?: string;
+  /** An entity that is no answer: the other end of the path. */
+  readonly exclude?: string;
   onPick(hit: SearchHit): void;
   onClose(): void;
 }
 
-export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClose }: SearchDialogProps) {
+export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }: SearchDialogProps) {
+  const label = purpose ?? t.searchLabel;
   const id = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -66,7 +70,7 @@ export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClo
     };
   }, [query, kind, language]);
 
-  const hits = found?.hits ?? [];
+  const hits = (found?.hits ?? []).filter((hit) => hit.id !== exclude);
   const optionId = (index: number) => `${id}-option-${index}`;
   useEffect(() => {
     list.current?.children[current]?.scrollIntoView({ block: "nearest" });
@@ -88,8 +92,11 @@ export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClo
     }
   };
 
-  const total = Object.values(found?.counts ?? {}).reduce((sum, count) => sum + count, 0);
-  const wanted = kind === undefined ? total : (found?.counts[kind] ?? 0);
+  // The entity that is no answer does not count as one.
+  const dropped = found?.hits.find((hit) => hit.id === exclude);
+  const countOf = (type: EntityType) => (found?.counts[type] ?? 0) - Number(dropped?.type === type);
+  const total = ENTITY_TYPES.reduce((sum, type) => sum + countOf(type), 0);
+  const wanted = kind === undefined ? total : countOf(kind);
   const status = failed
     ? t.searchFailed
     : found === undefined
@@ -111,6 +118,11 @@ export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClo
       }}
     >
       <div className="search-body">
+        {purpose !== undefined && (
+          <p className="search-purpose" data-testid="search-purpose">
+            {purpose}
+          </p>
+        )}
         <div className="search-line">
           <SearchIcon />
           <input
@@ -123,7 +135,7 @@ export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClo
             aria-autocomplete="list"
             aria-activedescendant={hits.length > 0 ? optionId(current) : undefined}
             data-testid="search-input"
-            placeholder={label}
+            placeholder={t.searchLabel}
             maxLength={SEARCH_LIMIT}
             autoComplete="off"
             spellCheck={false}
@@ -138,7 +150,7 @@ export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClo
 
         {total > 0 && (
           <div className="search-kinds" data-testid="search-kinds">
-            {[undefined, ...ENTITY_TYPES.filter((type) => found?.counts[type] !== undefined)].map((type) => (
+            {[undefined, ...ENTITY_TYPES.filter((type) => countOf(type) > 0)].map((type) => (
               <button
                 key={type ?? "all"}
                 type="button"
@@ -151,7 +163,7 @@ export function SearchDialog({ language, t, label = t.searchLabel, onPick, onClo
                 }}
               >
                 {type === undefined ? t.searchAll : t.types[type]}{" "}
-                <span className="count">{type === undefined ? total : found?.counts[type]}</span>
+                <span className="count">{type === undefined ? total : countOf(type)}</span>
               </button>
             ))}
           </div>

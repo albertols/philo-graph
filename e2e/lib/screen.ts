@@ -7,6 +7,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { type Browser, type BrowserContext, chromium, type Locator, type Page } from "playwright-core";
 import { afterAll, afterEach, beforeAll, beforeEach } from "vitest";
+import type { Dataset } from "../../packages/schema/src/index.ts";
+import { buildStore } from "../../packages/store/src/index.ts";
 import { fixtureDatabase, type Running, startServer } from "./server.ts";
 
 export interface Screen {
@@ -26,8 +28,11 @@ export interface Screen {
   isFocused(testid: string): Promise<boolean>;
 }
 
-/** Call it once in a `describe`. The page is a new one in each test. */
-export function useScreen(): Screen {
+/**
+ * Call it once in a `describe`. The page is a new one in each test. Without a dataset the server
+ * runs on the fixture.
+ */
+export function useScreen(dataset?: Dataset): Screen {
   let server: Running | undefined;
   let browser: Browser | undefined;
   let context: BrowserContext | undefined;
@@ -36,7 +41,9 @@ export function useScreen(): Screen {
 
   beforeAll(async () => {
     data = mkdtempSync(join(tmpdir(), "philo-screens-"));
-    server = await startServer(await fixtureDatabase(data));
+    const own = join(data, "own-db");
+    if (dataset !== undefined) await buildStore(own, dataset);
+    server = await startServer(dataset === undefined ? await fixtureDatabase(data) : own);
     // Chrome as it is installed on the machine. The flag lets WebGL run without a graphics card.
     browser = await chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader"] });
   }, 120_000);

@@ -1,0 +1,217 @@
+/* The path finder, in the place of the text. */
+
+.path {
+  padding: 46px 24px 40px;
+}
+
+.path-head {
+  display: grid;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.path-head h2 {
+  margin: 0;
+  font-family: var(--font-reading);
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.path-ends {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.path-end {
+  grid-column: 1;
+  overflow: hidden;
+  padding: 8px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: transparent;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path-end:hover {
+  border-color: var(--accent);
+}
+
+.path-end small {
+  display: inline-block;
+  min-width: 42px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.path-swap {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+.path-via {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.path-via .chip {
+  border: 1px solid transparent;
+  line-height: 24px;
+}
+
+.path-via .chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.path-leave,
+.path-back {
+  padding: 4px 6px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.path-leave {
+  margin-left: auto;
+}
+
+.path-pager {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.path-pager .icon-button {
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.path-pager .icon-button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.path-steps {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-node {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.path-node > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.path-node a {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.path-node small {
+  color: var(--muted);
+}
+
+/* The line between two entities carries the step. */
+.path-step {
+  margin: 4px 0 4px 17px;
+  padding: 8px 0 14px 28px;
+  border-left: 2px solid var(--edge-active);
+}
+
+.path-step p {
+  margin: 0 0 4px;
+}
+
+.path-step b {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.path-step .link-note {
+  margin: 0 0 6px;
+  padding: 0;
+}
+
+.path-doubt {
+  display: flex;
+  gap: 6px;
+}
+
+.path-sources {
+  display: grid;
+  gap: 2px;
+  font-size: 13px;
+}
+
+.path-none {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 24px 0;
+}
+
+.path-none p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Above the text of an entity that stands on the path. */
+.path-strip {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+  padding: 9px 16px 9px 46px;
+  border-bottom: 1px solid var(--line);
+  background: var(--accent-soft);
+  font-size: 13.5px;
+  backdrop-filter: blur(10px);
+}
+
+.path-strip span {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path-strip + .reading {
+  padding-top: 14px;
+}
+
+.reading-actions button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.reading-actions button:hover {
+  color: var(--accent-text);
+}

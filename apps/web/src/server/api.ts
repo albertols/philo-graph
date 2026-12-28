@@ -2,7 +2,13 @@
 // This file runs on the server only.
 
 import { createApp, type Health, healthSchema, openStore, VERSION } from "@philo-graph/api";
-import type { EntityDocument, GraphDocument, Language, SearchDocument } from "@philo-graph/schema";
+import type {
+  EntityDocument,
+  GraphDocument,
+  Language,
+  PathsDocument,
+  SearchDocument,
+} from "@philo-graph/schema";
 
 type Store = Awaited<ReturnType<typeof openStore>>;
 type Api = { readonly app: ReturnType<typeof createApp>; readonly store: Store };
@@ -58,6 +64,11 @@ export async function readSearch(query: string, language: Language, kind?: strin
   const found = await read<SearchDocument>(`/api/search?${parameters}`);
   if (found === null) throw new Error("The search was refused");
   return found;
+}
+
+/** The shortest chains between two entities, or null when one of them does not exist. */
+export function readPaths(question: Record<string, string>): Promise<PathsDocument | null> {
+  return read<PathsDocument>(`/api/paths?${new URLSearchParams(question)}`);
 }
 
 /** One entity in one language, or null when there is none with this id. */

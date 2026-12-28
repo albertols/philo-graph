@@ -77,6 +77,15 @@ describe("the walk between two entities", () => {
     );
   });
 
+  it("AC-008-02 orders equal chains by their ids, however the graph was filled", () => {
+    const links = ["m3", "m1", "m2"].flatMap((id) => [edge("a", id), edge(id, "z")]);
+    const equal = buildGraph(
+      ["z", "m3", "m1", "m2", "a"].map((id) => node(id)),
+      links,
+    );
+    expect(shortestPaths(equal, "a", "z").map((path) => path.nodes[1])).toEqual(["m1", "m2", "m3"]);
+  });
+
   it("AC-008-02 prefers influence where the doubt is the same", () => {
     const equal = buildGraph(
       ["a", "b", "c", "z"].map((id) => node(id)),
@@ -115,6 +124,7 @@ describe("the walk between two entities", () => {
     expect(chains("plato", "marx", { avoid: new Set(["Concept"]) })).toHaveLength(2);
     expect(chains("plato", "kant", { avoid: new Set(["Work"]) })).toEqual([]);
     expect(chains("republic", "kant", { avoid: new Set(["Work"]) })).toEqual(["republic hume kant"]);
+    expect(chains("kant", "republic", { avoid: new Set(["Work"]) })).toEqual(["kant hume republic"]);
   });
 
   it("AC-008-06 finds nothing where there is no chain", () => {
