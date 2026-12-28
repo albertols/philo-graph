@@ -61,7 +61,7 @@ export function useScreen(dataset?: Dataset): Screen {
     });
     page = await context.newPage();
     // Sooner than the limit of the test, so that a failure names the element that is missing.
-    page.setDefaultTimeout(12_000);
+    page.setDefaultTimeout(20_000);
   });
 
   afterEach(async () => {

@@ -79,11 +79,12 @@ describe("the hover cards", () => {
     await open("/en/explore");
     const { page } = screen;
     await page.locator('input[value="works"]').focus();
-    for (let step = 0; step < 6 && (await card().count()) === 0; step++) {
+    const focusedEntity = () =>
+      page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset.entity);
+    for (let step = 0; step < 6 && (await focusedEntity()) === undefined; step++) {
       await page.keyboard.press("Tab");
-      await page.waitForTimeout(500);
     }
-    const focused = await page.evaluate(() => (document.activeElement as HTMLElement).dataset.entity);
+    const focused = await focusedEntity();
     expect(focused).toBeDefined();
     expect(await cardOf()).toBe(focused);
     // A screen reader reads the card with the link.

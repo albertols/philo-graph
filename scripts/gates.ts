@@ -7,6 +7,7 @@
 
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync } from "node:fs";
+import { digest } from "./lib/digest.ts";
 import { hasChrome, onPath } from "./lib/files.ts";
 
 interface Gate {
@@ -138,7 +139,7 @@ function main(argv: readonly string[]): number {
     process.stdout.write(`${passed ? "PASS" : "FAIL"}  ${gate.name.padEnd(9)} ${seconds}s  ${gate.what}\n`);
     if (!passed) {
       failed.push(gate.name);
-      process.stdout.write(`${output.trimEnd().split("\n").slice(-40).join("\n")}\n`);
+      process.stdout.write(`${digest(output)}\n`);
     }
   }
 
