@@ -41,6 +41,10 @@ export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }:
   const [found, setFound] = useState<SearchDocument>();
   const [failed, setFailed] = useState(false);
   const [current, setCurrent] = useState(0);
+  /** The answer to the last words is still on its way. The list shows an older one. */
+  const [isAsking, setAsking] = useState(false);
+  /** The reader pressed Enter before that answer came: its first hit opens when it is there. */
+  const isEager = useRef(false);
 
   // `showModal` keeps the focus inside, and gives it back to where it was when the dialog closes.
   useEffect(() => {
@@ -49,11 +53,14 @@ export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }:
   }, []);
 
   useEffect(() => {
+    isEager.current = false;
     if (query.trim() === "") {
       setFound(undefined);
       setFailed(false);
+      setAsking(false);
       return;
     }
+    setAsking(true);
     let late = false;
     const timer = setTimeout(async () => {
       const narrowed = kind === undefined ? {} : { kind: ENTITY_DIRECTORIES[kind] };
@@ -63,6 +70,7 @@ export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }:
       setFailed(answer === undefined);
       setFound(answer);
       setCurrent(0);
+      setAsking(false);
     }, PAUSE);
     return () => {
       late = true;
@@ -81,6 +89,11 @@ export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }:
     dialog.current?.close();
     onPick(hit);
   };
+  useEffect(() => {
+    if (isAsking || !isEager.current) return;
+    isEager.current = false;
+    pick(hits[0]);
+  });
   const press = (event: KeyboardEvent) => {
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
@@ -88,7 +101,8 @@ export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }:
       if (hits.length > 0) setCurrent((now) => (now + step + hits.length) % hits.length);
     } else if (event.key === "Enter" && !event.nativeEvent.isComposing) {
       event.preventDefault();
-      pick(hits[current]);
+      if (isAsking) isEager.current = true;
+      else pick(hits[current]);
     }
   };
 
@@ -176,6 +190,7 @@ export function SearchDialog({ language, t, purpose, exclude, onPick, onClose }:
           // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: the list of a combobox
           role="listbox"
           aria-label={t.search}
+          aria-busy={isAsking}
           data-testid="search-results"
         >
           {hits.map((hit, index) => (

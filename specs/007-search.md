@@ -31,6 +31,7 @@ passage by the words in it. A result opens the entity in the graph.
 - **AC-007-11** Opening a result shows the entity in the explorer, and the camera moves to it. A passage opens at the depth that holds it.
 - **AC-007-12** The reader narrows the results to one type, and sees how many each type has.
 - **AC-007-13** Without a result the box says so. When the server does not answer, it says that too.
+- **AC-007-14** Enter opens the first answer to what the reader typed last, also when that answer is still on its way.
 
 ## Out of scope
 

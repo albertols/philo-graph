@@ -13,6 +13,14 @@ describe("the search box", () => {
   };
 
   const results = () => screen.page.locator('[data-testid="search-results"] [role="option"]');
+  /** Types, and waits for the answer to all of it: a slow machine answers the first letters too. */
+  const ask = async (words: string) => {
+    await screen.page.keyboard.type(words);
+    await expect
+      .poll(() => screen.page.getByTestId("search-results").getAttribute("aria-busy"))
+      .toBe("false");
+    await results().first().waitFor();
+  };
 
   it("AC-007-09 opens the search from every page by button and by key, and closes it", async () => {
     for (const path of ["/en", "/en/explore", "/en/thinkers/kant", "/fr"]) {
@@ -38,8 +46,7 @@ describe("the search box", () => {
   it("AC-007-10 moves through the results with the arrow keys and names the current one", async () => {
     await visit("/en");
     await openSearch();
-    await screen.page.keyboard.type("reason");
-    await results().first().waitFor();
+    await ask("reason");
     const count = await results().count();
     expect(count).toBeGreaterThan(1);
     expect(await screen.page.getByTestId("search-status").textContent()).toContain(String(count));
@@ -67,8 +74,7 @@ describe("the search box", () => {
   it("AC-007-11 opens a result in the explorer, a passage at its own depth", async () => {
     await visit("/en");
     await openSearch();
-    await screen.page.keyboard.type("disagree");
-    await results().first().waitFor();
+    await ask("disagree");
     expect(await results().first().locator("mark").allTextContents()).toEqual(["disagree"]);
     await results().first().click();
     await reading("thinkers/kant").waitFor();
@@ -84,11 +90,29 @@ describe("the search box", () => {
     expect(names).toContain("thinkers/kant");
   });
 
+  it("AC-007-14 opens the answer to the last words, however early the reader presses Enter", async () => {
+    await visit("/en/explore");
+    await screen.page.route("**/_serverFn/**", async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 400));
+      await route.continue();
+    });
+    await openSearch();
+    await screen.page.keyboard.type("hume");
+    await screen.page.keyboard.press("Enter");
+    await reading("thinkers/hume").waitFor();
+    // An older answer is on the screen when the reader types another name over the first.
+    await openSearch();
+    await ask("hume");
+    await screen.page.getByTestId("search-input").fill("kant");
+    await screen.page.keyboard.press("Enter");
+    await reading("thinkers/kant").waitFor();
+    expect(search().get("node")).toBe("thinkers/kant");
+  });
+
   it("AC-007-12 narrows the results to one type and counts each", async () => {
     await open("/en/explore");
     await openSearch();
-    await screen.page.keyboard.type("reason");
-    await results().first().waitFor();
+    await ask("reason");
     const work = screen.page.locator('[data-testid="search-kinds"] button[data-kind="Work"]');
     expect(await work.textContent()).toMatch(/Works\s*1/);
     await work.click();

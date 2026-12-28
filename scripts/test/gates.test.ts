@@ -49,8 +49,9 @@ describe("gates", () => {
     expect(failing.lines.at(-1)).toMatch(/^SPECS FAILED: 2 criteria, 0 with a test$/);
   });
 
-  it("AC-002-02 runs a subset and says so", () => {
-    // The content gate reads the real bundles. When they are sound the verdict names the subset.
+  // The gate runs as a process over the real content, which takes longer on a busy machine.
+  it("AC-002-02 runs a subset and says so", { timeout: 30_000 }, () => {
+    // When the bundles are sound the verdict names the subset.
     const total = gates("--list").lines.length;
     const run = gates("--only", "content");
     const last = run.lines.at(-1);
