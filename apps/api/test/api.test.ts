@@ -186,6 +186,7 @@ describe("the API", () => {
       "/api/entities/{directory}/{slug}",
       "/api/graph",
       "/api/health",
+      "/api/search",
     ]);
   });
 });

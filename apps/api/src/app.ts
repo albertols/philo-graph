@@ -1,14 +1,17 @@
 // The API as a value: `createApp` takes a store and gives a Hono application. The web server
 // mounts it under its own port, and `server.ts` runs it alone. It only reads.
-// Decision: docs/adr/0007-api.md. Spec: specs/005-api.md
+// Decision: docs/adr/0007-api.md. Specs: specs/005-api.md, specs/007-search.md
 
 import { createRoute, OpenAPIHono, z } from "@hono/zod-openapi";
 import {
   CANONICAL_LANGUAGE,
   ENTITY_DIRECTORIES,
+  type EntityType,
   entityDocument,
   graphDocument,
   LANGUAGES,
+  SEARCH_LIMIT,
+  searchDocument,
 } from "@philo-graph/schema";
 import type { Store } from "@philo-graph/store";
 
@@ -47,6 +50,19 @@ const failures = {
   404: json("There is no such thing.", errorSchema),
 };
 
+const TYPE_OF = new Map(
+  Object.entries(ENTITY_DIRECTORIES).map(([type, directory]) => [directory, type as EntityType]),
+);
+/** Directories separated by commas, "works,terms", as the types that they hold. */
+const kinds = z
+  .string()
+  .transform((value, context) => {
+    const types = value.split(",").map((directory) => TYPE_OF.get(directory));
+    if (types.includes(undefined)) context.addIssue({ code: "custom", message: "unknown type" });
+    return types.filter((type) => type !== undefined);
+  })
+  .optional();
+
 const healthRoute = createRoute({
   method: "get",
   path: "/api/health",
@@ -83,6 +99,25 @@ const entityRoute = createRoute({
     query: z.object({ lang: language }),
   },
   responses: { 200: json("The entity.", entityDocument), ...failures },
+});
+
+const searchRoute = createRoute({
+  method: "get",
+  path: "/api/search",
+  summary: "Entities by name, by a name spelt almost so, and by the words of their texts.",
+  request: {
+    query: z.object({
+      q: z.string().max(SEARCH_LIMIT).default("").openapi({ example: "nietzche" }),
+      lang: language,
+      kind: kinds.openapi({
+        type: "string",
+        description: "Keep these types only, as directories separated by commas.",
+        example: "thinkers,concepts",
+      }),
+      limit: z.coerce.number().int().min(1).max(50).default(20),
+    }),
+  },
+  responses: { 200: json("The hits, best first.", searchDocument), 400: failures[400] },
 });
 
 const assetRoute = createRoute({
@@ -138,6 +173,12 @@ export function createApp({ store, version }: AppOptions): OpenAPIHono {
     const entity = await store.entity(`${directory}/${slug}`, context.req.valid("query").lang);
     if (entity === undefined) return context.json({ error: "not_found" } as const, 404);
     return context.json(entity, 200);
+  });
+
+  app.openapi(searchRoute, async (context) => {
+    const { q, lang, kind, limit } = context.req.valid("query");
+    const options = { language: lang, limit, ...(kind === undefined ? {} : { types: kind }) };
+    return context.json(await store.search(q, options), 200);
   });
 
   app.openapi(assetRoute, async (context) => {

@@ -1,7 +1,7 @@
 ---
 id: "007"
 title: Search
-status: planned
+status: accepted
 milestone: M2
 adr: ["0006", "0007"]
 ---

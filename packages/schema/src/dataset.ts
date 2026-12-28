@@ -156,6 +156,39 @@ export const entityDocument = z.object({
 });
 export type EntityDocument = z.infer<typeof entityDocument>;
 
+/** How a search found an entity: by its name, by a name spelt almost so, or by the words of a text. */
+export const SEARCH_MATCHES = ["name", "close", "text"] as const;
+
+export const searchHit = z.object({
+  id: entityId,
+  type: z.enum(ENTITY_TYPES),
+  label: z.string(),
+  era: entityId.optional(),
+  year: z.int().optional(),
+  image: z.string().optional(),
+  match: z.enum(SEARCH_MATCHES),
+  /** The passage that holds the words, for a match in a text. It is plain text, never HTML. */
+  passage: z
+    .object({
+      depth: z.enum(DEPTHS),
+      parts: z.array(z.object({ text: z.string(), marked: z.boolean() })),
+    })
+    .optional(),
+});
+export type SearchHit = z.infer<typeof searchHit>;
+
+/** The most characters of a question. */
+export const SEARCH_LIMIT = 100;
+
+export const searchDocument = z.object({
+  query: z.string(),
+  language,
+  /** The number of hits of each type, before the types were narrowed. */
+  counts: z.partialRecord(z.enum(ENTITY_TYPES), z.int().positive()),
+  hits: z.array(searchHit),
+});
+export type SearchDocument = z.infer<typeof searchDocument>;
+
 /** A file of the bundle that a screen shows, such as a portrait. */
 export interface AssetDocument {
   readonly path: string;
