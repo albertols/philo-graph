@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteRouteImport } from './routes/$lang/route'
 import { Route as LangIndexRouteImport } from './routes/$lang/index'
+import { Route as LangCreditsRouteImport } from './routes/$lang/credits'
 import { Route as LangExploreRouteImport } from './routes/$lang/explore'
 import { Route as ApiSplatRouteImport } from './routes/api/$'
 import { Route as LangDirectorySlugRouteImport } from './routes/$lang/$directory.$slug'
@@ -29,6 +30,11 @@ const LangRouteRoute = LangRouteRouteImport.update({
 const LangIndexRoute = LangIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => LangRouteRoute,
+} as any)
+const LangCreditsRoute = LangCreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
   getParentRoute: () => LangRouteRoute,
 } as any)
 const LangExploreRoute = LangExploreRouteImport.update({
@@ -50,6 +56,7 @@ const LangDirectorySlugRoute = LangDirectorySlugRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/credits': typeof LangCreditsRoute
   '/$lang/explore': typeof LangExploreRoute
   '/api/$': typeof ApiSplatRoute
   '/$lang/': typeof LangIndexRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang/credits': typeof LangCreditsRoute
   '/$lang/explore': typeof LangExploreRoute
   '/api/$': typeof ApiSplatRoute
   '/$lang': typeof LangIndexRoute
@@ -66,6 +74,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteRouteWithChildren
+  '/$lang/credits': typeof LangCreditsRoute
   '/$lang/explore': typeof LangExploreRoute
   '/api/$': typeof ApiSplatRoute
   '/$lang/': typeof LangIndexRoute
@@ -76,16 +85,24 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/$lang'
+    | '/$lang/credits'
     | '/$lang/explore'
     | '/api/$'
     | '/$lang/'
     | '/$lang/$directory/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$lang/explore' | '/api/$' | '/$lang' | '/$lang/$directory/$slug'
+  to:
+    | '/'
+    | '/$lang/credits'
+    | '/$lang/explore'
+    | '/api/$'
+    | '/$lang'
+    | '/$lang/$directory/$slug'
   id:
     | '__root__'
     | '/'
     | '/$lang'
+    | '/$lang/credits'
     | '/$lang/explore'
     | '/api/$'
     | '/$lang/'
@@ -121,6 +138,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangIndexRouteImport
       parentRoute: typeof LangRouteRoute
     }
+    '/$lang/credits': {
+      id: '/$lang/credits'
+      path: '/credits'
+      fullPath: '/$lang/credits'
+      preLoaderRoute: typeof LangCreditsRouteImport
+      parentRoute: typeof LangRouteRoute
+    }
     '/$lang/explore': {
       id: '/$lang/explore'
       path: '/explore'
@@ -146,12 +170,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface LangRouteRouteChildren {
+  LangCreditsRoute: typeof LangCreditsRoute
   LangExploreRoute: typeof LangExploreRoute
   LangIndexRoute: typeof LangIndexRoute
   LangDirectorySlugRoute: typeof LangDirectorySlugRoute
 }
 
 const LangRouteRouteChildren: LangRouteRouteChildren = {
+  LangCreditsRoute: LangCreditsRoute,
   LangExploreRoute: LangExploreRoute,
   LangIndexRoute: LangIndexRoute,
   LangDirectorySlugRoute: LangDirectorySlugRoute,

@@ -3,7 +3,7 @@
 // not by hand.
 //
 //   pnpm start                     (in another terminal)
-//   node scripts/demo.ts m1        writes docs/assets/demo/m1/
+//   node scripts/demo.ts m2        writes docs/assets/demo/m2/
 //
 // PHILO_URL names another address than http://127.0.0.1:4300.
 
@@ -16,7 +16,7 @@ import { PNG } from "pngjs";
 const BASE = process.env.PHILO_URL ?? "http://127.0.0.1:4300";
 const milestone = process.argv[2];
 if (milestone === undefined || !/^m\d+$/.test(milestone)) {
-  process.stderr.write("Usage: node scripts/demo.ts <milestone>, such as m1\n");
+  process.stderr.write("Usage: node scripts/demo.ts <milestone>, such as m2\n");
   process.exit(2);
 }
 const OUT = join(import.meta.dirname, "..", "docs", "assets", "demo", milestone);
@@ -28,6 +28,7 @@ type Theme = "light" | "dark";
 
 async function page(browser: Browser, viewport: typeof DESKTOP, theme: Theme, scale = 2): Promise<Page> {
   const context = await browser.newContext({ viewport, deviceScaleFactor: scale });
+  context.setDefaultTimeout(8_000);
   await context.addInitScript((value) => localStorage.setItem("philo-theme", value), theme);
   return context.newPage();
 }
@@ -35,7 +36,7 @@ async function page(browser: Browser, viewport: typeof DESKTOP, theme: Theme, sc
 /** Opens a page and waits until it is drawn: the fonts, and the graph where there is one. */
 async function open(view: Page, path: string): Promise<void> {
   await view.goto(`${BASE}${path}`);
-  if (path.includes("/explore")) await settle(view);
+  if (path.includes("/explore") && !path.includes("view=timeline")) await settle(view);
   await view.evaluate("document.fonts.ready");
   await view.waitForLoadState("networkidle");
 }
@@ -46,15 +47,27 @@ async function settle(view: Page): Promise<void> {
   await view.waitForTimeout(900);
 }
 
-async function shot(
-  browser: Browser,
-  name: string,
-  path: string,
-  viewport = DESKTOP,
-  theme: Theme = "light",
-) {
+/** Rests the pointer on a name of the list until its card is there. */
+async function pointAt(view: Page, name: string): Promise<void> {
+  await view.locator('[data-testid="entity-list"] a', { hasText: name }).first().hover();
+  await view.getByTestId("card").waitFor();
+}
+
+interface Shot {
+  readonly viewport?: typeof DESKTOP;
+  readonly theme?: Theme;
+  /** What the reader does before the picture. */
+  act?(view: Page): Promise<unknown>;
+}
+
+async function shot(browser: Browser, name: string, path: string, options: Shot = {}) {
+  const { viewport = DESKTOP, theme = "light", act } = options;
   const view = await page(browser, viewport, theme);
   await open(view, path);
+  if (act !== undefined) {
+    await act(view);
+    await view.waitForTimeout(600);
+  }
   await view.screenshot({ path: join(OUT, `${name}.jpg`), ...JPEG });
   await view.context().close();
   process.stdout.write(`shot ${name}\n`);
@@ -93,58 +106,54 @@ async function record(
 mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome", args: ["--enable-unsafe-swiftshader"] });
 try {
-  await shot(browser, "landing", "/en");
-  await shot(browser, "explore", "/en/explore");
-  await shot(browser, "explore-kant-medium", "/en/explore?node=thinkers%2Fkant&depth=medium");
-  await shot(browser, "explore-plato-dark", "/en/explore?node=thinkers%2Fplato", DESKTOP, "dark");
-  await shot(browser, "page-nietzsche-deep", "/en/thinkers/nietzsche?depth=deep");
-  await shot(browser, "explore-hume-es", "/es/explore?node=thinkers%2Fhume&depth=medium");
-  await shot(browser, "landing-phone", "/en", PHONE);
-  await shot(browser, "explore-kant-phone", "/en/explore?node=thinkers%2Fkant", PHONE, "dark");
-  await shot(browser, "page-kant-fr-phone", "/fr/thinkers/kant?depth=medium", PHONE);
+  const explore = "/en/explore";
+  await Promise.all([
+    shot(browser, "explore-kant-medium", `${explore}?node=thinkers%2Fkant&depth=medium`),
+    shot(browser, "search", explore, {
+      act: async (view) => {
+        await view.keyboard.press("/");
+        await view.keyboard.type("dogmatic slumber");
+        await view.getByTestId("search-results").getByRole("option").first().waitFor();
+      },
+    }),
+    shot(browser, "path", `${explore}?from=thinkers%2Fplato&to=thinkers%2Fmarx`),
+  ]);
+  await Promise.all([
+    shot(browser, "timeline", `${explore}?view=timeline&node=thinkers%2Fkant`),
+    shot(browser, "card-dark", explore, {
+      theme: "dark",
+      act: (view) => pointAt(view, "Immanuel Kant"),
+    }),
+    shot(browser, "credits-fr", "/fr/credits"),
+  ]);
+  await Promise.all([
+    shot(browser, "path-es-phone", "/es/explore?from=thinkers%2Fplato&to=thinkers%2Fmarx", {
+      viewport: PHONE,
+    }),
+    shot(browser, "timeline-phone", `${explore}?view=timeline&node=thinkers%2Fkant`, {
+      viewport: PHONE,
+      theme: "dark",
+    }),
+  ]);
 
-  // The walk of a student: land, open the graph, choose a thinker, go deeper, follow a link,
-  // change the language, change the theme.
+  // The walk of a student: search with a misspelt name, look at a card, find a path to Plato,
+  // see both on the timeline, copy the address, change the language and the theme.
   const film = await page(browser, { width: 1200, height: 720 }, "light", 1);
   await open(film, "/en");
-  const list = (name: string) => () =>
-    film
-      .locator('[data-testid="entity-list"] a', { hasText: name })
-      .first()
-      .click()
-      .then(() => settle(film));
+  const drawn = () => settle(film);
   await record(film, join(OUT, "walk.gif"), [
-    () =>
-      film
-        .locator('a[href$="/en/explore"]')
-        .first()
-        .click()
-        .then(() => settle(film)),
-    list("Immanuel Kant"),
-    () => film.locator('a.depth[data-depth="medium"]').click(),
-    () => film.locator('a.depth[data-depth="deep"]').click(),
-    () =>
-      film
-        .locator('[data-testid="connections"] a', { hasText: "David Hume" })
-        .first()
-        .click()
-        .then(() => settle(film)),
-    () =>
-      film
-        .locator('.languages a[hreflang="es"]')
-        .click()
-        .then(() => settle(film)),
-    () =>
-      film
-        .locator('.languages a[hreflang="fr"]')
-        .click()
-        .then(() => settle(film)),
-    () =>
-      film
-        .getByTestId("theme")
-        .click()
-        .then(() => settle(film)),
-    list("Friedrich Nietzsche"),
+    () => film.keyboard.press("/"),
+    () => film.keyboard.type("nietsche"),
+    () => film.keyboard.press("Enter").then(drawn),
+    () => pointAt(film, "Karl Marx"),
+    () => film.mouse.move(600, 700).then(() => film.getByTestId("find-path").click()),
+    () => film.keyboard.type("plato"),
+    () => film.keyboard.press("Enter").then(drawn),
+    () => film.getByTestId("view-timeline").click(),
+    () => film.locator(".copy-words").click(),
+    () => film.locator('.languages a[hreflang="es"]').click(),
+    () => film.getByTestId("view-graph").click().then(drawn),
+    () => film.getByTestId("theme").click().then(drawn),
   ]);
   await film.context().close();
 } finally {

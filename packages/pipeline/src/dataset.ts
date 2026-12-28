@@ -37,7 +37,7 @@ import { entityIdOf, renderDepth } from "./render.ts";
 import { WIKIMEDIA_DIRECTORY, type Wikimedia } from "./wikimedia.ts";
 
 /** Change this when the builder changes what it writes, so that every database is rebuilt. */
-export const BUILDER_VERSION = "3";
+export const BUILDER_VERSION = "7";
 /** A thinker belongs to the era that holds this many years after the birth. */
 export const ERA_OFFSET = 45;
 
@@ -92,11 +92,23 @@ function trustOf(frontmatter: Record<string, unknown> | undefined): TrustDocumen
 }
 
 /** The year that places an entity in time. */
-function yearOf(data: CanonicalFrontmatter): number | undefined {
-  if (data.type === "Thinker") return data["x-philo-born"]?.year;
-  if (data.type === "Work") return data["x-philo-year"]?.year;
-  if (data.type === "Era") return data["x-philo-from"].year;
+function momentOf(data: CanonicalFrontmatter): Year | undefined {
+  if (data.type === "Thinker") return data["x-philo-born"];
+  if (data.type === "Work") return data["x-philo-year"];
+  if (data.type === "Era") return data["x-philo-from"];
   return undefined;
+}
+
+const yearOf = (data: CanonicalFrontmatter): number | undefined => momentOf(data)?.year;
+
+/** The end of a life, for the timeline. */
+function lifeEnd(data: CanonicalFrontmatter): Pick<GraphNode, "died" | "living"> {
+  if (data.type !== "Thinker") return {};
+  const died = data["x-philo-died"];
+  return {
+    ...(died === undefined ? {} : { died }),
+    ...(data["x-philo-living"] === true ? { living: true } : {}),
+  };
 }
 
 function text(value: unknown): string | undefined {
@@ -156,6 +168,7 @@ export function buildDataset({ content, wikimedia, version }: DatasetInput): Dat
           source: forward ? entity.id : object,
           target: forward ? object : entity.id,
           unverified: cited.length === 0 || cited.every((source) => source.kind === "wikidata"),
+          ...(edge.contested === undefined ? {} : { contested: edge.contested }),
         },
         relation: edge.type,
         subject: entity.id,
@@ -192,9 +205,10 @@ export function buildDataset({ content, wikimedia, version }: DatasetInput): Dat
     entity.data.title;
   const descriptionOf = (entity: Entity, language: Language): string => {
     const own = text(translation(entity, language)?.frontmatter?.description);
-    if (own !== undefined) return own;
     const fetched = text(wikimedia[language].entities[entity.id]?.description);
-    return fetched === undefined ? entity.data.description : capital(fetched);
+    const chosen = own ?? (fetched === undefined ? entity.data.description : capital(fetched));
+    // The years of a life are facts of their own: "German philosopher (1724-1804)".
+    return entity.data.type === "Thinker" ? chosen.replace(/\s*\([^()]*\d{3,4}[^()]*\)$/, "") : chosen;
   };
   const imagePath = (entity: Entity): string | undefined =>
     entity.data["x-philo-image"]?.file.replace(/^\//, "");
@@ -214,6 +228,8 @@ export function buildDataset({ content, wikimedia, version }: DatasetInput): Dat
         degree: degree.get(entity.id) ?? 0,
         ...(era === undefined ? {} : { era }),
         ...(year === undefined ? {} : { year }),
+        ...(momentOf(entity.data)?.circa === true ? { circa: true } : {}),
+        ...lifeEnd(entity.data),
         ...(image === undefined ? {} : { image }),
         stub: entity.data["x-philo-stub"] === true,
       };

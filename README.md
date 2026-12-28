@@ -4,10 +4,9 @@ An open e-learning platform for philosophy. A reader explores a knowledge graph 
 thinkers, ideas, schools and terms, and reads each thinker at three depths, in English,
 Spanish or French. It runs on your own laptop.
 
-<img src="docs/assets/demo/m1/explore-kant-medium.jpg" width="820" alt="The explorer with Immanuel Kant chosen. Left: filters by kind and the list of thinkers. Centre: the graph, with Kant's links to Hume, Leibniz, Hegel, Schopenhauer and others drawn as arrows and the rest dimmed. Right: the reading pane with Kant's portrait, the depths Intro, Medium and Deep, the badge 'AI draft, not reviewed' and the Medium text with footnotes.">
+<img src="docs/assets/demo/m2/path.jpg" width="820" alt="The path finder. Centre: Plato, Hegel and Marx joined by two arrows, with the rest of the graph dimmed. Right: the same path as sentences, 'Plato influenced Georg Wilhelm Friedrich Hegel', each with its sources.">
 
-**Status: version 0.2, the walking skeleton.** 32 thinkers with their works, ideas and
-schools go the whole way: content files, database, API, explorer, reading pane. Noam
+**Status: version 0.3, Explore.** 32 thinkers with their works, ideas and schools. Noam
 Chomsky has the Intro only: a living person gets more after a person has reviewed it.
 [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 
@@ -32,34 +31,34 @@ The first start builds the database from the content, in a few seconds.
 
 ## What you can do
 
-<img src="docs/assets/demo/m1/walk.gif" width="720" alt="A walk through the platform: the landing page, the graph, Kant chosen from the list, the Medium and Deep texts, a jump to Hume through a link, the page in Spanish and in French, and the dark theme.">
+<img src="docs/assets/demo/m2/walk.gif" width="720" alt="A walk through the platform: a search for a misspelt 'nietsche', Nietzsche in the graph, a hover card for Marx, the path from Nietzsche to Plato, the timeline, the copied link, the Spanish page and the dark theme.">
 
+- **Search.** Press `/` on any page. A misspelt name works, and so do the words of a passage.
 - **Explore.** Choose a thinker in the graph or in the list. The graph keeps that
-  thinker's links and dims the rest: who influenced whom, who criticised what, which
-  idea a thinker developed, which school a thinker belongs to. Time runs from left to
-  right.
+  thinker's links and dims the rest. Time runs from left to right.
+- **Find a path** between two entries. Each step is a sentence with its sources.
+- **Use the timeline:** each life is a bar, each work a mark. It shows who came before a
+  thinker and who followed.
 - **Read at your depth.** Intro (a minute), Medium (the arguments) and Deep (the texts
-  and the debates). Change the depth and stay on the same thinker.
-- **See where a claim comes from.** A footnote names the source and the passage, and
-  links it. A badge says who wrote the text and whether a person has reviewed it. A
-  link that comes from Wikidata alone is marked as not yet verified.
-- **Follow the links.** Encyclopedias and primary texts open in a new tab. One click
-  copies a citation.
-- **Change the language** between English, Spanish and French at any point. The address
-  holds the whole view, so a link shares it.
+  and the debates).
+- **See where a claim comes from.** A footnote links the passage. A badge says who wrote
+  the text and whether a person has reviewed it. A link that comes from Wikidata alone
+  is marked as not yet verified.
+- **Rest the pointer** on an entry, and a card says who or what it is.
+- **Share the view.** The address holds all of it: entry, depth, path, language. One button copies it.
 - **Use the light or the dark theme,** on a wide screen or a phone. Each pane collapses.
 
-| Dark theme | A text as a page | On a phone |
+| Timeline | Hover card, dark theme | On a phone, in Spanish |
 | :-: | :-: | :-: |
-| <img src="docs/assets/demo/m1/explore-plato-dark.jpg" width="300" alt="The explorer in the dark theme with Plato chosen: a night sky and golden links to Socrates, Aristotle and later thinkers."> | <img src="docs/assets/demo/m1/page-nietzsche-deep.jpg" width="300" alt="Nietzsche's Deep text as a page of its own: a serif reading column with sections, footnotes and sources."> | <img src="docs/assets/demo/m1/explore-kant-phone.jpg" width="120" alt="The explorer on a phone in the dark theme: the graph on top, Kant's reading pane below."> |
+| <img src="docs/assets/demo/m2/timeline.jpg" width="300" alt="The timeline with Kant chosen: Descartes, Locke, Spinoza, Leibniz and Hume point to him, Hegel and Schopenhauer point back."> | <img src="docs/assets/demo/m2/card-dark.jpg" width="300" alt="The explorer in the dark theme. A card beside the list shows Kant's portrait, years, first sentences and the badge 'AI draft, not reviewed'."> | <img src="docs/assets/demo/m2/path-es-phone.jpg" width="120" alt="The path from Plato to Marx on a phone, in Spanish: the graph on top, the steps below."> |
 
 ## What comes next
 
 | Version | Milestone | A person can |
 | :-- | :-- | :-- |
 | 0.1 | Foundations | run the skeleton, read the decisions, choose the design |
-| **0.2** | **Walking skeleton** | **explore 32 thinkers at three depths, in three languages** |
-| 0.3 | Explore | search, find a path, use the timeline, share a view |
+| 0.2 | Walking skeleton | explore 32 thinkers at three depths, in three languages |
+| **0.3** | **Explore** | **search, find a path, use the timeline, share a view** |
 | 0.4 | Learn | follow guided tours, read the map of branches and schools |
 | 0.5 | Breadth | explore the full core and about 3,000 linked entries |
 | 1.0 | Scale | switch to 3D, deploy with Docker |
@@ -110,7 +109,6 @@ check its citations, translate it and review it.
 
 - **Code:** [Apache-2.0](LICENSE).
 - **Content:** [CC BY-SA 4.0](content/LICENSE.md).
-- **Images:** each keeps the licence of its source. The reading pane names the author
-  and the licence under each portrait.
+- **Images:** each keeps the licence of its source. The page "Credits" lists them all.
 
 Why: [ADR 0010](docs/adr/0010-licences.md).

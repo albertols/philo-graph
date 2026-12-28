@@ -15,6 +15,8 @@ const language = z.enum(LANGUAGES);
 /** Words a minute of a careful reader of philosophy. */
 export const READING_SPEED = 220;
 
+const yearDocument = z.object({ year: z.int(), circa: z.boolean().optional() });
+
 export const graphNode = z.object({
   id: entityId,
   type: z.enum(ENTITY_TYPES),
@@ -27,6 +29,11 @@ export const graphNode = z.object({
   era: entityId.optional(),
   /** The year that places the entity in time: birth, publication or the start of an era. */
   year: z.int().optional(),
+  /** True when that year is not certain. */
+  circa: z.boolean().optional(),
+  /** The end of a life. */
+  died: yearDocument.optional(),
+  living: z.boolean().optional(),
   /** The path of the portrait under /api/assets. */
   image: z.string().optional(),
   stub: z.boolean(),
@@ -41,6 +48,8 @@ export const graphEdge = z.object({
   target: entityId,
   /** True when Wikidata is the only source. */
   unverified: z.boolean(),
+  /** True when scholars disagree about the link. */
+  contested: z.boolean().optional(),
 });
 export type GraphEdge = z.infer<typeof graphEdge>;
 
@@ -93,8 +102,6 @@ export const trustDocument = z.object({
   verifiedBy: z.array(z.string()),
 });
 export type TrustDocument = z.infer<typeof trustDocument>;
-
-const yearDocument = z.object({ year: z.int(), circa: z.boolean().optional() });
 
 export const linkDocument = z.object({
   relation: z.enum(EDGE_TYPE_IDS),
@@ -155,6 +162,137 @@ export const entityDocument = z.object({
   wikipedia: wikipediaDocument.optional(),
 });
 export type EntityDocument = z.infer<typeof entityDocument>;
+
+/** Enough to say who or what an entity is, in one look. */
+export const cardDocument = entityDocument
+  .pick({
+    id: true,
+    type: true,
+    title: true,
+    description: true,
+    born: true,
+    died: true,
+    living: true,
+    year: true,
+    era: true,
+    image: true,
+  })
+  .extend({
+    /** The first sentences, as plain text. "own" is a text of the platform. */
+    text: z
+      .discriminatedUnion("origin", [
+        z.object({
+          origin: z.literal("own"),
+          words: z.string(),
+          language,
+          trust: trustDocument.pick({ tier: true, humanAuthored: true }),
+        }),
+        z.object({
+          origin: z.literal("wikipedia"),
+          words: z.string(),
+          language,
+          licence: z.string(),
+          url: z.string(),
+        }),
+      ])
+      .optional(),
+  });
+export type CardDocument = z.infer<typeof cardDocument>;
+
+/** An entity as a step of a path or a line of a list shows it. */
+export const entitySummary = graphNode.pick({
+  id: true,
+  type: true,
+  label: true,
+  era: true,
+  year: true,
+  image: true,
+});
+export type EntitySummary = z.infer<typeof entitySummary>;
+
+export const pathStep = linkDocument.omit({ entity: true }).extend({
+  /** The id of the link in the graph. */
+  edge: z.string(),
+  /** "out" when the upper entity of the step is the subject of the relation. */
+  direction: z.enum(["out", "in"]),
+});
+export type PathStep = z.infer<typeof pathStep>;
+
+/** How a path may go: by any link, or by influence and teaching, forward only. */
+export const PATH_VIAS = ["any", "influence"] as const;
+export type PathVia = (typeof PATH_VIAS)[number];
+
+export const pathsDocument = z.object({
+  from: entitySummary,
+  to: entitySummary,
+  via: z.enum(PATH_VIAS),
+  /** The shortest chains, best first. The step at a place joins the nodes at that place and the next. */
+  paths: z.array(z.object({ nodes: z.array(entitySummary), steps: z.array(pathStep) })),
+  /** Without a chain: would every kind of link give one, and would the way back? */
+  elsewhere: z.object({ any: z.boolean(), back: z.boolean() }).optional(),
+});
+export type PathsDocument = z.infer<typeof pathsDocument>;
+
+const cited = z.object({
+  title: z.string(),
+  author: z.string().optional(),
+  url: z.string(),
+  /** The number of footnotes in the English texts. */
+  citations: z.int().positive(),
+});
+
+/** Whom the platform credits. */
+export const creditsDocument = z.object({
+  images: z.array(
+    z.object({
+      entity: graphNode.pick({ id: true, type: true, label: true }),
+      path: z.string(),
+      author: z.string(),
+      licence: z.string(),
+      source: z.string(),
+    }),
+  ),
+  /** The number of entities with an identity from Wikidata, and with a summary from Wikipedia. */
+  counts: z.object({ wikidata: z.int(), wikipedia: z.int() }),
+  encyclopedias: z.array(
+    z.object({ name: z.string(), url: z.string(), citations: z.int(), articles: z.array(cited) }),
+  ),
+  works: z.array(cited),
+});
+export type CreditsDocument = z.infer<typeof creditsDocument>;
+
+/** How a search found an entity: by its name, by a name spelt almost so, or by the words of a text. */
+export const SEARCH_MATCHES = ["name", "close", "text"] as const;
+
+export const searchHit = z.object({
+  id: entityId,
+  type: z.enum(ENTITY_TYPES),
+  label: z.string(),
+  era: entityId.optional(),
+  year: z.int().optional(),
+  image: z.string().optional(),
+  match: z.enum(SEARCH_MATCHES),
+  /** The passage that holds the words, for a match in a text. It is plain text, never HTML. */
+  passage: z
+    .object({
+      depth: z.enum(DEPTHS),
+      parts: z.array(z.object({ text: z.string(), marked: z.boolean() })),
+    })
+    .optional(),
+});
+export type SearchHit = z.infer<typeof searchHit>;
+
+/** The most characters of a question. */
+export const SEARCH_LIMIT = 100;
+
+export const searchDocument = z.object({
+  query: z.string(),
+  language,
+  /** The number of hits of each type, before the types were narrowed. */
+  counts: z.partialRecord(z.enum(ENTITY_TYPES), z.int().positive()),
+  hits: z.array(searchHit),
+});
+export type SearchDocument = z.infer<typeof searchDocument>;
 
 /** A file of the bundle that a screen shows, such as a portrait. */
 export interface AssetDocument {

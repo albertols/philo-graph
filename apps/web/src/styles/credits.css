@@ -1,0 +1,147 @@
+/* The credits page, and the way to it. */
+
+.credits {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.credits h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-reading);
+  font-size: 40px;
+}
+
+.credits h2 {
+  margin: 44px 0 14px;
+  font-family: var(--font-reading);
+  font-size: 25px;
+}
+
+.credits h2 .count {
+  margin-left: 6px;
+  font-family: var(--font-ui, inherit);
+  font-size: 14px;
+}
+
+.credits h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.credits-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 14px;
+}
+
+.credits-cards article {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.credits-cards p {
+  margin: 0;
+}
+
+.credits-cards p:last-child {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.credits details {
+  margin-bottom: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.credits summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  padding: 14px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.credits details .credits-works {
+  padding: 0 18px 16px;
+}
+
+.credits-works {
+  margin: 0;
+  padding: 0;
+  columns: 2 340px;
+  column-gap: 36px;
+  list-style: none;
+}
+
+.credits-works li {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+  overflow-wrap: anywhere;
+}
+
+.credits-works .count {
+  flex: none;
+}
+
+.credits-works small,
+.credits-images small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.credits-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.credits-images li {
+  display: flex;
+  gap: 12px;
+}
+
+.credits-images img {
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.credits-images div > a {
+  font-weight: 600;
+}
+
+/* A narrow window has no room for the link in the top bar: there it stands at the foot. */
+.site-foot {
+  display: none;
+  padding: 18px 24px 26px;
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .top-nav .to-credits {
+    display: none;
+  }
+
+  .site-foot {
+    display: block;
+  }
+}

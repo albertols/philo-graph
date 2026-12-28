@@ -33,5 +33,6 @@ is a link that a student can send to another.
 
 ## Out of scope
 
-- Search, path finder, timeline, hover cards (M2).
+- Search ([spec 007](007-search.md)), path finder ([spec 008](008-paths.md)), timeline
+  ([spec 009](009-timeline.md)), hover cards ([spec 010](010-hover-cards.md)).
 - Phone layout beyond a readable page (M5).

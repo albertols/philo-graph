@@ -10,13 +10,22 @@ import { useEffect, useRef, useState } from "react";
 import type Sigma from "sigma";
 import type { FragmentLayer } from "sigma/rendering";
 import type { Strings } from "../i18n.ts";
-import { type Candidate, frame, placeNames, type Side } from "../lib/stage.ts";
+import { type Box, type Candidate, frame, placeNames, type Side } from "../lib/stage.ts";
 import type { Theme } from "../lib/theme.ts";
+import { usePointAt } from "./HoverCards.tsx";
+
+/** Nodes and links that stand in the foreground. */
+interface Marked {
+  readonly nodes: readonly string[];
+  readonly edges: readonly string[];
+}
 
 interface GraphCanvasProps {
   readonly graph: GraphDocument;
   readonly hidden: ReadonlySet<EntityType>;
   readonly selected: string | undefined;
+  /** A path between two entities. It stands in the foreground in the place of one entity. */
+  readonly path?: Marked | undefined;
   readonly theme: Theme;
   readonly t: Strings;
   onSelect(id: string | undefined): void;
@@ -44,7 +53,9 @@ type Renderer = Sigma<Attributes, Attributes, Attributes, NodeFlags, EdgeFlags, 
 interface Live {
   readonly renderer: Renderer;
   readonly graph: GraphologyGraph;
-  active: { nodes: string[]; edges: string[] };
+  active: Marked;
+  chosen: string | undefined;
+  path: Marked | undefined;
   hovered: string | undefined;
   /** The names on the stage. */
   names: Map<string, Side>;
@@ -52,6 +63,9 @@ interface Live {
   framed: View | undefined;
 }
 type View = { x: number; y: number; ratio: number };
+
+/** The room of a name under its node, in pixels. */
+const NAME_HEIGHT = 20;
 
 const SHAPES: Partial<Record<EntityType, string>> = {
   School: "diamond",
@@ -118,15 +132,19 @@ function nodeColour(node: GraphNode, colour: (name: string) => string): string {
   return colour("--node-other");
 }
 
-export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: GraphCanvasProps) {
+export function GraphCanvas({ graph, hidden, selected, path, theme, t, onSelect }: GraphCanvasProps) {
   const container = useRef<HTMLDivElement>(null);
   const live = useRef<Live | null>(null);
   const select = useRef(onSelect);
   select.current = onSelect;
-  const chosen = useRef(selected);
-  chosen.current = selected;
+  const pointing = useRef(usePointAt());
+  const wanted = useRef({ chosen: selected, path });
+  wanted.current = { chosen: selected, path };
   const [failed, setFailed] = useState(false);
-  const hiddenKey = [...hidden].sort().join(",");
+  // A path shows its ends even when their type is hidden, so such a path needs a new drawing.
+  const types = new Map(graph.nodes.map((node) => [node.id, node.type]));
+  const kept = (path?.nodes ?? []).filter((id) => hidden.has(types.get(id) as EntityType));
+  const hiddenKey = [...hidden, ...kept].sort().join(",");
 
   // Builds the drawing. It is built again when the data, the filter or the theme changes;
   // the camera keeps its place.
@@ -153,7 +171,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
       const data = new MultiDirectedGraph();
       const scale = element.clientWidth < NARROW.below ? NARROW.scale : 1;
       for (const node of graph.nodes) {
-        if (hidden.has(node.type)) continue;
+        if (hidden.has(node.type) && !kept.includes(node.id)) continue;
         data.addNode(node.id, {
           x: node.x,
           y: -node.y * STRETCH,
@@ -261,6 +279,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
         renderer,
         graph: data,
         active: { nodes: [], edges: [] },
+        ...wanted.current,
         hovered: undefined,
         names: new Map(),
         framed: undefined,
@@ -274,23 +293,25 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
       renderer.on("clickStage", () => select.current(undefined));
       renderer.on("enterNode", ({ node }) => {
         state.hovered = node;
-        focus(state, node, chosen.current);
+        focus(state);
+        pointing.current({ id: node, box: () => boxOf(state, node, element) });
       });
       renderer.on("leaveNode", () => {
         state.hovered = undefined;
-        focus(state, chosen.current, chosen.current);
+        focus(state);
+        pointing.current(undefined);
       });
-      focus(state, chosen.current, chosen.current);
-      if (camera === undefined) centre(state, chosen.current, 0);
+      focus(state);
+      if (camera === undefined) centre(state, 0);
 
       // The names are placed again when the camera comes to rest.
       renderer.getCamera().on("updated", () => {
         clearTimeout(rest);
-        rest = setTimeout(() => nameNodes(state, chosen.current), 80);
+        rest = setTimeout(() => nameNodes(state), 80);
       });
       // A name is measured with its own font.
       void document.fonts.ready.then(() => {
-        if (!cancelled) nameNodes(state, chosen.current);
+        if (!cancelled) nameNodes(state);
       });
 
       // A pane that opens or closes changes the room of the stage without a resize of the window.
@@ -300,8 +321,8 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
         const { framed } = state;
         const isUntouched =
           framed !== undefined && framed.x === now.x && framed.y === now.y && framed.ratio === now.ratio;
-        if (isUntouched) centre(state, chosen.current, 0);
-        nameNodes(state, chosen.current);
+        if (isUntouched) centre(state, 0);
+        nameNodes(state);
       });
       observer.observe(element);
 
@@ -316,6 +337,7 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
           return at === undefined ? undefined : renderer?.framedGraphToViewport(at);
         },
         names: () => [...state.names.keys()],
+        active: () => state.active,
       };
     })();
 
@@ -329,13 +351,16 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
     };
   }, [graph, hiddenKey, theme]);
 
-  // Shows the chosen entity and what it touches, and moves the camera to it.
+  // Shows the chosen entity and what it touches, or the path, and moves the camera to it.
   useEffect(() => {
     const state = live.current;
     if (state === null) return;
-    focus(state, state.hovered ?? selected, selected);
-    centre(state, selected, 450);
-  }, [selected]);
+    const isOnPath = path !== undefined && path === state.path;
+    Object.assign(state, { chosen: selected, path });
+    focus(state);
+    // An entity that opens beside the path does not move the path.
+    if (!isOnPath) centre(state, 450);
+  }, [selected, path]);
 
   const zoom = (action: "in" | "out" | "fit") => {
     const camera = live.current?.renderer.getCamera();
@@ -399,17 +424,46 @@ export function GraphCanvas({ graph, hidden, selected, theme, t, onSelect }: Gra
   );
 }
 
-/** Moves the camera so that a node and everything it links to are in view. */
-function centre(state: Live, id: string | undefined, duration: number): void {
-  if (id === undefined || !state.graph.hasNode(id)) return;
-  const { renderer, graph } = state;
+/** Where a node and its name are in the window, for the card beside it. */
+function boxOf({ renderer }: Live, node: string, element: HTMLElement): Box | undefined {
+  const at = renderer.getNodeDisplayData(node);
+  if (at === undefined) return undefined;
+  const { x, y } = renderer.framedGraphToViewport(at);
+  const stage = element.getBoundingClientRect();
+  const radius = renderer.scaleSize(at.size, renderer.getCamera().getState().ratio);
+  const [left, top] = [stage.left + x, stage.top + y];
+  return { left: left - radius, right: left + radius, top: top - radius, bottom: top + radius + NAME_HEIGHT };
+}
+
+/** What stands in the foreground when the pointer is on no node: the path, or the chosen entity. */
+function atRest({ graph, chosen, path }: Live): Marked {
+  if (path !== undefined) {
+    return {
+      nodes: path.nodes.filter((id) => graph.hasNode(id)),
+      edges: path.edges.filter((id) => graph.hasEdge(id)),
+    };
+  }
+  return around(graph, chosen);
+}
+
+/** A node and everything it links to. */
+function around(graph: GraphologyGraph, id: string | undefined): Marked {
+  if (id === undefined || !graph.hasNode(id)) return { nodes: [], edges: [] };
+  return { nodes: [id, ...graph.neighbors(id)], edges: graph.edges(id) };
+}
+
+/** Moves the camera so that the path, or the chosen entity and everything it links to, is in view. */
+function centre(state: Live, duration: number): void {
+  const { nodes } = atRest(state);
+  if (nodes.length === 0) return;
+  const { renderer } = state;
   // The reading pane may have just opened and taken a part of the stage.
   renderer.resize();
   const stage = renderer.getDimensions();
   const whole = { cameraState: { x: 0.5, y: 0.5, ratio: 1, angle: 0 } };
   const from = renderer.viewportToFramedGraph({ x: 0, y: 0 }, whole);
   const to = renderer.viewportToFramedGraph({ x: stage.width, y: stage.height }, whole);
-  const points = [id, ...graph.neighbors(id)].flatMap((node) => renderer.getNodeDisplayData(node) ?? []);
+  const points = nodes.flatMap((node) => renderer.getNodeDisplayData(node) ?? []);
   if (points.length === 0) return;
   const target = frame(points, { width: Math.abs(to.x - from.x), height: Math.abs(to.y - from.y) }, stage);
   state.framed = target;
@@ -417,14 +471,14 @@ function centre(state: Live, id: string | undefined, duration: number): void {
   if (duration === 0) camera.setState(target);
   else void camera.animate(target, { duration });
   // The names of the view that comes, so that they do not change when it is there.
-  nameNodes(state, id, target);
+  nameNodes(state, target);
 }
 
 let ruler: CanvasRenderingContext2D | null | undefined;
 
 /** Shows the names that have room: of the active nodes, or without a focus of the large ones. */
-function nameNodes(state: Live, chosen: string | undefined, view?: View): void {
-  const { renderer, graph } = state;
+function nameNodes(state: Live, view?: View): void {
+  const { renderer, graph, chosen, path } = state;
   const camera = { ...renderer.getCamera().getState(), ...view };
   const hasFocus = state.active.nodes.length > 0;
   ruler ??= document.createElement("canvas").getContext("2d");
@@ -452,7 +506,7 @@ function nameNodes(state: Live, chosen: string | undefined, view?: View): void {
       width: ruler?.measureText(label).width ?? label.length * 7,
       height: pixels * 1.25,
       rank: (isThinker ? 100 : 0) + size,
-      forced: id === chosen || id === state.hovered,
+      forced: id === chosen || id === state.hovered || path?.nodes.includes(id) === true,
     });
   }
 
@@ -498,25 +552,22 @@ function keepPickingApart(renderer: Renderer, element: HTMLElement): void {
   renderer.on("beforeRender", () => gl.activeTexture(spare));
 }
 
-/** Marks one node and what it touches as active. With no node, nothing is dimmed. */
-function focus(state: Live, id: string | undefined, chosen: string | undefined): void {
-  const { renderer, graph } = state;
-  if (state.active.nodes.length > 0)
-    renderer.setNodesState(state.active.nodes, { isActive: false, isChosen: false });
-  if (state.active.edges.length > 0) renderer.setEdgesState(state.active.edges, { isActive: false });
-  if (id === undefined || !graph.hasNode(id)) {
-    state.active = { nodes: [], edges: [] };
-    renderer.setGraphState({ hasFocus: false });
-    nameNodes(state, chosen);
-    return;
-  }
-  state.active = { nodes: [id, ...graph.neighbors(id)], edges: graph.edges(id) };
-  renderer.setNodesState(state.active.nodes, { isActive: true });
-  renderer.setEdgesState(state.active.edges, { isActive: true });
-  if (chosen !== undefined && graph.hasNode(chosen)) {
-    if (!state.active.nodes.includes(chosen)) state.active.nodes.push(chosen);
-    renderer.setNodeState(chosen, { isChosen: true });
-  }
-  renderer.setGraphState({ hasFocus: true });
-  nameNodes(state, chosen);
+/** Marks what stands in the foreground. With nothing there, nothing is dimmed. */
+function focus(state: Live): void {
+  const { renderer, graph, chosen, hovered } = state;
+  const { nodes, edges } = state.active;
+  if (nodes.length > 0) renderer.setNodesState([...nodes], { isActive: false, isChosen: false });
+  if (edges.length > 0) renderer.setEdgesState([...edges], { isActive: false });
+
+  const front = hovered !== undefined && graph.hasNode(hovered) ? around(graph, hovered) : atRest(state);
+  const isKept = chosen !== undefined && graph.hasNode(chosen) && front.nodes.length > 0;
+  state.active = {
+    nodes: isKept && !front.nodes.includes(chosen) ? [...front.nodes, chosen] : front.nodes,
+    edges: front.edges,
+  };
+  if (front.nodes.length > 0) renderer.setNodesState([...front.nodes], { isActive: true });
+  if (front.edges.length > 0) renderer.setEdgesState([...front.edges], { isActive: true });
+  if (isKept) renderer.setNodeState(chosen, { isChosen: true });
+  renderer.setGraphState({ hasFocus: front.nodes.length > 0 });
+  nameNodes(state);
 }

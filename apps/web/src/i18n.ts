@@ -1,9 +1,22 @@
 // Interface strings. English is the canonical language (docs/adr/0004-languages.md).
 // The texts of the entities are not here: they come from content/ through the API.
 
-import type { Depth, EdgeType, EntityType, Language } from "@philo-graph/schema";
+import type { Depth, EdgeType, EntitySummary, EntityType, Language } from "@philo-graph/schema";
 
 type Relations = Record<EdgeType, { out: string; in: string }>;
+
+/**
+ * The words between two entities of a path, "Plato [influenced] Hegel". "out" is for the subject of
+ * the relation first. The entity that follows decides on small words: "d’Aristote", "a Hume".
+ */
+type Follows = (next: Pick<EntitySummary, "label" | "type">) => string;
+type Phrases = Record<EdgeType, { out: Follows; in: Follows }>;
+
+/** "criticised Hume", but "criticised the idea of substance". */
+const byType =
+  (thinker: string, idea: string, school: string, work: string): Follows =>
+  ({ type }) =>
+    type === "Thinker" ? thinker : type === "School" ? school : type === "Work" ? work : idea;
 
 const en = {
   tagline: "An open map of philosophy: thinkers, ideas, schools and the links between them.",
@@ -13,6 +26,19 @@ const en = {
   themeDark: "Switch to the dark theme",
   themeLight: "Switch to the light theme",
   notFound: "This page does not exist.",
+
+  // Search
+  search: "Search",
+  searchLabel: "Search thinkers, ideas, works and texts",
+  searchHint: "A name in any of the three languages, also misspelt, or the words of a passage.",
+  searchKeys: "↑ ↓ to move, Enter to open, Esc to close",
+  searchAll: "All",
+  searchResults: (count: number) => (count === 1 ? "1 result" : `${count} results`),
+  searchFirst: (count: number) => `the first ${count} are shown`,
+  searchNone: (query: string) => `Nothing found for “${query}”.`,
+  searchFailed: "The server does not answer. Is the platform still running?",
+  searchClose: "similar name",
+  close: "Close",
 
   // Landing page
   heroTitle: "Philosophy as a map you can walk",
@@ -57,8 +83,9 @@ const en = {
   legendDashed: "from Wikidata, not yet verified",
   legendTime: "Thinkers stand in the order of their birth, from left to right.",
   pick: "Choose a thinker, a school or an idea",
-  pickBody: "Click a node in the graph or a name in the list. Its text opens here.",
+  pickBody: "Click a node in the graph or a name in the list to read about it.",
   openPage: "Open as a page",
+  openTab: "Open in a new tab",
   seeInGraph: "See in the graph",
   noGraph: "The graph needs JavaScript. The list on the left has every entity.",
 
@@ -126,6 +153,82 @@ const en = {
     opposes: { out: "Opposes", in: "Opposed by" },
     part_of: { out: "Part of", in: "Includes" },
   } satisfies Relations,
+
+  // Timeline
+  view: "View",
+  viewGraph: "Graph",
+  viewTimeline: "Timeline",
+  lives: "lives",
+  foldYears: (count: number) => `${count} years`,
+  timelineEmpty: "The timeline shows lives. Tick “Thinkers” to see them.",
+  timelineHint: "Click a bar for a life or a mark for a work to read about it.",
+
+  // Credits
+  credits: "Credits",
+  creditsLead:
+    "This platform stands on the work of others. Here you see whom to credit, and how each part may be used.",
+  creditsUse: "Use it yourself",
+  creditsTexts: "The texts",
+  creditsTextsBody:
+    "An AI (Claude) drafted them from the sources below. Each one says so until a person has reviewed it. You may share and adapt them with the credit “philo-graph contributors” and under the same licence.",
+  creditsCode: "The code",
+  creditsCodeBody: "It is free software: you may run it, change it and share it.",
+  creditsData: "Open data",
+  creditsWikidata: (count: number) =>
+    `Identity, names, dates and a part of the links, for ${count} entries. A link that nobody else confirms is marked “unverified”.`,
+  creditsWikipedia: (count: number) =>
+    `The summaries marked “From Wikipedia”, in ${count} entries. Each one links the version that it was taken from.`,
+  creditsCommons: "The portraits. Each one has its own author and its own licence.",
+  creditsEachLicence: "See each image",
+  creditsEncyclopedias: "Encyclopedias",
+  creditsNotCopied:
+    "The texts cite these articles and never copy them. They belong to their authors, and they are the best place to read on.",
+  creditsCitations: (count: number) => (count === 1 ? "1 citation" : `${count} citations`),
+  creditsArticles: (count: number) => (count === 1 ? "1 article" : `${count} articles`),
+  creditsWorks: "Books and papers",
+  creditsImages: "Images",
+  creditsSource: "Source",
+  publicDomain: "public domain",
+  copyView: "Copy link",
+  copiedView: "Link copied",
+
+  // Path finder
+  findPath: "Find a path",
+  pathTo: (name: string) => `Path from ${name} to…`,
+  pathFromTo: (name: string) => `Path to ${name} from…`,
+  pathTitle: "Path",
+  pathFrom: "From",
+  pathEnd: "To",
+  pathChange: "Choose another entity",
+  pathSwap: "Swap the two ends",
+  pathLeave: "Leave the path",
+  pathBack: "Back to the path",
+  pathAny: "Any link",
+  pathInfluence: "Influence only",
+  pathInfluenceHint: "Only influence and teaching, forward in time.",
+  pathCount: (place: number, count: number) => `Path ${place} of ${count}, all equally short`,
+  pathPrevious: "The path before",
+  pathNext: "The next path",
+  pathLength: (count: number) => (count === 1 ? "1 step" : `${count} steps`),
+  pathNone: "No chain of links joins these two.",
+  pathNoneInfluence: "No line of influence leads from the first to the second.",
+  pathTryAny: "Look at every kind of link",
+  pathTryBack: "Look the other way round",
+  phrases: {
+    influenced_by: { out: () => "was influenced by", in: () => "influenced" },
+    student_of: { out: () => "studied under", in: () => "taught" },
+    criticised: {
+      out: byType("criticised", "criticised the idea of", "criticised", "criticised"),
+      in: () => "was criticised by",
+    },
+    member_of: { out: () => "belongs to", in: () => "counts among its members" },
+    founded: { out: () => "founded", in: () => "was founded by" },
+    authored: { out: () => "wrote", in: () => "was written by" },
+    coined: { out: () => "coined the term", in: () => "is a term coined by" },
+    develops: { out: () => "develops the idea of", in: () => "is an idea developed by" },
+    opposes: { out: () => "is opposed to", in: () => "is opposed to" },
+    part_of: { out: () => "is part of", in: () => "includes" },
+  } satisfies Phrases as Phrases,
 };
 
 export type Strings = typeof en;
@@ -138,6 +241,19 @@ const es: Strings = {
   themeDark: "Cambiar al tema oscuro",
   themeLight: "Cambiar al tema claro",
   notFound: "Esta página no existe.",
+
+  search: "Buscar",
+  searchLabel: "Buscar pensadores, ideas, obras y textos",
+  searchHint:
+    "Un nombre en cualquiera de los tres idiomas, aunque tenga erratas, o las palabras de un pasaje.",
+  searchKeys: "↑ ↓ para moverse, Intro para abrir, Esc para cerrar",
+  searchAll: "Todo",
+  searchResults: (count) => (count === 1 ? "1 resultado" : `${count} resultados`),
+  searchFirst: (count) => `se muestran los ${count} primeros`,
+  searchNone: (query) => `No hay nada para «${query}».`,
+  searchFailed: "El servidor no responde. ¿Sigue en marcha la plataforma?",
+  searchClose: "nombre parecido",
+  close: "Cerrar",
 
   heroTitle: "La filosofía como un mapa que se puede recorrer",
   heroLead:
@@ -182,8 +298,9 @@ const es: Strings = {
   legendDashed: "de Wikidata, aún sin verificar",
   legendTime: "Los pensadores aparecen por orden de nacimiento, de izquierda a derecha.",
   pick: "Elige un pensador, una escuela o una idea",
-  pickBody: "Haz clic en un nodo del grafo o en un nombre de la lista. Su texto se abre aquí.",
+  pickBody: "Haz clic en un nodo del grafo o en un nombre de la lista para leer su texto.",
   openPage: "Abrir como página",
+  openTab: "Abrir en otra pestaña",
   seeInGraph: "Ver en el grafo",
   noGraph: "El grafo necesita JavaScript. La lista de la izquierda contiene todas las entidades.",
 
@@ -250,7 +367,83 @@ const es: Strings = {
     opposes: { out: "Se opone a", in: "Tiene enfrente a" },
     part_of: { out: "Parte de", in: "Incluye" },
   },
+
+  view: "Vista",
+  viewGraph: "Grafo",
+  viewTimeline: "Cronología",
+  lives: "vidas",
+  foldYears: (count) => `${count} años`,
+  timelineEmpty: "La cronología muestra vidas. Marca «Pensadores» para verlas.",
+  timelineHint: "Haz clic en una barra (una vida) o en una marca (una obra) para leer su texto.",
+
+  credits: "Créditos",
+  creditsLead:
+    "Esta plataforma se apoya en el trabajo de otros. Aquí ves a quién citar y cómo se puede usar cada parte.",
+  creditsUse: "Úsalo tú también",
+  creditsTexts: "Los textos",
+  creditsTextsBody:
+    "Los redactó una IA (Claude) a partir de las fuentes de abajo. Cada uno lo dice hasta que una persona lo revise. Puedes compartirlos y adaptarlos con el crédito «philo-graph contributors» y bajo la misma licencia.",
+  creditsCode: "El código",
+  creditsCodeBody: "Es software libre: puedes ejecutarlo, cambiarlo y compartirlo.",
+  creditsData: "Datos abiertos",
+  creditsWikidata: (count) =>
+    `Identidad, nombres, fechas y una parte de los vínculos, en ${count} entradas. Un vínculo que nadie más confirma lleva la marca «sin verificar».`,
+  creditsWikipedia: (count) =>
+    `Los resúmenes con la marca «De Wikipedia», en ${count} entradas. Cada uno enlaza la versión de la que se tomó.`,
+  creditsCommons: "Los retratos. Cada uno tiene su autor y su licencia.",
+  creditsEachLicence: "Ver cada imagen",
+  creditsEncyclopedias: "Enciclopedias",
+  creditsNotCopied:
+    "Los textos citan estos artículos y nunca los copian. Pertenecen a sus autores y son el mejor lugar para seguir leyendo.",
+  creditsCitations: (count) => (count === 1 ? "1 cita" : `${count} citas`),
+  creditsArticles: (count) => (count === 1 ? "1 artículo" : `${count} artículos`),
+  creditsWorks: "Libros y artículos",
+  creditsImages: "Imágenes",
+  creditsSource: "Fuente",
+  publicDomain: "dominio público",
+  copyView: "Copiar enlace",
+  copiedView: "Enlace copiado",
+
+  findPath: "Buscar un camino",
+  pathTo: (name) => `Camino desde ${name} hasta…`,
+  pathFromTo: (name) => `Camino hasta ${name} desde…`,
+  pathTitle: "Camino",
+  pathFrom: "Desde",
+  pathEnd: "Hasta",
+  pathChange: "Elegir otra entidad",
+  pathSwap: "Intercambiar los extremos",
+  pathLeave: "Salir del camino",
+  pathBack: "Volver al camino",
+  pathAny: "Cualquier vínculo",
+  pathInfluence: "Solo influencia",
+  pathInfluenceHint: "Solo influencia y enseñanza, hacia delante en el tiempo.",
+  pathCount: (place, count) => `Camino ${place} de ${count}, todos igual de cortos`,
+  pathPrevious: "El camino anterior",
+  pathNext: "El camino siguiente",
+  pathLength: (count) => (count === 1 ? "1 paso" : `${count} pasos`),
+  pathNone: "Ninguna cadena de vínculos une a estos dos.",
+  pathNoneInfluence: "Ninguna línea de influencia lleva del primero al segundo.",
+  pathTryAny: "Mirar todos los vínculos",
+  pathTryBack: "Mirar en sentido contrario",
+  phrases: {
+    influenced_by: { out: () => "recibió la influencia de", in: () => "influyó en" },
+    student_of: { out: () => "estudió con", in: () => "enseñó a" },
+    criticised: {
+      out: byType("criticó a", "criticó la idea de", "criticó la corriente", "criticó la obra"),
+      in: () => "recibió las críticas de",
+    },
+    member_of: { out: () => "pertenece a la corriente", in: () => "cuenta entre sus miembros a" },
+    founded: { out: () => "fundó la corriente", in: () => "debe su fundación a" },
+    authored: { out: () => "escribió", in: () => "es obra de" },
+    coined: { out: () => "acuñó el término", in: () => "es un término acuñado por" },
+    develops: { out: () => "desarrolla la idea de", in: () => "es una idea que desarrolla" },
+    opposes: { out: () => "tiene por contrario", in: () => "tiene por contrario" },
+    part_of: { out: () => "forma parte de", in: () => "incluye" },
+  },
 };
+
+/** "de Platon", but "d’Aristote". The word that follows decides. */
+const de = ({ label }: { label: string }): string => (/^[aeiouyàâäéèêëîïôöùûüœæ]/i.test(label) ? "d’" : "de");
 
 const fr: Strings = {
   tagline: "Une carte ouverte de la philosophie\u00a0: penseurs, idées, écoles et les liens entre eux.",
@@ -260,6 +453,18 @@ const fr: Strings = {
   themeDark: "Passer au thème sombre",
   themeLight: "Passer au thème clair",
   notFound: "Cette page n’existe pas.",
+
+  search: "Rechercher",
+  searchLabel: "Rechercher des penseurs, des idées, des œuvres et des textes",
+  searchHint: "Un nom dans l’une des trois langues, même mal orthographié, ou les mots d’un passage.",
+  searchKeys: "↑ ↓ pour se déplacer, Entrée pour ouvrir, Échap pour fermer",
+  searchAll: "Tout",
+  searchResults: (count) => (count === 1 ? "1 résultat" : `${count} résultats`),
+  searchFirst: (count) => `les ${count} premiers sont affichés`,
+  searchNone: (query) => `Rien trouvé pour «\u00a0${query}\u00a0».`,
+  searchFailed: "Le serveur ne répond pas. La plateforme tourne-t-elle encore\u00a0?",
+  searchClose: "nom proche",
+  close: "Fermer",
 
   heroTitle: "La philosophie comme une carte à parcourir",
   heroLead:
@@ -304,8 +509,9 @@ const fr: Strings = {
   legendDashed: "de Wikidata, pas encore vérifié",
   legendTime: "Les penseurs sont placés par ordre de naissance, de gauche à droite.",
   pick: "Choisissez un penseur, une école ou une idée",
-  pickBody: "Cliquez sur un nœud du graphe ou sur un nom de la liste. Son texte s’ouvre ici.",
+  pickBody: "Cliquez sur un nœud du graphe ou sur un nom de la liste pour lire son texte.",
   openPage: "Ouvrir comme page",
+  openTab: "Ouvrir dans un autre onglet",
   seeInGraph: "Voir dans le graphe",
   noGraph: "Le graphe a besoin de JavaScript. La liste à gauche contient toutes les entités.",
 
@@ -335,7 +541,7 @@ const fr: Strings = {
   contested: "discuté",
   resources: "Pour aller plus loin",
   portraitBy: "Portrait",
-  born: "né en",
+  born: "naissance en",
   circa: "v.",
   bce: "av. n. è.",
   living: "en vie",
@@ -372,6 +578,80 @@ const fr: Strings = {
     opposes: { out: "S’oppose à", in: "A pour adversaire" },
     part_of: { out: "Fait partie de", in: "Comprend" },
   },
+
+  view: "Vue",
+  viewGraph: "Graphe",
+  viewTimeline: "Chronologie",
+  lives: "vies",
+  foldYears: (count) => `${count} ans`,
+  timelineEmpty: "La chronologie montre des vies. Cochez «\u00a0Penseurs\u00a0» pour les voir.",
+  timelineHint: "Cliquez sur une barre (une vie) ou sur une marque (une œuvre) pour lire son texte.",
+
+  credits: "Crédits",
+  creditsLead:
+    "Cette plateforme s’appuie sur le travail d’autrui. Voici qui citer, et comment chaque partie peut être utilisée.",
+  creditsUse: "À vous de l’utiliser",
+  creditsTexts: "Les textes",
+  creditsTextsBody:
+    "Une IA (Claude) les a rédigés à partir des sources ci-dessous. Chacun le dit tant qu’une personne ne l’a pas relu. Vous pouvez les partager et les adapter avec la mention «\u00a0philo-graph contributors\u00a0» et sous la même licence.",
+  creditsCode: "Le code",
+  creditsCodeBody: "C’est un logiciel libre\u00a0: vous pouvez l’exécuter, le modifier et le partager.",
+  creditsData: "Données ouvertes",
+  creditsWikidata: (count) =>
+    `Identité, noms, dates et une partie des liens, pour ${count} entrées. Un lien que personne d’autre ne confirme porte la marque «\u00a0non vérifié\u00a0».`,
+  creditsWikipedia: (count) =>
+    `Les résumés marqués «\u00a0De Wikipédia\u00a0», dans ${count} entrées. Chacun renvoie à la version dont il est tiré.`,
+  creditsCommons: "Les portraits. Chacun a son auteur et sa licence.",
+  creditsEachLicence: "Voir chaque image",
+  creditsEncyclopedias: "Encyclopédies",
+  creditsNotCopied:
+    "Les textes citent ces articles et ne les copient jamais. Ils appartiennent à leurs auteurs, et c’est là qu’il faut poursuivre la lecture.",
+  creditsCitations: (count) => (count === 1 ? "1 citation" : `${count} citations`),
+  creditsArticles: (count) => (count === 1 ? "1 article" : `${count} articles`),
+  creditsWorks: "Livres et articles",
+  creditsImages: "Images",
+  creditsSource: "Source",
+  publicDomain: "domaine public",
+  copyView: "Copier le lien",
+  copiedView: "Lien copié",
+
+  findPath: "Chercher un chemin",
+  pathTo: (name) => `Chemin depuis ${name} jusqu’à…`,
+  pathFromTo: (name) => `Chemin jusqu’à ${name} depuis…`,
+  pathTitle: "Chemin",
+  pathFrom: "De",
+  pathEnd: "À",
+  pathChange: "Choisir une autre entité",
+  pathSwap: "Inverser les deux bouts",
+  pathLeave: "Quitter le chemin",
+  pathBack: "Retour au chemin",
+  pathAny: "Tout lien",
+  pathInfluence: "Influence seulement",
+  pathInfluenceHint: "Seulement l’influence et l’enseignement, dans le sens du temps.",
+  pathCount: (place, count) => `Chemin ${place} sur ${count}, tous aussi courts`,
+  pathPrevious: "Le chemin précédent",
+  pathNext: "Le chemin suivant",
+  pathLength: (count) => (count === 1 ? "1 étape" : `${count} étapes`),
+  pathNone: "Aucune chaîne de liens ne relie ces deux entités.",
+  pathNoneInfluence: "Aucune ligne d’influence ne mène de la première à la seconde.",
+  pathTryAny: "Regarder tous les liens",
+  pathTryBack: "Regarder dans l’autre sens",
+  phrases: {
+    influenced_by: { out: (next) => `a subi l’influence ${de(next)}`, in: () => "a influencé" },
+    student_of: { out: (next) => `a suivi l’enseignement ${de(next)}`, in: () => "a eu pour élève" },
+    criticised: {
+      out: (next) =>
+        next.type === "Concept" || next.type === "Term" ? `a critiqué l’idée ${de(next)}` : "a critiqué",
+      in: (next) => `a reçu les critiques ${de(next)}`,
+    },
+    member_of: { out: () => "appartient au courant", in: () => "compte parmi ses membres" },
+    founded: { out: () => "a fondé le courant", in: () => "doit sa fondation à" },
+    authored: { out: () => "a écrit", in: (next) => `est l’œuvre ${de(next)}` },
+    coined: { out: () => "a forgé le terme", in: () => "est un terme forgé par" },
+    develops: { out: (next) => `développe l’idée ${de(next)}`, in: () => "est une idée que développe" },
+    opposes: { out: () => "a pour contraire", in: () => "a pour contraire" },
+    part_of: { out: (next) => `fait partie ${de(next)}`, in: () => "comprend" },
+  },
 };
 
 export const STRINGS: Record<Language, Strings> = { en, es, fr };
@@ -381,3 +661,17 @@ export function formatYear(value: { year: number; circa?: boolean | undefined },
   const year = value.year < 0 ? `${-value.year} ${t.bce}` : String(value.year);
   return value.circa === true ? `${t.circa} ${year}` : year;
 }
+
+type Moment = { year: number; circa?: boolean | undefined };
+
+/** A life as a reader says it: "1724 – 1804", "born 1928, living". */
+export function lifeYears(
+  { born, died, living }: { born: Moment; died?: Moment | undefined; living?: boolean | undefined },
+  t: Strings,
+): string {
+  if (died !== undefined) return `${formatYear(born, t)} – ${formatYear(died, t)}`;
+  return `${t.born} ${formatYear(born, t)}${living === true ? `, ${t.living}` : ""}`;
+}
+
+/** What stands between the words of a link and the name after them: "influenced Kant", "d’Aristote". */
+export const joint = (words: string): "" | " " => (words.endsWith("’") ? "" : " ");

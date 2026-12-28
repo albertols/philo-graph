@@ -2,6 +2,51 @@
 
 Newest first. One section per milestone. The plan of the milestones is in the README.
 
+## 0.3.0: M2 Explore (unreleased)
+
+The graph becomes a tool: a reader finds an entry, sees how two are connected and when
+each thinker lived, and shares the view.
+
+### What a person can do
+
+- **Search from every page** ([spec 007](specs/007-search.md)) with `/` or Ctrl+K: a name in any
+  of the three languages, a misspelt name, or the words of a passage, which the result shows.
+- **Find a path** ([spec 008](specs/008-paths.md)) between two entries. Each step is a sentence
+  with its note and its sources. "Influence only" follows influence and teaching, forward only.
+- **Use the timeline** ([spec 009](specs/009-timeline.md)): a bar for each life, a mark for each
+  work, the eras behind them. A chosen thinker shows who came before and who followed.
+- **Rest the pointer on an entry** ([spec 010](specs/010-hover-cards.md)) in the graph, a list or
+  a text, and a card says who or what it is. The keyboard opens it too.
+- **Read the credits** ([spec 011](specs/011-credits.md)): each image with its author and licence,
+  the open data, and every work that the texts cite, by number of citations.
+- **Copy the address of a view** with one button. The path and the timeline are part of it.
+
+### What changed for a developer
+
+- **API:** `/api/search`, `/api/paths`, `/api/entities/{directory}/{slug}/card`, `/api/credits`.
+  The API finds a path, not the browser ([ADR 0017](docs/adr/0017-api-finds-paths.md)).
+- **Content:** nine works got a year with its source, and two lost a year that was impossible.
+  The new rule `work-before-author` refuses a work that is older than its author.
+- **Screen tests** can run on a dataset made by hand. Each file has its own server.
+- **Demo:** `node scripts/demo.ts m2` records this version.
+
+### Fixed
+
+- The switch of languages marks the chosen language again.
+- A tick in the filters answers at once. It does not wait for the server.
+- The description of a thinker does not repeat the years of the life.
+- The portrait of Kant shows the face in the round frames.
+
+### Known gaps
+
+- No person has reviewed a text. That has not changed since 0.2.0.
+- Five works have no year in the sources that we opened, so the timeline leaves them out:
+  the Symposium, the Organon, the Nicomachean Ethics, the Metaphysics and the Politics.
+- A search in the texts misses irregular plurals: "hypotheses" does not find "hypothesis".
+  A name is found all the same ("noumena" finds "noumenon").
+- The note on a link is in English on the Spanish and French pages too.
+- The branch and school map and the guided tours arrive with M3.
+
 ## 0.2.0: M1 Walking skeleton (unreleased)
 
 The first version with something to explore: 32 thinkers go the whole way from a

@@ -50,7 +50,7 @@ function EntityPage() {
       </Link>
     ),
     entity: (id, children) => (
-      <Link to="/$lang/$directory/$slug" params={{ lang, ...entityParams(id) }}>
+      <Link to="/$lang/$directory/$slug" params={{ lang, ...entityParams(id) }} data-entity={id}>
         {children}
       </Link>
     ),

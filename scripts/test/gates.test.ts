@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
+import { digest } from "../lib/digest.ts";
 
 const REPOSITORY = resolve(".");
 const roots: string[] = [];
@@ -49,8 +50,9 @@ describe("gates", () => {
     expect(failing.lines.at(-1)).toMatch(/^SPECS FAILED: 2 criteria, 0 with a test$/);
   });
 
-  it("AC-002-02 runs a subset and says so", () => {
-    // The content gate reads the real bundles. When they are sound the verdict names the subset.
+  // The gate runs as a process over the real content, which takes longer on a busy machine.
+  it("AC-002-02 runs a subset and says so", { timeout: 30_000 }, () => {
+    // When the bundles are sound the verdict names the subset.
     const total = gates("--list").lines.length;
     const run = gates("--only", "content");
     const last = run.lines.at(-1);
@@ -60,6 +62,23 @@ describe("gates", () => {
 
   it("AC-002-02 exits with 2 on an unknown gate", () => {
     expect(gates("--only", "nonsense").status).toBe(2);
+  });
+});
+
+describe("the output of a failed gate", () => {
+  it("AC-002-09 names every failure, also the one far above the end", () => {
+    const filler = Array.from({ length: 100 }, (_, line) => `line ${line}`);
+    const early = "\u001b[31m     × the first failure\u001b[39m 12ms";
+    const shown = digest([early, ...filler, " FAIL  the last failure", "Tests  2 failed"].join("\n")).split(
+      "\n",
+    );
+    expect(shown[0]).toBe(early);
+    expect(shown.slice(-2)).toEqual([" FAIL  the last failure", "Tests  2 failed"]);
+    expect(shown).toHaveLength(41);
+  });
+
+  it("AC-002-09 prints a short output whole, and once", () => {
+    expect(digest(" × one\nreason\n")).toBe(" × one\nreason");
   });
 });
 

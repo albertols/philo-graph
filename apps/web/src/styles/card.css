@@ -1,0 +1,90 @@
+/* The hover card. */
+
+.hover-card {
+  position: fixed;
+  z-index: 40;
+  box-sizing: border-box;
+  width: 340px;
+  max-width: calc(100vw - 16px);
+  padding: 14px 16px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hover-card {
+    animation: card-in 120ms ease-out;
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+.hover-card p {
+  margin: 0;
+}
+
+.card-head {
+  display: flex;
+  gap: 12px;
+}
+
+.card-head img {
+  flex: none;
+  border: 2px solid var(--dot, var(--line-strong));
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.card-kind,
+.card-facts,
+.card-foot small,
+.card-state small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card-title {
+  font-family: var(--font-reading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hover-card .card-text {
+  margin-top: 10px;
+}
+
+.hover-card .card-state {
+  margin-top: 8px;
+}
+
+.hover-card .card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.card-foot a {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.card-foot a:hover {
+  text-decoration: underline;
+}

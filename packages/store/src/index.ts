@@ -1,12 +1,21 @@
 // The store: an embedded PostgreSQL (PGlite) in a directory. Nothing to install, nothing to start.
 // A database is built once from a dataset and then only read: nobody edits it.
-// Decision: docs/adr/0006-database.md. Spec: specs/004-dataset.md
+// Decision: docs/adr/0006-database.md. Specs: specs/004-dataset.md, specs/007-search.md
 
 import { existsSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
-import type { AssetDocument, Dataset, EntityDocument, GraphDocument, Language } from "@philo-graph/schema";
+import type {
+  AssetDocument,
+  Dataset,
+  EntityDocument,
+  GraphDocument,
+  GraphNode,
+  Language,
+  SearchDocument,
+} from "@philo-graph/schema";
 import { LANGUAGES } from "@philo-graph/schema";
+import { EXTENSIONS, SEARCH_SCHEMA, type SearchOptions, search, writeSearch } from "./search.ts";
 
 export interface StoreInfo {
   /** The database engine, for example "PostgreSQL". */
@@ -23,7 +32,10 @@ export interface Store {
   info(): Promise<StoreInfo>;
   graph(language: Language): Promise<GraphDocument | undefined>;
   entity(id: string, language: Language): Promise<EntityDocument | undefined>;
+  /** Every entity in one language, in the order of the ids. */
+  entities(language: Language): Promise<EntityDocument[]>;
   asset(path: string): Promise<AssetDocument | undefined>;
+  search(query: string, options: SearchOptions): Promise<SearchDocument>;
   close(): Promise<void>;
 }
 
@@ -48,6 +60,7 @@ const SCHEMA = `
     media_type text not null,
     bytes      bytea not null
   );
+  ${SEARCH_SCHEMA}
 `;
 
 /**
@@ -56,12 +69,26 @@ const SCHEMA = `
  */
 export async function openStore(directory?: string): Promise<Store> {
   if (directory !== undefined) mkdirSync(directory, { recursive: true });
-  const database = await PGlite.create(directory);
+  const database = await PGlite.create({
+    ...(directory === undefined ? {} : { dataDir: directory }),
+    extensions: EXTENSIONS,
+  });
   await database.exec(SCHEMA);
   return wrap(database);
 }
 
 function wrap(database: PGlite): Store {
+  // The dataset does not change while the store is open, so the nodes are read once a language.
+  const nodes = new Map<Language, Promise<ReadonlyMap<string, GraphNode>>>();
+  const nodesOf = (language: Language) => {
+    const known =
+      nodes.get(language) ??
+      database
+        .query<{ document: GraphDocument }>("select document from graph where language = $1", [language])
+        .then(({ rows }) => new Map((rows[0]?.document.nodes ?? []).map((node) => [node.id, node])));
+    nodes.set(language, known);
+    return known;
+  };
   return {
     async info() {
       const version = await database.query<{ version: string }>("select version() as version");
@@ -93,6 +120,13 @@ function wrap(database: PGlite): Store {
       );
       return result.rows[0]?.document;
     },
+    async entities(language) {
+      const result = await database.query<{ document: EntityDocument }>(
+        "select document from entity where language = $1 order by id",
+        [language],
+      );
+      return result.rows.map((row) => row.document);
+    },
     async asset(path) {
       const result = await database.query<{ media_type: string; bytes: Uint8Array }>(
         "select media_type, bytes from asset where path = $1",
@@ -101,6 +135,7 @@ function wrap(database: PGlite): Store {
       const row = result.rows[0];
       return row === undefined ? undefined : { path, mediaType: row.media_type, bytes: row.bytes };
     },
+    search: (query, options) => search(database, nodesOf, query, options),
     async close() {
       await database.close();
     },
@@ -131,12 +166,13 @@ export async function writeDataset(database: PGlite, dataset: Dataset): Promise<
         asset.bytes,
       ]);
     }
+    await writeSearch(transaction, dataset);
   });
 }
 
 /** A store in memory that holds the dataset. */
 export async function memoryStore(dataset: Dataset): Promise<Store> {
-  const database = await PGlite.create();
+  const database = await PGlite.create({ extensions: EXTENSIONS });
   await writeDataset(database, dataset);
   return wrap(database);
 }
@@ -151,7 +187,7 @@ export async function buildStore(directory: string, dataset: Dataset): Promise<v
   const draft = `${directory}.building-${process.pid}`;
   rmSync(draft, { recursive: true, force: true });
   mkdirSync(dirname(directory), { recursive: true });
-  const database = await PGlite.create(draft);
+  const database = await PGlite.create({ dataDir: draft, extensions: EXTENSIONS });
   try {
     await writeDataset(database, dataset);
   } finally {

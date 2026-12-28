@@ -21,3 +21,4 @@ Why this form: [ADR 0001](0001-record-decisions.md).
 | [0014](0014-open-data-sources.md) | Open data sources and how far to trust them | spike `seed-data` |
 | [0015](0015-baked-layout.md) | The pipeline bakes the layout, with thinkers on a time axis | spike `renderer`, spec 004 |
 | [0016](0016-design-system.md) | One design system from the three prototypes: three panes, serif reading, two themes | prototypes of M0 |
+| [0017](0017-api-finds-paths.md) | The API finds a path, and the explorer asks it | spec 008 |

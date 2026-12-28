@@ -1,6 +1,6 @@
 # ADR 0009: sigma draws the 2D explorer; 3D loads on demand
 
-- **Status:** accepted, 2026-12-24
+- **Status:** accepted, 2026-12-24. Amended by [ADR 0017](0017-api-finds-paths.md)
 - **Evidence:** [`spikes/renderer/RESULTS.md`](../../spikes/renderer/RESULTS.md)
 - **Code:** `apps/web/src/components/GraphCanvas.tsx`
 

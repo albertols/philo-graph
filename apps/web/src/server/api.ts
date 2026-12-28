@@ -2,7 +2,15 @@
 // This file runs on the server only.
 
 import { createApp, type Health, healthSchema, openStore, VERSION } from "@philo-graph/api";
-import type { EntityDocument, GraphDocument, Language } from "@philo-graph/schema";
+import type {
+  CardDocument,
+  CreditsDocument,
+  EntityDocument,
+  GraphDocument,
+  Language,
+  PathsDocument,
+  SearchDocument,
+} from "@philo-graph/schema";
 
 type Store = Awaited<ReturnType<typeof openStore>>;
 type Api = { readonly app: ReturnType<typeof createApp>; readonly store: Store };
@@ -46,6 +54,33 @@ export async function readHealth(): Promise<Health> {
 /** The graph in one language, or null when no database was built. */
 export function readGraph(language: Language): Promise<GraphDocument | null> {
   return read<GraphDocument>(`/api/graph?lang=${language}`);
+}
+
+/** What a search finds. It throws when the question is refused. */
+export async function readSearch(query: string, language: Language, kind?: string): Promise<SearchDocument> {
+  const parameters = new URLSearchParams({
+    q: query,
+    lang: language,
+    ...(kind === undefined ? {} : { kind }),
+  });
+  const found = await read<SearchDocument>(`/api/search?${parameters}`);
+  if (found === null) throw new Error("The search was refused");
+  return found;
+}
+
+/** What a hover card says of an entity, or null when there is no such entity. */
+export function readCard(id: string, language: Language): Promise<CardDocument | null> {
+  return read<CardDocument>(`/api/entities/${id}/card?lang=${language}`);
+}
+
+/** Whom the platform credits. */
+export function readCredits(language: Language): Promise<CreditsDocument | null> {
+  return read<CreditsDocument>(`/api/credits?lang=${language}`);
+}
+
+/** The shortest chains between two entities, or null when one of them does not exist. */
+export function readPaths(question: Record<string, string>): Promise<PathsDocument | null> {
+  return read<PathsDocument>(`/api/paths?${new URLSearchParams(question)}`);
 }
 
 /** One entity in one language, or null when there is none with this id. */
