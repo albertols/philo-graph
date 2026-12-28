@@ -1,5 +1,5 @@
 // The path finder: it walks the graph in memory and reads the words of each step from the store.
-// Decision: docs/adr/0007-api.md. Spec: specs/008-paths.md
+// Decision: docs/adr/0017-api-finds-paths.md. Spec: specs/008-paths.md
 
 import { buildGraph, type GraphPath, type PhiloGraph, shortestPaths } from "@philo-graph/graph";
 import {
